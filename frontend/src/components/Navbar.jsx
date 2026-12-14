@@ -84,7 +84,7 @@ export default function Navbar({ light, changeTheme }) {
               aria-current={active === label ? 'location' : undefined}
               onClick={() => setOpen(false)}
             >
-              {label}
+              {label === 'Projects' ? 'Research & Projects' : label}
             </a>
           ))}
         </nav>

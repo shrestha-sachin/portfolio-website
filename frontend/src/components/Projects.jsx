@@ -1,9 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Github, Play, Expand, Braces } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Github,
+  Play,
+  Expand,
+  Braces,
+} from 'lucide-react'
 import { software, sketches, videos, graphics } from '../data'
 import { External, Modal, SectionHeading } from './Shared'
 import { Tags } from './Skills'
 import Videos from './Videos'
+import Research from './Research'
 
 const categories = {
   Featured: software.slice(0, 3),
@@ -126,21 +136,30 @@ export default function Projects() {
   return (
     <section className="section" id="projects">
       <div className="wrap">
-        <SectionHeading label="Projects">
-          Selected work<span>.</span>
-        </SectionHeading>
-        <div className="filters" role="group" aria-label="Filter projects">
-          {Object.keys(categories).map((name) => (
-            <button
-              key={name}
-              id={name.toLowerCase()}
-              aria-pressed={filter === name}
-              onClick={() => choose(name)}
-            >
-              {name}
-              {name === 'Software' && ' (' + software.length + ')'}
-            </button>
-          ))}
+        <div className="work-heading">
+          <SectionHeading label="Selected work">
+            Research &amp; projects<span>.</span>
+          </SectionHeading>
+          <a className="text-link" href="#gallery">
+            Browse projects <ArrowDown size={16} />
+          </a>
+        </div>
+        <Research />
+        <div id="gallery" className="gallery-heading">
+          <h3>Project gallery</h3>
+          <div className="filters" role="group" aria-label="Filter projects">
+            {Object.keys(categories).map((name) => (
+              <button
+                key={name}
+                id={name.toLowerCase()}
+                aria-pressed={filter === name}
+                onClick={() => choose(name)}
+              >
+                {name}
+                {name === 'Software' && ' (' + software.length + ')'}
+              </button>
+            ))}
+          </div>
         </div>
         <div className={'project-grid ' + filter.toLowerCase()}>
           {items.map((item, i) => (

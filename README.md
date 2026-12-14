@@ -1,10 +1,14 @@
 # Sachin Shrestha
 
-[Visit my portfolio](https://sachinshrestha.com/) · [Projects](https://sachinshrestha.com/#projects) · [HackGB](https://sachinshrestha.com/#hackgb)
+[Visit my portfolio](https://sachinshrestha.com/) · [Research & Projects](https://sachinshrestha.com/#projects) · [HackGB](https://sachinshrestha.com/#hackgb)
 
 ![Sachin Shrestha’s portfolio in the dark theme](./Resources/Images/portfolio-evening.webp)
 
 My portfolio brings together software projects, data engineering, computer vision, student leadership and a gallery of design work and sketches. The HackGB illustration comes from my [event website repository](https://github.com/shrestha-sachin/hackgb-2026).
+
+## Research
+
+I coauthored [FedHemo](https://ieeexplore.ieee.org/document/11635057), a paper on estimating hemoglobin levels from smartphone pulse signals published at IEEE ICHI 2026. See the [publication and citation](https://sachinshrestha.com/#research).
 
 ## Frontend
 

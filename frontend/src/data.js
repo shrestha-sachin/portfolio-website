@@ -104,6 +104,32 @@ export const experience = [
 const gh = 'https://github.com/shrestha-sachin/'
 const images = './Resources/Images/Projects/'
 const preview = (file) => './Resources/Images/Previews/' + file + '.webp'
+export const fedHemo = {
+  id: 'fedhemo',
+  title:
+    'FedHemo: A Federated CTAB-GAN+ Framework for Privacy-Preserving Non-Invasive Hemoglobin Prediction using Smartphone-based PPG Signals',
+  authors: [
+    'Nafi Us Sabbir Sabith',
+    'Nathaniel Parise',
+    'Sachin Shrestha',
+    'Tasnia Zaman',
+    'Iysa Iqbal',
+    'Anushka Kolli',
+    'Masud Rabbani',
+    'Sheikh Iqbal Ahamed',
+  ],
+  conference: 'IEEE ICHI 2026',
+  year: '2026',
+  venue: '2026 IEEE 14th International Conference on Healthcare Informatics (ICHI)',
+  pages: '1539–1547',
+  doi: '10.1109/ICHI69079.2026.00248',
+  url: 'https://ieeexplore.ieee.org/document/11635057',
+  summary:
+    'Can a smartphone estimate hemoglobin levels from a fingertip pulse signal? We developed FedHemo to generate synthetic training data for underrepresented patient groups while keeping original records at each site.',
+}
+
+export const publications = [fedHemo]
+
 export const software = [
   {
     title: 'Pothole verification',
@@ -147,6 +173,7 @@ export const software = [
   },
   {
     title: 'FedHemo',
+    more: ['Read the paper', fedHemo.url],
     category: 'Machine learning',
     image: preview('fedhemo'),
     alt: 'FedHemo federated learning concept illustration',

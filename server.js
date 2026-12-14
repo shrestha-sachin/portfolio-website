@@ -96,7 +96,8 @@ app.post('/api/chat', async (req, res) => {
       RESEARCH & PROJECTS
       • Solo capstone on reducing false pothole reports in smartphone video using YOLO, MobileNetV3 and Streamlit.
       • Built a Python autograd engine for reverse-mode differentiation.
-      • FedHemo: Privacy-Preserving Hemoglobin Prediction (CTAB-GAN+, XGBoost, CatBoost, SHAP, Python)
+      • Sachin coauthored FedHemo: A Federated CTAB-GAN+ Framework for Privacy-Preserving Non-Invasive Hemoglobin Prediction using Smartphone-based PPG Signals. Published at the 2026 IEEE 14th International Conference on Healthcare Informatics (ICHI), pp. 1539–1547. DOI: 10.1109/ICHI69079.2026.00248. Paper: https://ieeexplore.ieee.org/document/11635057
+      • FedHemo is Sachin’s only confirmed IEEE publication. He worked on synthetic data generation, model comparison and SHAP visualizations.
       • XChange: AI-Powered Social Finance Platform (React, WebSockets, Grok API, X API)
       • Connect Well Nepal: Telehealth App (Flutter, Dart, Firebase, Material Design)
       • PLC Monitoring System: Real-time telemetry monitoring (Python, Flask, pylogix, pycomm3)

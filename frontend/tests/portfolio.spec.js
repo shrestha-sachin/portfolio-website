@@ -127,7 +127,7 @@ test('mobile navigation, deep links and horizontal overflow', async ({ page }) =
     }),
   )
   for (const width of [
-    320, 360, 375, 390, 430, 599, 700, 701, 768, 820, 821, 940, 941, 1024, 1280, 1440, 1920,
+    320, 360, 375, 390, 430, 599, 700, 701, 768, 820, 821, 940, 941, 1024, 1121, 1199, 1200, 1280, 1440, 1920,
   ]) {
     await page.setViewportSize({ width, height: 840 })
     await page.evaluate(() => document.fonts.ready)
@@ -271,4 +271,42 @@ test('the introduction is typography only in both themes', async ({ page }) => {
   }
   expect(await page.evaluate(() => performance.getEntriesByType('resource')
     .some(entry => entry.name.includes('annapurna')))).toBe(false)
+})
+
+test('published research, citation, gallery shortcut and software link', async ({ page, context }) => {
+  const url = 'https://ieeexplore.ieee.org/document/11635057'
+  const doi = '10.1109/ICHI69079.2026.00248'
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.getByRole('link', { name: 'Research & Projects' }).click()
+  const research = page.getByRole('region', { name: 'Research publications' })
+  await expect(research).toBeInViewport()
+  await expect(research.locator('article')).toHaveCount(1)
+  await expect(research.locator('.byline strong')).toHaveText('Sachin Shrestha')
+  await expect(research.getByText('Read on IEEE Xplore')).toHaveAttribute('href', url)
+  await expect(research.locator('.doi')).toHaveAttribute('href', 'https://doi.org/' + doi)
+  const data = JSON.parse(await research.locator('script').textContent())
+  expect(data.author).toHaveLength(8)
+  expect(data.author[2].name).toBe('Sachin Shrestha')
+  await research.getByText('Copy citation').click()
+  const citation = await page.evaluate(() => navigator.clipboard.readText())
+  expect(citation).toContain(data.author.map(a => a.name).join(', '))
+  expect(citation).toContain('FedHemo')
+  expect(citation).toContain('pp. 1539–1547')
+  expect(citation).toContain(doi)
+  await page.getByText('Browse projects').click()
+  await expect(page.locator('#gallery')).toBeInViewport()
+  await page.locator('#software').click()
+  await page.locator('.project').filter({ hasText: 'FedHemo' }).click()
+  await expect(page.getByRole('link', { name: 'Read the paper' })).toHaveAttribute('href', url)
+})
+
+test('mobile publication deep link and manual citation fallback', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/#research')
+  await page.reload()
+  await expect(page.locator('#fedhemo')).toBeInViewport()
+  await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+  await page.getByText('Copy citation').click()
+  await expect(page.locator('.manual-citation textarea')).toHaveValue(/FedHemo.*10.1109\/ICHI69079/)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toEqual(360)
 })

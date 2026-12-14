@@ -1,14 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, RotateCcw, Smile, Sparkles, Square } from 'lucide-react'
 import { Modal } from './Shared'
-import { personalInfo, software, experience } from '../data'
+import { personalInfo, software, experience, fedHemo } from '../data'
 
-const endpoint = import.meta.env.VITE_CHAT_URL || 'https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat'
+const endpoint =
+  import.meta.env.VITE_CHAT_URL ||
+  'https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat'
 const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?']
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
 
 // When the hosted service is unavailable, only quote known portfolio information.
 function localAnswer(question) {
+  if (/paper|research|publish|publication|fedhemo|ieee|hemoglobin/i.test(question)) {
+    return [
+      `Sachin coauthored FedHemo at ${fedHemo.conference}. The paper explores how to estimate hemoglobin from smartphone fingertip pulse signals using federated learning and synthetic data. DOI: ${fedHemo.doi}`,
+      'research',
+    ]
+  }
   const project = software.find((p) => question.toLowerCase().includes(p.title.toLowerCase()))
   if (project) return [project.description, 'projects']
   if (/contact|email|linkedin|reach|hire/i.test(question))
