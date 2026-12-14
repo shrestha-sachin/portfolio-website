@@ -1,16 +1,23 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
+import sirv from 'sirv'
+import { fileURLToPath } from 'node:url'
 
-// https://vite.dev/config/
+// GitHub Pages serves the original portfolio assets from the repository root.
+function serveResources(server) {
+  const resources = fileURLToPath(new URL('../Resources/', import.meta.url))
+  server.middlewares.use('/Resources', sirv(resources, { dev: true }))
+}
+
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss(),
+    {
+      name: 'portfolio-resources',
+      configureServer: serveResources,
+      configurePreviewServer: serveResources,
+    },
   ],
+  publicDir: false,
   base: './',
-  build: {
-    outDir: '../',
-    emptyOutDir: false, // CRITICAL: prevent Vite from deleting the root folder contents, backend, and .git
-  }
 })

@@ -1,342 +1,306 @@
+import street from './media/road.webp'
+
 export const personalInfo = {
-  name: "Sachin Shrestha",
-  title: "Software Engineer | AI & Data Engineering",
-  address: "Green Bay, WI, USA",
-  permanentAddress: "Damauli, Tanahun, Nepal",
-  email: "sachinshrestha2635@gmail.com",
-  phone: "986-268-5223",
-  linkedin: "linkedin.com/in/sachin-stha/",
-  github: "github.com/shrestha-sachin",
-  facebook: "facebook.com/sachin.stha.26",
-  instagram: "instagram.com/sachin_shrestha__",
-  youtube: "@sachin-stha",
-  avatar: "./Resources/Images/profile.jpg",
-  bio: "I’m a computer science senior at UW–Green Bay, studying artificial intelligence and graduating in May 2027. This past summer at Faith Technologies Incorporated, I built data pipelines for estimating project costs. For my capstone, I’m studying how to tell a real pothole from a false alarm in smartphone video."
-};
+  name: 'Sachin Shrestha',
+  address: 'Green Bay, WI, USA',
+  email: 'sachinshrestha2635@gmail.com',
+  phone: '986-268-5223',
+  linkedin: 'linkedin.com/in/sachin-stha/',
+  github: 'github.com/shrestha-sachin',
+  facebook: 'facebook.com/sachin.stha.26',
+  instagram: 'instagram.com/sachin_shrestha__',
+  youtube: '@sachin-stha',
+}
 
 export const education = [
   {
-    institution: "University of Wisconsin - Green Bay",
-    location: "Green Bay, Wisconsin",
-    degree: "Bachelor of Science in Computer Science (Emphasis in Artificial Intelligence)",
-    period: "2024 - Expected May 2027",
-    details: [
-      "GPA: 3.82/4.00",
-      "Senior",
-      "Dean's List (High Honors)",
-      "Sherry Anklam Memorial Award Recipient"
-    ],
-    link: "https://www.uwgb.edu/"
+    institution: 'University of Wisconsin–Green Bay',
+    degree: 'B.S. Computer Science · Artificial Intelligence',
+    period: '2024 – May 2027 (expected)',
+    detail: 'Dean’s List, High Honors · 3.83 GPA',
+    link: 'https://www.uwgb.edu/',
   },
   {
-    institution: "The College of Idaho",
-    location: "Caldwell, Idaho",
-    degree: "Undergraduate, Computer Science",
-    period: "2023 - 2024",
-    details: [
-      "GPA: 4.0/4.0",
-      "Dean's List (High Honors)",
-      "Campus Service Award Recipient (Dedicated Service & IT Support)"
-    ],
-    link: "https://www.collegeofidaho.edu/"
+    institution: 'The College of Idaho',
+    degree: 'Undergraduate coursework in Computer Science',
+    period: '2023 – 2024',
+    detail: 'Dean’s List, High Honors · 4.0 GPA',
+    link: 'https://www.collegeofidaho.edu/',
   },
   {
-    institution: "St. Xavier's College, Maitighar",
-    location: "Kathmandu, Nepal",
-    degree: "High School, Computer Science",
-    period: "2020 - 2022",
-    details: [
-      "GPA: 3.75/4.0",
-      "Secretary of Universal Solidarity Movement Club (2021-2022)",
-      "Active Volunteer Teacher of Partnership in Education (PiE) program"
-    ],
-    link: "https://www.sxc.edu.np/"
+    institution: 'St. Xavier’s College, Maitighar',
+    degree: 'High school · Computer Science',
+    period: '2020 – 2022',
+    detail: 'Kathmandu, Nepal · 3.75 GPA',
+    link: 'https://www.sxc.edu.np/',
   },
   {
-    institution: "Shree Shanti Varsha Boarding School",
-    location: "Damauli, Tanahun, Nepal",
-    degree: "Secondary Level Education",
-    period: "2014 - 2020",
-    details: [
-      "GPA: 4.0/4.0 in Secondary Education Examinations",
-      "Recipient of Dr. Prakash Dev Award and Laxmi Award for Academic Excellence"
-    ],
-    link: "#"
-  }
-];
+    institution: 'Shree Shanti Varsha Boarding School',
+    degree: 'Secondary education',
+    period: '2014 – 2020',
+    detail: 'Damauli, Nepal · 4.0 GPA',
+  },
+]
 
 export const skills = {
-  languages: [
-    { name: "Python", level: "95%" },
-    { name: "SQL", level: "90%" },
-    { name: "JavaScript", level: "90%" },
-    { name: "Java", level: "85%" },
-    { name: "HTML/CSS", level: "95%" },
-    { name: "Dart", level: "80%" },
-    { name: "R", level: "70%" }
+  Languages: ['Python', 'SQL', 'JavaScript', 'Java', 'Dart', 'R', 'HTML & CSS'],
+  'AI & data': [
+    'PyTorch',
+    'YOLO',
+    'Pandas',
+    'scikit-learn',
+    'BigQuery',
+    'PostgreSQL',
+    'Vertex AI',
+    'Azure OpenAI',
   ],
-  frameworksTools: [
-    "React", "Flask", "Angular", "Flutter", "Node.js", "TailwindCSS", "Firebase", "Docker", "Material Design", "GCP (Google Cloud Platform)", "Git/GitHub", "Azure OpenAI", "Vertex AI", "Boomi", "PyTorch", "Streamlit"
-  ],
-  concepts: [
-    "OOP", "Web Services", "RESTful APIs", "Data Structures & Algorithms", "Multi-threading", "CI/CD", "Agile/Scrum", "Data Pipelines"
-  ],
-  softSkills: [
-    "Critical Thinking", "Project Management", "Communication", "Problem Solving", "Team Collaboration"
-  ]
-};
+  Applications: ['React', 'Flask', 'Node.js', 'Flutter', 'Angular', 'Streamlit', 'Tailwind CSS'],
+  'Cloud & tools': ['Google Cloud', 'Docker', 'Git', 'Firebase', 'Boomi', 'Figma', 'Jira'],
+}
 
 export const experience = [
   {
-    role: "Data Engineering Intern",
-    company: "Faith Technologies Incorporated",
-    location: "Appleton, WI",
-    period: "June 2026 - Aug. 2026",
+    role: 'Data Engineering Intern',
+    company: 'Faith Technologies Incorporated',
+    location: 'Appleton, WI',
+    period: 'Jun – Aug 2026',
+    summary:
+      'On FTI’s Data & Analytics team, I worked on data quality, cost estimation and a safety assistant.',
     details: [
-      "Built data pipelines with Python, SQL and Google Cloud for parametric estimation and used Boomi to ingest data.",
-      "Checked data quality and presented findings from margin and Excellerate labor analyses.",
-      "Designed KPI dashboard mockups in Figma and helped scale an AI assistant for safety questions."
+      'Built BigQuery transformations and checks for duplicate keys, missing records and broken relationships between tables.',
+      'Used K-means clustering to group similar builds for estimating costs, then analyzed margins and labor utilization.',
+      'Moved a safety chatbot from a notebook into a React and Flask app with interactive Plotly dashboards.',
     ],
-    tags: ["GCP", "SQL", "Python", "Figma", "Boomi", "Vertex AI", "Agile/Scrum"],
-    icon: "fas fa-database"
+    tags: ['BigQuery', 'SQL', 'Python', 'Google Cloud', 'React', 'Flask'],
+    post: 'https://www.linkedin.com/posts/sachin-stha_dataengineering-internship-fti-activity-7494535819559337984-UOZ-',
   },
   {
-    role: "IT Intern",
-    company: "Alive & Kickin' Pizza Crust",
-    location: "Green Bay, WI",
-    period: "Jan. 2025 - Aug. 2025",
+    role: 'IT Intern',
+    company: 'Alive & Kickin’ Pizza Crust',
+    location: 'Green Bay, WI',
+    period: 'Jan – Aug 2025',
+    summary: 'I worked with plant teams and vendors on ingredient tracking and help desk automation.',
     details: [
-      "Redesigned vendor-facing web portals using React, Python/Flask, and Plotly to display real-time bulk ingredient inventory levels, improving supply chain visibility by 25% and reducing manual data entry errors.",
-      "Developed Python automation scripts and AI agents to streamline IT Help Desk tasks, including email parsing, automated ticket logging, and smart responses to employee requests, reducing manual workload by 40%.",
-      "Conducted regular on-site visits across multiple locations to ensure smooth system operations, troubleshoot technical issues, and maintain continuous workflow efficiency."
+      'Redesigned vendor portals to display live bulk ingredient inventory and reduce manual data entry.',
+      'Automated email parsing, ticket creation and suggested replies for the IT help desk, cutting manual work by 40%.',
+      'Troubleshot applications and equipment across multiple production sites.',
     ],
-    tags: ["React", "Python", "Flask", "Plotly", "AI Agents", "Automation"],
-    icon: "fas fa-laptop-code"
+    tags: ['Python', 'React', 'Flask', 'Plotly', 'Automation'],
   },
   {
-    role: "IT Assistant",
-    company: "The College of Idaho",
-    location: "Caldwell, Idaho",
-    period: "Jan. 2024 - May 2024",
+    role: 'IT Assistant',
+    company: 'The College of Idaho',
+    location: 'Caldwell, ID',
+    period: 'Jan – May 2024',
+    summary: 'I helped students and faculty access campus systems and supported the IT security team.',
     details: [
-      "Collaborated with IT security specialists to identify and mitigate network vulnerabilities, implement anti-spam filtering rules, and improve endpoint security for 500+ users.",
-      "Configured and maintained two-factor authentication for faculty and student email accounts, troubleshooting login issues, password resets, and application access to ensure reliable system availability."
+      'Helped improve endpoint security and email spam filtering for more than 500 users.',
+      'Configured two-factor authentication and resolved account, login and application access issues.',
     ],
-    tags: ["Network Security", "Anti-Spam", "MFA", "Endpoint Security"],
-    icon: "fas fa-shield-alt"
-  }
-];
+    tags: ['Technical support', 'Email security', 'MFA'],
+  },
+]
 
-export const projects = {
-  webapps: [
-    {
-      title: "FedHemo: Privacy-Preserving Hemoglobin Prediction",
-      description: "Architected a privacy-preserving synthetic data pipeline using a Federated CTAB-GAN+ framework to generate high-fidelity, demographically balanced clinical data, effectively reducing distributional divergence by 55% without exposing raw patient records. Benchmarked advanced gradient-boosted machine learning models (XGBoost, CatBoost) and engineered a SHAP-driven visual analytics dashboard.",
-      image: "./Resources/Images/Projects/fedhemo.png",
-      tags: ["CTAB-GAN+", "Federated Learning", "XGBoost", "CatBoost", "SHAP", "Python"],
-      links: {
-        live: "#",
-        github: "#"
-      }
-    },
-    {
-      title: "XChange – AI-Powered Social Finance Platform",
-      description: "Built an AI-driven social finance platform that transforms real-time market chatter into actionable sentiment insights by integrating Grok AI, X/Twitter APIs, and a scalable WebSocket-powered React frontend. Developed a robust paper-trading backend with portfolio tracking, order execution logic, and secure data storage.",
-      image: "./Resources/Images/Projects/xchange.png",
-      tags: ["React", "WebSockets", "Grok API", "X API", "Real-Time Data"],
-      links: {
-        live: "#",
-        github: "#"
-      }
-    },
-    {
-      title: "Connect Well Nepal Telehealth App",
-      description: "Developing a cross-platform telehealth application (Android & Web) to bridge healthcare gaps in Nepal by connecting patients with providers via video, voice, and chat. Implemented a modern UI using Material Design, secure authentication, appointment booking skeleton, and a scalable codebase using Flutter and Firebase.",
-      image: "./Resources/Images/Projects/connect_well_nepal.png",
-      tags: ["Flutter", "Dart", "Firebase", "Material Design", "Telehealth"],
-      links: {
-        live: "#",
-        github: "#"
-      }
-    },
-    {
-      title: "PLC Monitoring System",
-      description: "Built and deployed a Flask web application for real-time PLC monitoring, integrating ControlLogix & SLC500 systems via pylogix/pycomm3, enabling data collection with 99.9% accuracy. Designed a multi-threaded Python backend with interactive data visualization, reducing equipment downtime analysis time by 40%.",
-      image: "./Resources/Images/Projects/plc-monitoring-system.png",
-      tags: ["Python", "Flask", "HTML/CSS", "JavaScript", "pylogix", "pycomm3"],
-      links: {
-        live: "https://silolevels.akcrust.com/",
-        github: "#"
-      }
-    },
-    {
-      title: "SecAPI Vault CLI",
-      description: "Built 'SecAPI,' a secure Python-based CLI tool for encrypting and managing API keys locally, using AES encryption and a custom vault system to support automated, secret-free deployments. Integrated an AI agent powered by Azure OpenAI, enabling natural language interaction with the secure vault.",
-      image: "./Resources/Images/Projects/secapi.png",
-      tags: ["Python", "AES Encryption", "CLI", "Azure OpenAI", "Vertex AI", "Boomi", "PyTorch", "Streamlit", "Security"],
-      links: {
-        live: "#",
-        github: "#"
-      }
-    }
-  ],
-  graphics: [
-    { title: "Logo Design", subtitle: "Brand Identity", image: "./Resources/Images/Projects/Graphics/project-1.png" },
-    { title: "Poster Design", subtitle: "Event Promotion", image: "./Resources/Images/Projects/Graphics/project-2.png" },
-    { title: "Admission Campaign Poster", subtitle: "Marketing Campaign", image: "./Resources/Images/Projects/Graphics/poster-3.png" },
-    { title: "Festival Poster", subtitle: "Festival Celebration", image: "./Resources/Images/Projects/Graphics/project-4.png" },
-    { title: "Certificate Design", subtitle: "Award Certificate", image: "./Resources/Images/Projects/Graphics/certificate-1.png" }
-  ],
-  art: [
-    { title: "Portrait Sketch", subtitle: "Pencil Art", image: "./Resources/Images/Projects/Arts/art-1.jpg" },
-    { title: "Watercolor Landscape", subtitle: "Traditional Art", image: "./Resources/Images/Projects/Arts/art-2.jpg" },
-    { title: "Digital Art", subtitle: "Digital Illustration", image: "./Resources/Images/Projects/Arts/art-3.jpg" },
-    { title: "Landscape Painting", subtitle: "Oil on Canvas", image: "./Resources/Images/Projects/Arts/art-4.png" },
-    { title: "Architectural Sketch", subtitle: "Technical Drawing", image: "./Resources/Images/Projects/Arts/art-5.png" }
-  ]
-};
+const gh = 'https://github.com/shrestha-sachin/'
+const images = './Resources/Images/Projects/'
+const preview = (file) => './Resources/Images/Previews/' + file + '.webp'
+export const software = [
+  {
+    title: 'Pothole verification',
+    category: 'Computer vision',
+    image: street,
+    style: 'road',
+    alt: 'Illustration of a pothole on a paved road',
+    summary: 'Checking smartphone and dashcam footage for false pothole reports.',
+    description:
+      'A single pothole can appear in dozens of frames. My capstone groups detections into road events, then checks each one against lookalikes such as shadows, pavement repairs and manhole covers. I compare the results on local Green Bay footage and public road datasets.',
+    tags: ['YOLO', 'BoT-SORT', 'MobileNetV3', 'Python'],
+    repo: gh + 'pothole-verification',
+  },
+  {
+    title: 'XChange',
+    category: 'Full stack · HackPrinceton',
+    image: preview('xchange'),
+    style: 'trading',
+    alt: 'Dark trading dashboard showing price history and market activity',
+    summary: 'A paper trading app that puts market chatter next to price charts.',
+    description:
+      'In 36 hours at HackPrinceton, my teammates and I built a prototype that pairs sentiment from posts on X with simulated trading. I worked on portfolio tracking and order execution. We placed second for Most Impactful Use of the X API and finished in the top 12 of 194 projects.',
+    tags: ['React', 'WebSockets', 'Grok', 'X API'],
+    repo: gh + 'Xchange',
+    more: [
+      'Devpost',
+      'https://devpost.com/software/xchange-where-market-chatter-becomes-market-insight',
+    ],
+  },
+  {
+    title: 'Connect Well Nepal',
+    category: 'Mobile · Web',
+    image: preview('connect_well_nepal'),
+    style: 'nepal',
+    alt: 'Two views of the Connect Well Nepal doctor directory and booking flow',
+    summary: 'A telehealth prototype for finding and booking care in Nepal.',
+    description:
+      'Patients need a way to find a provider and arrange a visit from their phone or computer. I built authentication, profiles and appointment booking screens with shared Flutter components for Android and the web.',
+    tags: ['Flutter', 'Dart', 'Firebase', 'Material Design'],
+    repo: 'https://github.com/Connect-Well-Nepal/connect-well-nepal',
+  },
+  {
+    title: 'FedHemo',
+    category: 'Machine learning',
+    image: preview('fedhemo'),
+    alt: 'FedHemo federated learning concept illustration',
+    summary: 'Predicting hemoglobin levels with synthetic clinical data.',
+    description:
+      'I used a federated CTAB-GAN+ pipeline to create synthetic records without pooling the original patient data. I compared XGBoost and CatBoost and used SHAP to visualize how each feature influenced predictions.',
+    tags: ['Python', 'CTAB-GAN+', 'XGBoost', 'CatBoost', 'SHAP'],
+  },
+  {
+    title: 'PLC monitoring',
+    category: 'Industrial software',
+    image: preview('plc-monitoring-system'),
+    alt: 'Illustration of a dashboard for monitoring industrial tank levels',
+    summary: 'Tracking flour and oil inventory across production lines.',
+    description:
+      'I built a Flask dashboard that collects readings from ControlLogix and SLC500 controllers. A multithreaded backend lets operators follow several tanks at once and compare current readings with historical data.',
+    tags: ['Python', 'Flask', 'JavaScript', 'pylogix', 'pycomm3'],
+    repo: gh + 'plc',
+  },
+  {
+    title: 'SecAPI',
+    category: 'Developer tools',
+    image: preview('secapi'),
+    alt: 'Illustration of a digital lock and terminal',
+    summary: 'A command-line vault for managing local API keys.',
+    description:
+      'I built a Python CLI that stores keys in an encrypted local vault. The project explores how developers can manage credentials from the terminal and use natural language to navigate common vault actions.',
+    tags: ['Python', 'AES', 'Azure OpenAI'],
+    repo: gh + 'SecAPI',
+    more: ['Video demo', 'https://www.youtube.com/watch?v=2Up_qoX97FA'],
+  },
+  {
+    title: 'Tiny Autograd',
+    category: 'Deep learning',
+    style: 'autograd',
+    summary: 'A look inside backpropagation, one derivative at a time.',
+    description:
+      'I implemented reverse-mode automatic differentiation from scratch in Python. The engine records operations as a graph and traverses it backward, adding gradient contributions when an input is used more than once.',
+    tags: ['Python', 'Backpropagation', 'Calculus'],
+  },
+]
+
+export const graphics = [
+  ['NSA logo', 'Brand identity', 'project-1.png'],
+  ['Dashain celebration', 'Event poster', 'project-2.png'],
+  ['Admissions campaign', 'School poster', 'poster-3.png'],
+  ['Dashain 2023', 'Festival poster', 'project-4.png'],
+  ['Certificate of appreciation', 'Print design', 'certificate-1.png'],
+].map(([title, category, file]) => ({
+  title,
+  category,
+  image: images + 'Graphics/' + file,
+  preview: preview(file === 'project-4.png' ? 'project-4-cover' : file.split('.')[0]),
+}))
+
+export const sketches = [
+  'Portrait in light and shadow',
+  'In bloom',
+  'Portrait in a topi',
+  'Lionel Messi',
+  'Cristiano Ronaldo',
+].map((title, i) => ({
+  title,
+  category: 'Pencil drawing',
+  preview: preview('art-' + (i + 1)),
+  image: images + 'Arts/art-' + (i + 1) + (i < 3 ? '.jpg' : '.png'),
+}))
 
 export const videos = [
   {
-    title: "Language Translator Demo",
-    description: "A walkthrough of my language translation application showing key features and functionality.",
-    url: "https://www.youtube.com/embed/Ezjd3myC9ZA",
-    watchUrl: "https://www.youtube.com/watch?v=Ezjd3myC9ZA",
-    date: "Jun 15, 2023"
+    title: 'Language translator',
+    category: 'Project demo · 2023',
+    id: 'Ezjd3myC9ZA',
+    summary: 'A Python tool for translation, language detection and saved history.',
+    repo: gh + 'Language-Translator',
   },
   {
-    title: "Climate Change",
-    description: "This project delves into the critical issue of climate change and its effects on the Nepalese landscape and its people.",
-    url: "https://www.youtube.com/embed/59qX-nbr_sg?si=lR5puzxxloOpP9__",
-    watchUrl: "https://www.youtube.com/watch?v=59qX-nbr_sg",
-    date: "Apr 22, 2023"
+    title: 'Climate change',
+    category: 'Short film · 2023',
+    id: '59qX-nbr_sg',
+    summary: 'How a changing climate affects Nepal’s landscape and its people.',
   },
   {
-    title: "I-FIT Challenge",
-    description: "An idea of First-ever Child Bank in Nepal. This project won the I-FIT Challenge organized by Iowa State University.",
-    url: "https://www.youtube.com/embed/Ho4NSggbu6E?si=sYD8C1WGVKAzEm9k",
-    watchUrl: "https://www.youtube.com/watch?v=Ho4NSggbu6E",
-    date: "Aug 6, 2022"
-  }
-];
+    title: 'I-FIT Challenge',
+    category: 'Pitch · 2022',
+    id: 'Ho4NSggbu6E',
+    summary:
+      'Our proposal for a children’s bank in Nepal, presented at Iowa State University’s I-FIT Challenge.',
+  },
+]
+
+export const coverage = [
+  [
+    'The Business News',
+    'My interview on organizing UW–Green Bay’s first hackathon',
+    'https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/',
+  ],
+  [
+    'Startup Wisconsin',
+    'Meet the winning teams and explore their projects',
+    'https://www.startupwi.org/blog/hackgb-2026-recap',
+  ],
+]
 
 export const leadership = [
   {
-    id: "hackgb",
-    role: "Lead Organizer",
-    organization: "HackGB 2026 · UW–Green Bay",
-    location: "Green Bay, WI",
-    period: "Oct. 17–18, 2026",
-    details: [
-      "Led the team behind UW–Green Bay’s first collegiate hackathon. We received 236 applications and welcomed more than 100 people, including students, mentors, judges and sponsors.",
-      "Coordinated sponsors, workshops and judging for 24 hours of building. Students presented their projects at an expo and competed for more than $12,000 in prizes."
-    ],
-    icon: "fas fa-laptop-code",
-    hackgb: "https://hackgb.com",
-    coverage: [
-      { label: "My interview with The Business News", url: "https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/" },
-      { label: "Startup Wisconsin’s recap and winners", url: "https://www.startupwi.org/blog/hackgb-2026-recap" }
-    ]
+    role: 'Founder & President',
+    organization: 'GDG on Campus · UW–Green Bay',
+    period: 'Nov 2025 – Present',
+    detail:
+      'I founded our Google Developer Groups chapter and lead workshops on software, AI and cloud computing. I represented the chapter at Google I/O and the North America GDG Summit.',
+    link: 'https://gdg.uwgb.edu/',
   },
   {
-    role: "President",
-    organization: "Nepalese Students’ Association · UW–Green Bay",
-    location: "Green Bay, WI",
-    period: "2026 – Present",
-    details: [
-      "Organized a Dashain celebration for more than 120 guests and brought students and community members together for Tihar and Deusi Bhailo.",
-      "Coordinated a flood relief fundraiser and hosted gatherings including Momo Night and Teej."
-    ],
-    icon: "fas fa-users"
+    role: 'President',
+    organization: 'Nepalese Students’ Association · UW–Green Bay',
+    period: '2026 – Present',
+    detail:
+      'I helped bring more than 120 guests together for Dashain. Our team also organized Tihar, Deusi Bhailo, Momo Night, Teej and a flood relief fundraiser.',
+    link: 'https://www.linkedin.com/company/nsa-uwgb/',
   },
   {
-    role: "Project Mentor",
-    organization: "Uunchai Summer Cohort 2026",
-    location: "Remote",
-    period: "Summer 2026",
-    details: [
-      "Directed a 6-week Agile mentorship program, leading a 6-member team to engineer a Progressive Web Application (PWA) that mitigates agricultural supply chain inefficiencies in Nepal.",
-      "Architected a resilient Node.js and PostgreSQL backend featuring offline data synchronization via IndexedDB and secured digital payments through an eSewa HMAC-SHA256 cryptographic handshake."
-    ],
-    icon: "fas fa-seedling",
-    link: "https://uunchai.org"
+    role: 'Project Co-Mentor',
+    organization: 'Uunchai · Anvaya',
+    period: 'Summer 2026',
+    detail:
+      'I co-mentored six high school students in Nepal over six weeks. Together we built Anvaya, a marketplace prototype connecting farmers with retailers, with offline sync and eSewa payments.',
+    link: 'https://uunchai.org/',
   },
   {
-    role: "Founder & President",
-    organization: "Google Developer Groups (GDG) on Campus - UWGB",
-    location: "Green Bay, WI",
-    period: "Nov. 2025 - Present",
-    details: [
-      "Founded the first GDG chapter at UWGB by drafting the governing constitution, securing official university approval, and directing a core executive board to lead campus-wide technology programs.",
-      "Organized technical workshops and represented UW–Green Bay at Google I/O and the North America GDG Summit."
-    ],
-    icon: "fab fa-google",
-    link: "https://gdg.uwgb.edu",
-    hackgb: "https://hackgb.com"
+    role: 'Vice President',
+    organization: 'Coding Club · The College of Idaho',
+    period: 'Dec 2023 – May 2024',
+    detail:
+      'I organized coding nights, a coding treasure hunt and workshops on web development and résumés.',
   },
   {
-    role: "Vice President",
-    organization: "College of Idaho Coding Club",
-    location: "Caldwell, ID",
-    period: "Dec. 2023 - May 2024",
-    details: [
-      "Organized Coding Treasure Hunt, Web Development workshops, and Resume Workshops for the student body, helping peers solve complex technical problems and build practical website building skills.",
-      "Hosted weekly coding nights to solve challenging programming questions, helping students prepare for technical interviews and enhancing their problem-solving abilities."
-    ],
-    icon: "fas fa-code"
+    role: 'Founder & Vice President',
+    organization: 'Nepalese Students’ Association · The College of Idaho',
+    period: 'Oct 2023 – May 2024',
+    detail:
+      'I helped start the association, designed posters and organized Dashain, Tihar and Nowruz celebrations.',
   },
-  {
-    role: "Founder & Vice-President",
-    organization: "Nepalese Students’ Association (NSA)",
-    location: "Caldwell, ID",
-    period: "Oct. 2023 - May 2024",
-    details: [
-      "Founded the association and organized major cultural events (Dashain, Tihar, Nowruz), managing promotion across social media platforms to increase community engagement.",
-      "Managed the club’s social media presence, designing posters and banners to effectively promote events and activities."
-    ],
-    icon: "fas fa-users"
-  }
-];
+]
 
 export const awards = [
-  {
-    title: "Rising Student Organization of the Year (2025–26)",
-    description: "UW–Green Bay recognized GDG on Campus, the chapter I founded and lead.",
-    icon: "fas fa-trophy"
-  },
-  {
-    title: "Sherry Anklam Memorial Award (2026)",
-    description: "Awarded a $1,000 grant from the NEW AITP SAMA Committee for outstanding coursework and leadership.",
-    icon: "fas fa-award"
-  },
-  {
-    title: "HackPrinceton Winner (2024)",
-    description: "Won 2nd Place for Most Impactful Use of X API (Top 12 out of 194 projects).",
-    icon: "fas fa-trophy"
-  },
-  {
-    title: "I-Fit Challenge (2022) Winner",
-    description: "Secured $500 Grant at Iowa State University (Best 6 among 72 teams).",
-    icon: "fas fa-medal"
-  },
-  {
-    title: "National Young Scientists’ Summit (2021)",
-    description: "1st Runner-up in Environmental Science Category.",
-    icon: "fas fa-globe"
-  },
-  {
-    title: "Dean’s List (High Honors)",
-    description: "Achieved High Honors across 5 consecutive semesters at UW-Green Bay and The College of Idaho.",
-    icon: "fas fa-scroll"
-  },
-  {
-    title: "Campus Service Award (2024)",
-    description: "Recognized for dedicated service and IT support at The College of Idaho.",
-    icon: "fas fa-hands-helping"
-  },
-  {
-    title: "Academic Excellence Awards",
-    description: "Recipient of Dr. Prakash Dev Award and Laxmi Award for achieving 4.0/4.0 GPA in National Secondary Education Examinations.",
-    icon: "fas fa-graduation-cap"
-  }
-];
+  ['2026–27', 'Carl E. Krog Memorial Scholarship', 'Academic achievement'],
+  ['2026–27', 'Foundations Health & Wholeness Scholarship', 'Academic achievement'],
+  ['2026', 'Sherry Anklam Memorial Award', 'NEW AITP · $1,000 grant'],
+  ['2025–26', 'Rising Student Organization of the Year', 'GDG on Campus · UW–Green Bay'],
+  ['2025', 'HackPrinceton · XChange', '2nd place · Most Impactful Use of the X API'],
+  ['2024', 'Campus Service Award', 'The College of Idaho · IT support'],
+  ['2022', 'I-FIT Challenge', 'Iowa State University · $500 grant'],
+  ['2021', 'National Young Scientists’ Summit', '1st runner-up · Environmental Science'],
+  ['Academic', 'Dean’s List · High Honors', 'UW–Green Bay and The College of Idaho'],
+  ['School', 'Dr. Prakash Dev Award & Laxmi Award', 'Academic excellence · Secondary education'],
+]

@@ -1,60 +1,21 @@
-﻿# Portfolio Website
+# Sachin Shrestha
 
-<img src="./Resources/Images/portfolio-screenshot.png" alt="Portfolio Website" width="1000">
+[Visit my portfolio](https://sachinshrestha.com/) · [Projects](https://sachinshrestha.com/#projects) · [HackGB](https://sachinshrestha.com/#hackgb)
 
-## Overview
-This is my personal portfolio website, built to showcase my skills, projects, and professional experience. The site features a modern, responsive design with dark/light mode toggle and includes **SacAI**, a personal AI assistant powered by Azure OpenAI. SacAI can answer questions about me and provides interactive chat functionality.
+![Sachin Shrestha’s portfolio in the evening theme](./Resources/Images/portfolio-evening.webp)
 
-## Project Structure
-```
-portfolio-website/
-├── index.html              # Main HTML file with all website sections
-├── styles.css              # Global styles for the website
-├── Scripts/               
-│   ├── animation.js        # Handles animations and visual effects
-│   └── scripts.js          # Core functionality including theme toggle
-├── chatbot/                # SacAI chatbot components
-│   ├── css/
-│   │   └── chatbot.css     # Styles specific to the chatbot interface
-│   └── Scripts/
-│       └── chatbot.js      # Chatbot functionality and Azure OpenAI integration
-├── Resources/              # Assets and images
-│   └── Images/             # Website images and icons
-└── server.js               # Backend API for SacAI chatbot integration
-```
+My portfolio brings together software projects, data engineering, computer vision, student leadership and a gallery of design work and sketches. The two Himalayan scenes are AI-generated illustrations inspired by Nepal. The HackGB illustration comes from my [event website repository](https://github.com/shrestha-sachin/hackgb-2026).
 
-## Features
-- **Responsive Design:** Optimized for desktop, tablet, and mobile devices
-- **Theme Toggle:** Switch between dark and light modes with saved preferences
-- **Interactive UI:** Smooth animations and transitions enhance user experience
-- **Project Showcase:** Filterable gallery of professional work
-- **Experience Timeline:** Visual representation of professional journey
-- **SacAI Chatbot:** Personal AI assistant that answers questions (main chat on all devices, floating widget on desktop)
-- **Contact Form:** Easy way for visitors to connect with me
+## Frontend
 
-## Technologies Used
-- **Frontend:** HTML5, CSS3, JavaScript, TailwindCSS
-- **Backend:** Node.js, Express
-- **Cloud Services:** Azure OpenAI, Azure App Service (Free tier)
-- **Deployment:** GitHub Pages (frontend), Azure App Service (backend)
+The React site uses Vite, local fonts and Lucide icons. From `frontend`, run `npm ci` and `npm run dev`. See the [frontend guide](./frontend/README.md) for the production build, browser tests and GitHub Pages workflow.
 
-## SacAI Integration
-SacAI is available in two ways:
-- Main chat interface in the dedicated chatbot section (all devices)
-- Floating chat widget for quick access (desktop only)
+![Portfolio in the morning theme](./Resources/Images/portfolio-morning.webp)
 
-The backend is hosted on Azure App Service and connects to Azure OpenAI for generating responses.
+## SacAI
 
-## Deployment
-- **Frontend:** Deployed on GitHub Pages at [sachinshrestha.com](https://sachinshrestha.com)
-- **Backend:** Hosted on Azure App Service to securely handle API keys
+The Express service in `server.js` runs separately on Azure App Service. In the repository root, install dependencies with `npm ci` and start it with `npm start`. Use server-side environment variables for `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION` and `AZURE_OPENAI_API_KEY`. Do not commit credentials.
 
-## Local Setup
-To run this project locally:
-1. Clone the repository
-2. Set up environment variables for Azure OpenAI in a `.env` file
-3. Run `npm install` to install dependencies
-4. Start the backend with `node server.js`
-5. Open `index.html` in your browser
+The health route is `GET /health`. If the hosted assistant is unavailable, the widget offers labeled answers from the portfolio. The contact and newsletter forms use FormSubmit. Neither requires Azure.
 
-[Visit my portfolio website](https://sachinshrestha.com)
+[Third-party notices](./frontend/THIRD_PARTY_NOTICES.txt)

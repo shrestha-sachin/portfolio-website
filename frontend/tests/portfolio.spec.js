@@ -1,0 +1,261 @@
+import { test, expect } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+
+const chat = '**/api/chat'
+const forms = 'https://formsubmit.co/**'
+
+test.beforeEach(async ({ page }) => {
+  // No outgoing messages, subscriptions or tracking in the browser suite.
+  await page.route('**/*', (route) => {
+    const { hostname } = new URL(route.request().url())
+    return hostname === '127.0.0.1' ? route.continue() : route.abort()
+  })
+  await page.goto('/')
+  await expect(page.locator('h1')).toBeVisible()
+})
+
+test('navigation, downloads, keyboard and theme preferences', async ({ page }) => {
+  const download = page.waitForEvent('download')
+  await page.getByRole('link', { name: /Download résumé/ }).click()
+  const file = await download
+  expect(file.suggestedFilename()).toMatch(/\.pdf$/)
+  expect((await readFile(await file.path())).subarray(0, 5).toString()).toBe('%PDF-')
+  await page.locator('.nav-actions button').click()
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  await page.locator('.nav-actions button').click()
+  expect(
+    await page
+      .locator('a[href^="#"]')
+      .evaluateAll((links) =>
+        links.filter((a) => !document.getElementById(a.hash.slice(1))).map((a) => a.href),
+      ),
+  ).toEqual([])
+  await page.getByText('View projects').click()
+  await expect(page.locator('#projects h2')).toBeInViewport()
+  await page.locator('nav a[href="#about"]').click()
+  for (const id of ['education', 'skills']) {
+    await page.locator('#' + id + ' summary').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#' + id)).toHaveAttribute('open', '')
+  }
+  await page.locator('nav a[href="#leadership"]').click()
+  await expect(page.locator('#hackgb h3')).toBeInViewport()
+  await expect(page.locator('.press a')).toHaveCount(2)
+  await page.locator('.talk').click()
+  await expect(page.locator('.contact-form')).toBeInViewport()
+  await page.getByText('Back to top').click()
+  await expect(page.locator('h1')).toBeInViewport()
+  for (const detail of await page.locator('details').all()) {
+    const state = await detail.evaluate((e) => e.open)
+    await detail.locator('summary').click()
+    expect(await detail.evaluate((e) => e.open)).toBe(!state)
+  }
+})
+
+test('gallery filters, every modal, image loading and arrow keys', async ({ page }) => {
+  const failures = []
+  page.on('pageerror', (e) => failures.push(e.message))
+  page.on('response', (r) => {
+    if (r.status() >= 400) failures.push(r.url())
+  })
+  await page.route('https://www.youtube-nocookie.com/**', (r) =>
+    r.fulfill({ contentType: 'text/html', body: '<p>Player</p>' }),
+  )
+  const modal = page.locator('dialog')
+  for (const [name, count] of Object.entries({
+    featured: 3,
+    software: 7,
+    design: 5,
+    sketches: 5,
+    videos: 3,
+  })) {
+    await page.locator('#' + name).click()
+    await expect(page.locator('.project')).toHaveCount(count)
+    await page.locator('.project').first().click()
+    await expect(modal).toBeVisible()
+    for (let i = 0; i < count; i++) {
+      const title = await page.locator('.project strong').nth(i).innerText()
+      await expect(modal.locator('h3')).toHaveText(title)
+      if (await modal.locator('img').count()) {
+        await modal.locator('img').evaluate((img) => img.decode())
+        expect(await modal.locator('img').evaluate((img) => img.naturalWidth)).toBeGreaterThan(0)
+      }
+      if (name === 'videos') {
+        await expect(modal.locator('iframe')).toHaveAttribute('src', /youtube-nocookie.com\/embed\/.+/)
+        await expect(modal.getByText('Watch on YouTube')).toBeVisible()
+      }
+      expect(
+        await modal
+          .locator('a')
+          .evaluateAll((links) =>
+            links.every((a) => a.protocol === 'https:' || a.href.includes('/Resources/')),
+          ),
+      ).toBe(true)
+      if (i === 0) await page.keyboard.press('ArrowRight')
+      else await modal.getByRole('button', { name: 'Next project' }).click()
+    }
+    await page.keyboard.press('ArrowLeft')
+    await expect(modal.locator('h3')).toHaveText(
+      await page.locator('.project strong').last().innerText(),
+    )
+    await page.keyboard.press('Escape')
+    await expect(modal).toHaveCount(0)
+    await expect(page.locator('.project').first()).toBeFocused()
+  }
+  expect(failures).toEqual([])
+})
+
+test('mobile navigation, deep links and horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('nav')).toBeHidden()
+  await page.getByRole('button', { name: 'Open menu' }).click()
+  await page.locator('nav a[href="#projects"]').click()
+  await expect(page.locator('nav')).toBeHidden()
+  await expect(page.locator('#projects h2')).toBeInViewport()
+  await page.goto('/#sketches')
+  await expect(page.locator('#sketches')).toHaveAttribute('aria-pressed', 'true')
+  await page.goto('/#awards')
+  await page.reload()
+  await expect(page.locator('#awards')).toHaveAttribute('open', '')
+  await expect(page.locator('#awards summary')).toBeInViewport()
+  await page.evaluate(() =>
+    document.querySelectorAll('details').forEach((el) => {
+      el.open = true
+    }),
+  )
+  for (const width of [
+    320, 360, 375, 390, 430, 599, 700, 701, 768, 820, 821, 940, 941, 1024, 1280, 1440, 1920,
+  ]) {
+    await page.setViewportSize({ width, height: 840 })
+    await page.evaluate(() => document.fonts.ready)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), String(width)).toBe(width)
+    const overlaps = await page.evaluate(() => {
+      const nodes = [...document.querySelectorAll('header a,header button,.assistant')].filter(
+        (el) => el.offsetWidth,
+      )
+      return nodes
+        .filter((el) => {
+          const r = el.getBoundingClientRect()
+          return nodes.some((other) => {
+            const b = other.getBoundingClientRect()
+            return (
+              other !== el &&
+              b.left < r.right - 1 &&
+              b.right > r.left + 1 &&
+              b.top < r.bottom &&
+              b.bottom > r.top
+            )
+          })
+        })
+        .map((e) => e.outerHTML.slice(0, 50))
+    })
+    expect(overlaps, String(width)).toEqual([])
+  }
+})
+
+test('form validation, explicit delivery confirmation, errors and copying the email', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.getByLabel('Copy email address').click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual(
+    'sachinshrestha2635@gmail.com',
+  )
+  let success = false
+  let submissions = 0
+  await page.route(forms, (r) => {
+    submissions++
+    return r.fulfill({ json: { success: String(success) } })
+  })
+  const form = page.locator('.contact-form')
+  await form.locator('button').click()
+  expect(submissions).toBe(0)
+  await form.getByLabel('Name').fill('Portfolio Test')
+  await form.getByLabel('Email').fill('reader@example.com')
+  await form.getByLabel('Message').fill('   ')
+  await form.locator('button').click()
+  expect(submissions).toBe(0)
+  await form.getByLabel('Message').fill('Test message')
+  await form.locator('button').click()
+  await expect(form.getByRole('status')).toContainText('couldn’t confirm')
+  await expect(form.getByLabel('Message')).toHaveValue('Test message')
+  success = true
+  await form.locator('button').click()
+  await expect(form.getByRole('status')).toContainText('submitted')
+  await expect(form.getByLabel('Message')).toHaveValue('')
+  await page.locator('.subscribe summary').click()
+  const signup = page.locator('.newsletter')
+  await signup.getByLabel('Email').fill('reader@example.com')
+  await signup.getByText('Subscribe').click()
+  await expect(signup.getByRole('status')).toContainText('request sent')
+  expect(submissions).toBe(3)
+})
+
+test('chat replies, offline recovery, history and clear', async ({ page }) => {
+  await page.route(chat, (r) =>
+    r.fulfill({ json: { choices: [{ message: { content: 'Test answer' } }] } }),
+  )
+  const ask = page.getByRole('button', { name: 'Ask SacAI' })
+  await ask.click()
+  await page.getByText('What did Sachin build?').click()
+  await expect(page.locator('.chat-log')).toContainText('Test answer')
+  await page.keyboard.press('Escape')
+  await ask.click()
+  await expect(page.locator('.chat-log')).toContainText('Test answer')
+  await page.getByLabel('Clear chat').click()
+  await expect(page.locator('.chat-log')).not.toContainText('Test answer')
+  await page.route(chat, (r) => r.fulfill({ status: 503, json: {} }))
+  const input = page.getByLabel('Question for SacAI')
+  await input.fill('Tell me about HackGB')
+  await input.press('Enter')
+  await expect(page.locator('.chat-log')).toContainText('58 hackers')
+  await page.getByText('Go to HackGB').click()
+  await expect(page.locator('dialog')).toHaveCount(0)
+  await expect(page.locator('#hackgb h3')).toBeInViewport()
+})
+
+test('automated accessibility checks in both themes, viewer and chat', async ({ page }) => {
+  await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
+  async function check() {
+    const results = await page.evaluate(async () => {
+      const result = await window.axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] })
+      return result.violations.map((v) => [
+        v.id,
+        v.nodes.map((n) => [n.target, n.failureSummary]).slice(0, 3),
+      ])
+    })
+    expect.soft(results).toEqual([])
+  }
+  await check()
+  await page.locator('.nav-actions button').click()
+  await check()
+  await page.locator('.project').first().click()
+  await check()
+  await page.keyboard.press('Escape')
+  await page.locator('.assistant').click()
+  await check()
+})
+
+test('mobile dialogs, résumé visibility and portrait layouts', async ({ page }) => {
+  for (const [width, height] of [[320, 568], [375, 667], [393, 852], [768, 1024], [844, 390]]) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(() => document.fonts.ready)
+    const hero = await page.locator('#home').boundingBox()
+    const buttons = await page.locator('#home .actions').boundingBox()
+    const links = await page.locator('.hero-links').boundingBox()
+    expect(buttons.y + buttons.height).toBeLessThan(links.y)
+    expect(buttons.x + buttons.width).toBeLessThanOrEqual(hero.width)
+    await page.locator('.assistant').click()
+    await expect(page.locator('.composer input')).toBeInViewport()
+    await page.getByLabel('Close', { exact: true }).click()
+    await page.locator('.project').first().click()
+    await expect(page.locator('.viewer-nav')).toBeInViewport()
+    await page.getByLabel('Close', { exact: true }).click()
+    await page.locator('.wordmark').click()
+    await expect(page.locator('h1')).toBeInViewport()
+  }
+})

@@ -1,313 +1,259 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUp, Mic, RotateCcw, Smile, Sparkles, Square } from 'lucide-react'
+import { Modal } from './Shared'
+import { personalInfo, software, experience } from '../data'
+
+const endpoint = import.meta.env.VITE_CHAT_URL || 'https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat'
+const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?']
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
+
+// When the hosted service is unavailable, only quote known portfolio information.
+function localAnswer(question) {
+  const project = software.find((p) => question.toLowerCase().includes(p.title.toLowerCase()))
+  if (project) return [project.description, 'projects']
+  if (/contact|email|linkedin|reach|hire/i.test(question))
+    return ['You can reach Sachin at ' + personalInfo.email + ' or via LinkedIn.', 'contact']
+  if (/hackgb|hackathon|gdg|leadership|community/i.test(question))
+    return [
+      'Sachin founded GDG on Campus at UW–Green Bay and led HackGB in October 2026. In 24 hours, 58 hackers submitted 24 projects.',
+      'hackgb',
+    ]
+  if (/experience|intern|worked|job|fti|faith|employ/i.test(question))
+    return [
+      experience.map((j) => j.role + ' at ' + j.company + ' (' + j.period + ')').join('. ') + '.',
+      'experience',
+    ]
+  if (/educat|graduat|school|college|study|university/i.test(question))
+    return [
+      'Sachin studies computer science with an emphasis in AI at UW–Green Bay. He expects to graduate in May 2027.',
+      'education',
+    ]
+  if (/skills|stack|languages|tools/i.test(question))
+    return [
+      'Sachin works with Python, SQL, React, Flask, BigQuery and PyTorch, among other tools.',
+      'skills',
+    ]
+  if (/project|build|built|capstone|vision|pothole/i.test(question))
+    return [
+      'His capstone uses computer vision to verify pothole reports. He also built XChange with his HackPrinceton team and worked on Connect Well Nepal, a telehealth prototype.',
+      'projects',
+    ]
+  return [
+    'I can’t check that right now. Try asking about projects, experience, education or HackGB, or ask Sachin directly.',
+    'contact',
+  ]
+}
 
 export default function Chatbot() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      role: 'assistant',
-      content: "Hello! I'm SacAI. How can I help you today?",
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    }
-  ]);
-  const [input, setInput] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const [emojiOpen, setEmojiOpen] = useState(false);
-  const [isListening, setIsListening] = useState(false);
+  const [open, setOpen] = useState(false)
+  const [messages, setMessages] = useState([])
+  const [input, setInput] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [emoji, setEmoji] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [voiceNotice, setVoiceNotice] = useState('')
+  const recognition = useRef(null)
+  const pending = useRef(null)
+  const log = useRef(null)
+  const field = useRef(null)
 
-  const messagesEndRef = useRef(null);
-  const textareaRef = useRef(null);
-  const recognitionRef = useRef(null);
-
-  // Auto-scroll to bottom of chat body
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, isTyping]);
+    if (open && log.current) log.current.scrollTop = log.current.scrollHeight
+  }, [messages, busy, open])
 
-  // Set up Speech Recognition
-  useEffect(() => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (SpeechRecognition) {
-      const rec = new SpeechRecognition();
-      rec.continuous = false;
-      rec.interimResults = false;
-      rec.lang = 'en-US';
+  function stopVoice() {
+    recognition.current?.abort()
+    recognition.current = null
+    setListening(false)
+    setVoiceNotice('')
+  }
 
-      rec.onstart = () => {
-        setIsListening(true);
-      };
-
-      rec.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        setInput((prev) => prev + (prev ? ' ' : '') + transcript);
-      };
-
-      rec.onerror = (e) => {
-        console.error('Speech recognition error', e);
-        setIsListening(false);
-      };
-
-      rec.onend = () => {
-        setIsListening(false);
-      };
-
-      recognitionRef.current = rec;
-    }
-  }, []);
-
-  // Handle textarea height auto-resizing
-  useEffect(() => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
-      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
-    }
-  }, [input]);
-
-  const toggleVoice = () => {
-    if (!recognitionRef.current) {
-      alert("Speech recognition is not supported in this browser. Please try Chrome or Safari.");
-      return;
-    }
-    if (isListening) {
-      recognitionRef.current.stop();
-    } else {
-      recognitionRef.current.start();
-    }
-  };
-
-  const handleSend = async () => {
-    if (!input.trim()) return;
-
-    const userMessage = {
-      role: 'user',
-      content: input.trim(),
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setInput('');
-    setIsTyping(true);
-
+  function dictate() {
+    if (listening) return stopVoice()
     try {
-      // Gather chat history for Azure OpenAI API
-      const conversationHistory = [...messages, userMessage]
-        .filter((msg) => msg.role === 'user' || msg.role === 'assistant')
-        .map((msg) => ({
-          role: msg.role,
-          content: msg.content
-        }));
-
-      const response = await fetch('https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ messages: conversationHistory })
-      });
-
-      if (!response.ok) {
-        throw new Error(`API error: ${response.status}`);
+      const rec = new Speech()
+      recognition.current = rec
+      rec.lang = 'en-US'
+      rec.onresult = (e) => {
+        if (recognition.current === rec)
+          setInput((value) => (value + ' ' + e.results[0][0].transcript).trim().slice(0, 1000))
       }
-
-      const data = await response.json();
-      const botResponse = data.choices[0].message.content;
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          content: botResponse,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    } catch (error) {
-      console.error('Error connecting to SacAI backend API:', error);
-      setMessages((prev) => [
-        ...prev,
-        {
-          role: 'assistant',
-          content: "I'm sorry, I'm having trouble connecting right now. Please try again later.",
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    } finally {
-      setIsTyping(false);
+      rec.onend = () => {
+        if (recognition.current === rec) setListening(false)
+      }
+      rec.onerror = () => {
+        if (recognition.current === rec)
+          setVoiceNotice('Voice input unavailable. Type a question instead.')
+      }
+      setVoiceNotice('')
+      rec.start()
+      setListening(true)
+    } catch {
+      setVoiceNotice('Voice input unavailable. Type a question instead.')
     }
-  };
+  }
 
-  const clearChat = () => {
-    setMessages([
-      {
-        role: 'assistant',
-        content: "Hello! I'm SacAI. How can I help you today?",
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      }
-    ]);
-  };
+  function clear() {
+    pending.current?.abort()
+    pending.current = null
+    setBusy(false)
+    setMessages([])
+    setInput('')
+    setEmoji(false)
+    stopVoice()
+    field.current?.focus()
+  }
 
-  const insertEmoji = (emoji) => {
-    setInput((prev) => prev + emoji);
-    setEmojiOpen(false);
-  };
+  async function send(value) {
+    const question = value.trim()
+    if (!question || busy) return
+    const next = [...messages, { role: 'user', content: question }]
+    setMessages(next)
+    stopVoice()
+    setInput('')
+    setEmoji(false)
+    setBusy(true)
+    field.current?.focus()
+    const request = new AbortController()
+    pending.current = request
+    const timer = setTimeout(() => request.abort(), 12000)
+    let reply
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: next.slice(-9).map(({ role, content }) => ({ role, content })),
+        }),
+        signal: request.signal,
+      })
+      const data = await response.json()
+      const content = data.choices?.[0]?.message?.content
+      if (!response.ok || typeof content !== 'string' || !content.trim()) throw new Error('No reply')
+      reply = { role: 'assistant', content }
+    } catch {
+      const [content, section] = localAnswer(question)
+      reply = { role: 'assistant', content, section }
+    } finally {
+      clearTimeout(timer)
+    }
+    if (pending.current === request) {
+      setMessages([...next, reply])
+      pending.current = null
+      setBusy(false)
+    }
+  }
 
-  const emojis = ['😊', '👍', '🔥', '💻', '💡', '🚀', '⭐', '😂', '🎓', '🛠️', '🎨', '✨'];
-
+  function close() {
+    stopVoice()
+    setOpen(false)
+    setEmoji(false)
+  }
   return (
     <>
-      {/* Floating Chatbot Toggle Trigger Button */}
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-8 right-8 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 to-purple-600 text-white flex items-center justify-center shadow-lg hover:scale-110 active:scale-95 transition-all duration-300 glow"
-        title="Chat with SacAI"
-      >
-        <i className={`fas ${isOpen ? 'fa-comment-slash' : 'fa-comment-alt'} text-xl`}></i>
+      <button className="assistant" aria-label="Ask SacAI" onClick={() => setOpen(true)}>
+        <Sparkles size={19} />
+        <span>Ask SacAI</span>
       </button>
-
-      {/* Floating Chat Container Widget */}
-      <div
-        className={`fixed bottom-24 right-8 z-40 w-[350px] sm:w-[400px] h-[550px] chat-container transition-all duration-300 flex flex-col ${
-          isOpen ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-10 pointer-events-none'
-        }`}
-      >
-        {/* Header */}
-        <div className="chat-header p-4 flex items-center justify-between text-white">
-          <h3 className="font-bold flex items-center gap-2">
-            <i className="fas fa-robot text-lg"></i> Chat with SacAI
-          </h3>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={clearChat}
-              className="p-1.5 hover:bg-white/20 rounded transition-colors text-white/90 hover:text-white"
-              title="Clear Conversation"
-            >
-              <i className="fas fa-redo text-sm"></i>
-            </button>
-            <button
-              onClick={() => setIsOpen(false)}
-              className="p-1.5 hover:bg-white/20 rounded transition-colors text-white/90 hover:text-white"
-              title="Minimize"
-            >
-              <i className="fas fa-times text-sm"></i>
+      {open && (
+        <Modal label="Ask SacAI" className="chat" close={close}>
+          <div className="chat-header">
+            <Sparkles size={22} />
+            <strong>SacAI</strong>
+            <button onClick={clear} className="icon-button" title="Clear chat" aria-label="Clear chat">
+              <RotateCcw size={17} />
             </button>
           </div>
-        </div>
-
-        {/* Chat Messages Body */}
-        <div className="chat-body flex-1 p-4 flex flex-col space-y-4">
-          {messages.map((msg, index) => (
-            <div
-              key={index}
-              className={`flex flex-col max-w-[80%] ${
-                msg.role === 'user' ? 'self-end items-end' : 'self-start items-start'
-              }`}
-            >
-              <div
-                className={`p-3 rounded-2xl text-sm leading-relaxed ${
-                  msg.role === 'user'
-                    ? 'bg-blue-600 text-white rounded-br-none shadow-md'
-                    : 'bg-white dark:bg-gray-700 text-gray-800 dark:text-white rounded-bl-none shadow-sm border border-gray-100 dark:border-gray-600'
-                }`}
+          <div className="chat-log" ref={log} role="log" aria-label="Conversation">
+            <p>Hi, I’m Sachin’s AI assistant. Ask me about his work, studies or HackGB.</p>
+            {!messages.length && (
+              <div className="suggestions">
+                {suggestions.map((q) => (
+                  <button key={q} onClick={() => send(q)}>
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
+            {messages.map((m, i) => (
+              <p key={i} className={m.role}>
+                {m.section && <small>Offline · From this portfolio</small>}
+                {m.content}
+                {m.section && (
+                  <a className="inline-link" href={'#' + m.section} onClick={close}>
+                    Go to {m.section === 'hackgb' ? 'HackGB' : m.section}
+                  </a>
+                )}
+              </p>
+            ))}
+            {busy && <p role="status">Thinking…</p>}
+          </div>
+          <form
+            className="composer"
+            onSubmit={(e) => {
+              e.preventDefault()
+              send(input)
+            }}
+          >
+            {voiceNotice && <p role="status">{voiceNotice}</p>}
+            {emoji && (
+              <div className="emoji">
+                {['👋', '🙂', '💡', '🚀', '🙏'].map((icon) => (
+                  <button
+                    key={icon}
+                    type="button"
+                    onClick={() => {
+                      setInput((input + icon).slice(0, 1000))
+                      setEmoji(false)
+                      field.current?.focus()
+                    }}
+                  >
+                    {icon}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div>
+              <input
+                type="text"
+                aria-label="Question for SacAI"
+                value={input}
+                ref={field}
+                maxLength={1000}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={listening ? 'Listening…' : 'Ask a question…'}
+              />
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Insert emoji"
+                aria-expanded={emoji}
+                onClick={() => setEmoji(!emoji)}
               >
-                {msg.content}
-              </div>
-              <span className="text-[10px] text-gray-400 mt-1 px-1">
-                {msg.timestamp}
-              </span>
-            </div>
-          ))}
-
-          {/* Typing Indicator */}
-          {isTyping && (
-            <div className="flex flex-col self-start items-start max-w-[80%]">
-              <div className="p-3 bg-white dark:bg-gray-700 text-gray-800 dark:text-white rounded-2xl rounded-bl-none shadow-sm border border-gray-100 dark:border-gray-600">
-                <div className="flex items-center gap-1">
-                  <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce"></div>
-                  <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce delay-100"></div>
-                  <div className="w-2 h-2 rounded-full bg-gray-400 animate-bounce delay-200"></div>
-                </div>
-              </div>
-            </div>
-          )}
-          
-          <div ref={messagesEndRef} />
-        </div>
-
-        {/* Input area */}
-        <div className="chat-input-container p-3 bg-gray-50 dark:bg-gray-800 border-t border-gray-150 dark:border-gray-700 flex flex-col gap-2 relative">
-          
-          {/* Emoji Popover */}
-          {emojiOpen && (
-            <div className="absolute bottom-16 left-3 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-xl shadow-lg p-2.5 grid grid-cols-6 gap-2 z-50">
-              {emojis.map((emoji) => (
+                <Smile size={18} />
+              </button>
+              {Speech && (
                 <button
-                  key={emoji}
-                  onClick={() => insertEmoji(emoji)}
-                  className="text-xl hover:scale-125 transition-transform"
+                  type="button"
+                  className="icon-button"
+                  aria-label={listening ? 'Stop listening' : 'Voice input'}
+                  onClick={dictate}
                 >
-                  {emoji}
+                  {listening ? <Square size={16} /> : <Mic size={18} />}
                 </button>
-              ))}
-            </div>
-          )}
-
-          {/* Text input wrapper */}
-          <div className="chat-input-wrapper flex items-end p-1 rounded-xl border border-gray-200 dark:border-gray-600 shadow-sm focus-within:ring-2 focus-within:ring-blue-500/20">
-            {/* Feature buttons */}
-            <div className="flex items-center p-1 gap-1">
+              )}
               <button
-                type="button"
-                onClick={() => setEmojiOpen(!emojiOpen)}
-                className="w-8 h-8 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 hover:text-blue-500 transition-colors flex items-center justify-center"
-                title="Insert emoji"
+                className="icon-button send"
+                aria-label="Send question"
+                disabled={busy || !input.trim()}
               >
-                <i className="far fa-smile text-lg"></i>
-              </button>
-              <button
-                type="button"
-                onClick={toggleVoice}
-                className={`w-8 h-8 rounded-full transition-colors flex items-center justify-center ${
-                  isListening
-                    ? 'bg-red-500 text-white animate-pulse'
-                    : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-500 hover:text-blue-500'
-                }`}
-                title="Voice input"
-              >
-                <i className="fas fa-microphone text-lg"></i>
+                <ArrowUp size={20} />
               </button>
             </div>
-
-            {/* Input textarea */}
-            <textarea
-              ref={textareaRef}
-              rows={1}
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  handleSend();
-                }
-              }}
-              placeholder={isListening ? "Listening..." : "Ask SacAI anything..."}
-              className="chat-input flex-1 outline-none text-sm p-2 bg-transparent dark:text-white resize-none"
-              style={{ maxHeight: '120px' }}
-            />
-
-            {/* Send button */}
-            <button
-              onClick={handleSend}
-              disabled={!input.trim()}
-              className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
-                input.trim()
-                  ? 'bg-blue-600 text-white hover:bg-blue-700'
-                  : 'text-gray-300 dark:text-gray-600 cursor-not-allowed'
-              }`}
-            >
-              <i className="fas fa-paper-plane text-sm"></i>
-            </button>
-          </div>
-        </div>
-      </div>
+            <p>Sent to an AI service. Avoid sharing private details.</p>
+          </form>
+        </Modal>
+      )}
     </>
-  );
+  )
 }
-export { Chatbot };

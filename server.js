@@ -5,7 +5,7 @@ const axios = require('axios');
 
 const app = express();
 app.use(cors({
-  origin: ['https://sachinshrestha.com', 'sachinshrestha.com', 'http://localhost:3000'],
+  origin: ['https://sachinshrestha.com', 'https://www.sachinshrestha.com', 'http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:5173'],
   methods: ['GET', 'POST'],
   allowedHeaders: ['Content-Type']
 }));
@@ -14,12 +14,24 @@ app.use(express.json());
 // API endpoint to proxy Azure OpenAI requests
 app.post('/api/chat', async (req, res) => {
   try {
-    const { messages } = req.body;
+    const messages = req.body?.messages;
+    if (!Array.isArray(messages) || !messages.length || messages.length > 20 ||
+        messages.some(m => !['assistant', 'user'].includes(m?.role) ||
+          typeof m.content !== 'string' || !m.content.trim() || m.content.length > 6000) ||
+        messages.at(-1).role !== 'user') {
+      return res.status(400).json({ error: 'Invalid conversation' });
+    }
+    if (!process.env.AZURE_OPENAI_ENDPOINT || !process.env.AZURE_OPENAI_DEPLOYMENT ||
+        !process.env.AZURE_OPENAI_API_VERSION || !process.env.AZURE_OPENAI_API_KEY) {
+      return res.status(503).json({ error: 'Assistant unavailable' });
+    }
 
     const systemMessage = {
       role: "system",
       content: `You are SacAI, a personal assistant for users who chat with you. 
-      Always be helpful, friendly, and knowledgeable about Sachin's background.
+      Answer concisely in plain text using only Sachin’s public profile below. If a detail is missing,
+      say you cannot confirm it and direct the visitor to the contact section. Do not infer personal
+      details or commitments. Never claim to send messages or schedule meetings.
       
       SACHIN SHRESTHA
       Address: Green Bay, WI, USA
@@ -28,7 +40,7 @@ app.post('/api/chat', async (req, res) => {
       EDUCATION
       University of Wisconsin - Green Bay
       Bachelor of Science in Computer Science (Emphasis in Artificial Intelligence) | Expected May 2027
-      • GPA: 3.82/4.00, Senior – Dean’s List (High Honors)
+      • GPA: 3.83/4.00, Senior – Dean’s List (High Honors)
       
       The College of Idaho
       Undergraduate, Computer Science | 2023 - 2024
@@ -43,8 +55,8 @@ app.post('/api/chat', async (req, res) => {
       EXPERIENCE
       Faith Technologies Incorporated | Appleton, WI
       Data Engineering Intern | June 2026 – August 2026
-      • Engineered and optimized data pipelines within Google Cloud Platform (GCP) using SQL and Python to support parametric estimation projects. Executed comprehensive data quality assessments and conducted Margin and Excellerate Labor analyses, regularly presenting insights to key stakeholders.
-      • Designed interface mockups for a Data & Analytics KPI Dashboard using Figma and contributed to the development of enterprise AI solutions, including automated safety bots. Managed project workflows under Agile/Scrum.
+      • Built BigQuery transformations and validation checks in the Data & Analytics team. Used Python and K-means clustering for parametric estimation and analyzed margins and labor utilization.
+      • Migrated a safety chatbot from a notebook to React and Flask with Plotly dashboards.
 
       Alive & Kickin’ Pizza Crust | Green Bay, WI
       IT Intern | Jan. 2025 – Aug. 2025
@@ -59,21 +71,22 @@ app.post('/api/chat', async (req, res) => {
 
       LEADERSHIP & AFFILIATION
       Uunchai Summer Cohort 2026 | Remote
-      Project Mentor | Direct-to-Retail Agricultural Marketplace | Summer 2026
-      • Directed a 6-week Agile mentorship program, leading a 6-member team to engineer a Progressive Web Application (PWA) that mitigates agricultural supply chain inefficiencies in Nepal.
+      Project Co-Mentor | Anvaya, a marketplace connecting farmers and retailers | Summer 2026
+      • Co-mentored six high school students in Nepal over six weeks.
       • Architected a Node.js and PostgreSQL backend featuring offline data synchronization via IndexedDB and secured digital payments through an eSewa HMAC-SHA256 cryptographic handshake.
 
       Google Developer Groups (GDG) on Campus - UWGB | Green Bay, WI
       Founder & President | Nov. 2025 – Present
       • Founded the first GDG chapter at UWGB by drafting the governing constitution, securing official university approval, and directing a core executive board to lead campus-wide technology programs.
       • Organized technical workshops and represented UWGB at Google I/O and the North America GDG Summit. GDG won Rising Student Organization of the Year (2025–26).
-      • Led HackGB, UW–Green Bay’s first collegiate hackathon, Oct. 17–18, 2026. Over 100 attendees and $12,000+ in prizes. Interview: https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/ Recap: https://www.startupwi.org/blog/hackgb-2026-recap
+      • Led HackGB, UW–Green Bay’s first collegiate hackathon, Oct. 17–18, 2026. Over 100 attendees, including 58 hackers who submitted 24 projects. Interview: https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/ Recap: https://www.startupwi.org/blog/hackgb-2026-recap
       President | Nepalese Students’ Association at UW–Green Bay | 2026 – Present
       • Organized Dashain for 120+ guests, Tihar, Deusi Bhailo and flood relief fundraising.
 
       AWARDS
       • Sherry Anklam Memorial Award (2026): Awarded a $1,000 grant from the NEW AITP SAMA Committee.
-      • HackPrinceton Winner (2024): Won 2nd Place for Most Impactful Use of X API (Top 12 out of 194 projects).
+      • Carl E. Krog Memorial Scholarship and Foundations Health & Wholeness Scholarship (2026–27).
+      • HackPrinceton (Fall 2025), XChange: Won 2nd Place for Most Impactful Use of X API (Top 12 out of 194 projects).
       • I-Fit Challenge Winner (2022): Secured $500 Grant at Iowa State University.
       • National Young Scientists’ Summit (2021): 1st Runner-up in Environmental Science.
       • Dean’s List: Achieved High Honors across 5 consecutive semesters at UW-Green Bay and C of I.
@@ -97,7 +110,7 @@ app.post('/api/chat', async (req, res) => {
     };
 
     // Prepend system message to conversation
-    const fullMessages = [systemMessage, ...messages];
+    const fullMessages = [systemMessage, ...messages.map(({ role, content }) => ({ role, content }))];
 
     const response = await axios.post(
       `${process.env.AZURE_OPENAI_ENDPOINT}/openai/deployments/${process.env.AZURE_OPENAI_DEPLOYMENT}/chat/completions?api-version=${process.env.AZURE_OPENAI_API_VERSION}`,
@@ -110,6 +123,7 @@ app.post('/api/chat', async (req, res) => {
         presence_penalty: 0
       },
       {
+        timeout: 11000,
         headers: {
           'Content-Type': 'application/json',
           'api-key': process.env.AZURE_OPENAI_API_KEY
@@ -119,7 +133,7 @@ app.post('/api/chat', async (req, res) => {
 
     res.json(response.data);
   } catch (error) {
-    console.error('Error calling Azure OpenAI:', error.response?.data || error.message);
+    console.error('Azure OpenAI request failed', error.response?.status || error.code);
     res.status(500).json({ error: 'Failed to process request' });
   }
 });
