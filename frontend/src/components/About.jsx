@@ -24,18 +24,19 @@ export default function About() {
             From Nepal to Wisconsin<span>.</span>
           </SectionHeading>
           <p>
-            I grew up in Damauli, studied in Idaho and now call Green Bay home. I’m a computer science
-            senior at UW–Green Bay with an emphasis in artificial intelligence. I graduate in May 2027.
+            I grew up in Damauli, Nepal, and started college in Idaho. Now I’m a computer science
+            senior at UW–Green Bay. I’m studying AI and expect to graduate in May 2027.
           </p>
           <p>
-            At FTI, I worked on catching errors before they reached a report. My capstone asks a similar
-            question about road video. Can a model tell the difference between a pothole and a shadow?
+            On campus, I lead our Google Developer Groups chapter and the Nepalese Students’
+            Association. I co-founded{' '}
+            <a className="inline-link" href="#togress">Togress</a> to make it easier for new
+            officers to pick up where the last team left off.
           </p>
           <p>
-            Outside class, I lead two student organizations. On quieter days, you’ll find me hiking or
-            working on a{' '}
+            I also like hiking and drawing{' '}
             <a className="inline-link" href="#sketches">
-              pencil portrait
+              portraits in pencil
             </a>
             .
           </p>

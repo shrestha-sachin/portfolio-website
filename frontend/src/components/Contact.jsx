@@ -75,7 +75,7 @@ function Form({ newsletter = false }) {
               rows={5}
               required
               maxLength={4000}
-              placeholder="What would you like to work on?"
+              placeholder="What’s on your mind?"
               onChange={(e) =>
                 e.target.setCustomValidity(e.target.value.trim() ? '' : 'Please include a message.')
               }
@@ -94,7 +94,7 @@ function Form({ newsletter = false }) {
         )}
         {status === 'failed' && (
           <p>
-            I couldn’t confirm delivery. Your text is still here. Try again or{' '}
+            I couldn’t confirm that went through. Try again or{' '}
             <a className="inline-link" href={'mailto:' + personalInfo.email}>
               email me directly
             </a>
@@ -126,8 +126,7 @@ export default function Contact() {
               Let’s talk<span>.</span>
             </SectionHeading>
             <p>
-              Have a project in mind, a question about my work or an idea for HackGB? I’d love to hear
-              from you.
+              Want to work together or ask about a project? Send me a note.
             </p>
             <div className="email">
               <Mail size={20} />
@@ -150,7 +149,7 @@ export default function Contact() {
             <Socials all />
             <details className="subscribe">
               <summary>
-                Get occasional project updates <Plus className="plus" size={17} />
+                Get project updates by email <Plus className="plus" size={17} />
               </summary>
               <Form newsletter />
             </details>

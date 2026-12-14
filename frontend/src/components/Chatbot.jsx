@@ -21,27 +21,27 @@ const sectionNames = {
 function localAnswer(question) {
   if (/togress|co-?founder|wisys|innovation on[- ]ramp/i.test(question))
     return [
-      'Sachin co-founded Togress, a workspace for student organization officers. His team won 2nd place at WiSys Innovation On-Ramp.',
+      'Sachin co-founded Togress to help student clubs track tasks and deadlines. His team took second place at WiSys Innovation On-Ramp.',
       togress.id,
     ]
   if (/ubi[ -]?face[ -]?temp|thermography|temperature/i.test(question))
     return [
-      'UbiFaceTemp is an iOS and Android research prototype for studying facial video and temperature. Its test results are simulated.',
+      'Sachin’s team is studying whether a short video of a face can help estimate temperature. The iOS and Android apps currently show simulated readings.',
       'ubifacetemp',
     ]
   if (/forecast|energy|electricity|smart home/i.test(question))
     return [
-      'Sachin compared four ways to forecast appliance energy use an hour ahead. Ridge regression had the lowest test RMSE in his course progress report.',
+      'Sachin tested four ways to predict electricity use an hour ahead. Ridge regression had the lowest test RMSE at 80.90 Wh.',
       'forecasting',
     ]
   if (/pothole|road video|research poster/i.test(question))
     return [
-      'Sachin’s research poster describes grouping repeated pothole detections in road video and testing ways to filter out lookalikes such as shadows and patches.',
+      'Sachin’s poster shows how to group repeated pothole detections so the same pothole only counts once.',
       'poster',
     ]
   if (/paper|publish|publication|fedhemo|ieee|hemoglobin/i.test(question)) {
     return [
-      `Sachin coauthored FedHemo at ${fedHemo.conference}. The paper explores how to estimate hemoglobin from smartphone fingertip pulse signals using federated learning and synthetic data. DOI: ${fedHemo.doi}`,
+      `Sachin coauthored FedHemo at ${fedHemo.conference}. His team used pulse signals recorded on a phone to study how to estimate hemoglobin levels. DOI: ${fedHemo.doi}`,
       'research',
     ]
   }
@@ -51,7 +51,7 @@ function localAnswer(question) {
       'research',
     ]
   const project = software.find((p) => question.toLowerCase().includes(p.title.toLowerCase()))
-  if (project) return [project.description, 'projects']
+  if (project) return [project.title + '  ·  ' + project.summary, 'projects']
   if (/contact|email|linkedin|reach|hire/i.test(question))
     return ['You can reach Sachin at ' + personalInfo.email + ' or via LinkedIn.', 'contact']
   if (/hackgb|hackathon|gdg|leadership|community/i.test(question))
@@ -71,16 +71,16 @@ function localAnswer(question) {
     ]
   if (/skills|stack|languages|tools/i.test(question))
     return [
-      'Sachin works with Python, SQL, React, Flask, BigQuery and PyTorch, among other tools.',
+      'Sachin uses Python and PyTorch for machine learning, React and Flask for web apps, and SQL for data work.',
       'skills',
     ]
   if (/project|build|built|capstone|vision/i.test(question))
     return [
-      'His capstone uses computer vision to verify pothole reports. He also built XChange with his HackPrinceton team and worked on Connect Well Nepal, a telehealth prototype.',
+      'Sachin co-founded Togress for student clubs. He also worked on XChange, a stock trading simulator, and Connect Well Nepal, an app for booking doctor visits.',
       'projects',
     ]
   return [
-    'I can’t check that right now. Try asking about projects, experience, education or HackGB, or ask Sachin directly.',
+    'I don’t have that detail. You can ask Sachin directly.',
     'contact',
   ]
 }
@@ -206,7 +206,7 @@ export default function Chatbot() {
             </button>
           </div>
           <div className="chat-log" ref={log} role="log" aria-label="Conversation">
-            <p>Hi, I’m Sachin’s AI assistant. Ask me about his work, studies or HackGB.</p>
+            <p>I’m SacAI, Sachin’s AI assistant. What would you like to know?</p>
             {!messages.length && (
               <div className="suggestions">
                 {suggestions.map((q) => (

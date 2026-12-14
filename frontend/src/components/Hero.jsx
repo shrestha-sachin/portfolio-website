@@ -20,7 +20,7 @@ const highlights = [
     id: 'research',
     title: 'FedHemo',
     role: 'Co-author',
-    detail: 'Mobile health research at IEEE ICHI 2026',
+    detail: 'Mobile health paper · IEEE ICHI 2026',
     icon: (
       <>
         <path opacity=".55" d="M7 16C9 8 17 7 22 13c6-6 14-4 15 3M11 28l11 10 11-10" />
@@ -84,10 +84,7 @@ export default function Hero() {
           <p className="role">
             Software Engineer <span>/</span> Applied AI
           </p>
-          <p className="intro">
-            I build full-stack applications and AI tools, from a workplace safety assistant
-            to a computer vision system that spots potholes in road footage.
-          </p>
+          <p className="intro">I build full-stack apps and train AI models.</p>
           <div className="actions">
             <a href="#gallery" className="button primary">
               View projects <ArrowDown size={17} />

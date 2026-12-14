@@ -9,7 +9,7 @@ export default function Leadership() {
     <section className="section alt" id="leadership">
       <div className="wrap">
         <SectionHeading label="Leadership">
-          Community &amp; impact<span>.</span>
+          HackGB &amp; campus life<span>.</span>
         </SectionHeading>
         <article id="hackgb">
           <div className="hack-image">
@@ -29,12 +29,11 @@ export default function Leadership() {
           </div>
           <div className="hack-story">
             <p className="eyebrow">Lead organizer</p>
-            <h3>Bringing a hackathon to Green Bay</h3>
+            <h3>Why we started HackGB</h3>
             <p>
-              After traveling to hackathons across the country, I wanted students here to have that
-              experience close to home. I led the team behind HackGB, UW–Green Bay’s first collegiate
-              hackathon. We worked with campus clubs, mentors and sponsors to bring more than 100 people
-              together.
+              After traveling to hackathons, I wanted my classmates to be able to try one without
+              leaving campus. I led the team that organized HackGB, UW–Green Bay’s first collegiate
+              hackathon. Over 100 people joined us, including students, mentors and judges.
             </p>
             <dl className="numbers">
               <div>

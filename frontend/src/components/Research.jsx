@@ -98,9 +98,9 @@ function ResearchPoster() {
         <h3 id="poster-title">{poster.title}</h3>
         <Byline authors={poster.authors} />
         <p className="paper-summary">
-          A pothole can appear in dozens of video frames. We use YOLO11 to find possible potholes
-          and BoT-SORT to group repeated sightings. The poster presents early results and a plan to
-          filter out shadows, patches and manhole covers with MobileNetV3-Small.
+          The same pothole can show up in dozens of frames. We used YOLO11 to find it and
+          BoT-SORT to track it across frames so we could count it once. The poster also outlines
+          how we plan to use MobileNetV3-Small to rule out shadows and road patches.
         </p>
         <div className="paper-actions">
           <External className="button secondary" href={poster.pdf}>
@@ -121,9 +121,9 @@ function Studies() {
         </p>
         <h3 id="ubifacetemp-title">UbiFaceTemp</h3>
         <p>
-          Can facial video help estimate temperature without contact? Our iOS and Android
-          prototypes guide users through recording a short video and entering a reference
-          reading. The current prototype uses simulated results to test the workflow.
+          We’re studying whether a short video of someone’s face can help estimate their
+          temperature. Our iOS and Android apps let participants record a video and enter a
+          thermometer reading. For now, the apps show simulated results.
         </p>
       </article>
       <article id="forecasting" aria-labelledby="forecasting-title">
@@ -132,9 +132,9 @@ function Studies() {
         </p>
         <h3 id="forecasting-title">Smart home electricity forecasting</h3>
         <p>
-          I compared four ways to predict appliance energy use one hour ahead. Ridge regression
-          had the lowest test RMSE (80.90 Wh), while carrying the latest reading forward gave the
-          lowest mean absolute error (46.37 Wh).
+          I tested four ways to predict how much electricity home appliances would use an hour
+          later. Ridge regression had the lowest root mean squared error (80.90 Wh). Simply reusing
+          the last reading gave the lowest mean absolute error (46.37 Wh).
         </p>
         <External className="text-link" href={forecastingReport}>
           Read progress report (PDF) <ArrowUpRight size={16} />

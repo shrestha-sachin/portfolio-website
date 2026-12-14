@@ -44,7 +44,7 @@ export default function Experience() {
                 )}
                 {job.post && (
                   <External href={job.post} className="text-link">
-                    Internship reflection on LinkedIn <ArrowUpRight size={16} />
+                    My summer at FTI on LinkedIn <ArrowUpRight size={16} />
                   </External>
                 )}
               </div>

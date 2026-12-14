@@ -86,7 +86,7 @@ function Viewer({ items, index, setIndex }) {
           <h3 aria-live="polite">{item.title}</h3>
           {item.summary && <p>{item.description || item.summary}</p>}
           {item.style === 'road' && (
-            <p className="image-note">Illustrative road image with a sample detection box.</p>
+            <p className="image-note">The image shows an example detection.</p>
           )}
           {item.tags && <Tags items={item.tags} />}
           <div className="actions">
