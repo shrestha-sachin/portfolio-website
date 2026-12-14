@@ -101,39 +101,57 @@ nav a[aria-current]::after, nav a:hover::after { transform: translateX(-50%) }
 nav a:last-child, .icon-button.menu { display: none }
 
 /* The marina photo is shared by the defocused backdrop and the sharp portrait. */
-#home { position: relative; isolation: isolate; overflow: hidden; --paper: 8 15 25 }
+#home {
+  --paper: 8 15 25;
+  overflow: hidden;
+  min-height: min(100svh, 1100px);
+  padding-top: var(--header);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+}
 [data-theme=light] #home { --paper: 255 254 250 }
+.hero-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  padding-block: 16px;
+}
+/* Fit the sticker to the space remaining above the three links. */
+.portrait-slot {
+  position: relative;
+  container-type: size;
+  align-self: stretch;
+  min-height: 145px;
+  pointer-events: none;
+}
 .scenery {
   position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  bottom: 0;
-  left: 76%;
-  translate: -50% 0;
-  width: min(67vw, clamp(520px, 90svh, 975px));
-  aspect-ratio: 1151/1536;
-  mask-image: linear-gradient(black 83%, transparent 100%);
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(116%, 100cqh, 750px);
+  aspect-ratio: 1151/1024;
 }
+.scenery::before, .sticker {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  aspect-ratio: 1151/1536;
+}
+.sticker { filter: url(#sticker-rim) drop-shadow(0 7px 10px #07122133) }
 .scenery::before {
   content: "";
-  position: absolute;
-  inset: 0;
   background: var(--portrait) center/cover;
   filter: blur(36px);
-  opacity: .32;
-  mask-image: radial-gradient(ellipse 50% 53% at 50% 63%, black 22%, transparent 100%);
+  opacity: .22;
+  mask-image: radial-gradient(ellipse 49% 34% at 50% 65%, black 22%, transparent 100%);
 }
-[data-theme=light] .scenery::before { opacity: .67 }
+[data-theme=light] .scenery::before { opacity: .5 }
 .scenery img {
   position: relative;
   mask: url('./media/marina-focus.svg') center/100% 100% no-repeat;
-}
-.hero-content {
-  position: relative;
-  min-height: clamp(610px, 100svh, 1100px);
-  display: flex;
-  align-items: center;
-  padding-block: calc(var(--header) + 78px) 142px;
 }
 .hero-text .eyebrow { font-size: .76rem }
 .hero-text .eyebrow::before { width: 28px }
@@ -151,10 +169,10 @@ h1 {
 #home .secondary:hover { border-color: var(--ink); transform: translateY(-2px) }
 .hero-links { gap: 17px; color: var(--muted) }
 .location { border-left: 1px solid var(--line); padding-left: 21px; font-size: .84rem; gap: 7px }
-.scroll-hint { position: absolute; bottom: 32px; gap: 9px; font-size: .82rem; color: var(--ink); padding-block: 12px }
+.scroll-hint { position: absolute; left: 0; bottom: 12px; gap: 9px; font-size: .82rem; color: var(--ink); padding-block: 12px }
 .scroll-hint svg { color: var(--accent); transition: transform .3s }
 .scroll-hint:hover svg { transform: translateY(4px) }
-.highlights { display: flex; padding: 22px 0; border-bottom: 1px solid var(--line) }
+.highlights { display: flex; padding: clamp(12px, 2.4svh, 24px) 0; border-top: 1px solid var(--line) }
 .highlights a { display: flex; align-items: center; flex: 1; gap: 13px; min-height: 46px; padding-inline: 3%; font-size: .84rem; color: var(--dim) }
 .highlights a + a { border-left: 1px solid var(--line) }
 .highlights a:first-child { padding-left: 0 }
@@ -207,63 +225,61 @@ h1 {
   .assistant svg { width: 22px; height: 22px }
 }
 @media (min-width: 941px) {
-  header:not(.pinned) ~ .assistant { width: 46px; height: 46px; right: 1.35%; bottom: 32px; justify-content: center; padding: 0 }
+  header:not(.pinned) ~ .assistant { width: 44px; height: 44px; right: 1%; bottom: 24px; justify-content: center; padding: 0 }
   header:not(.pinned) ~ .assistant span { display: none }
 }
 @media (max-width: 1050px) {
   .highlights a { padding-inline: 2%; gap: 10px; font-size: .78rem }
   .highlights strong { font-size: 1rem }
 }
-@media (max-width: 820px) {
-  .highlights a { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 6px 4% }
+@media (max-width: 940px) {
+  .highlights a { display: grid; grid-template-columns: 1fr auto; gap: 2px; padding: 4px 3% }
   .highlights span { grid-row: 2; grid-column: 1 / -1 }
-
 }
-@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+@media (max-width: 700px), (orientation: portrait) {
   .hero-content {
-    min-height: 100svh;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-block: clamp(98px, 15svh, 180px) 0;
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr;
+    padding-block: clamp(14px, 4svh, 60px) 6px;
+    row-gap: 8px;
   }
   .hero-text .eyebrow { font-size: .68rem }
   h1 { font-size: clamp(2rem, 10vw, 3.5rem); margin-block: 12px 9px }
   .role { font-size: clamp(.85rem, 4.18vw, 1.24rem) }
   .hero-text .actions { margin-block: 24px 13px }
   #home .button { padding-inline: 17px; min-height: 45px; font-size: .86rem }
-  .scenery {
-    position: relative;
-    left: 50%;
-    width: min(118vw, clamp(298px, calc(100svh - 330px), 690px));
-    margin-top: auto;
-    aspect-ratio: 1151/1060;
-    mask-image: linear-gradient(black 73%, transparent 97%);
-  }
-  .scenery::before, .scenery img {
-    position: absolute;
-    inset: auto 0 0;
-    aspect-ratio: 1151/1536;
-  }
-  .scenery::before {
-    width: 100%;
-    filter: blur(22px);
-    mask-image: radial-gradient(ellipse 50% 33% at 50% 65%, black 22%, transparent 100%);
-  }
-  .scroll-hint { bottom: 10px }
+  .scenery::before { filter: blur(22px) }
   #home .hero-links { color: var(--ink) }
 }
 @media (max-width: 575px) {
-  .highlights { display: block; padding-block: 0; border: none }
-  .highlights a, .highlights a + a { display: flex; border-left: none; padding: 18px 0; gap: 14px; border-bottom: 1px solid var(--line) }
+  .highlights { padding-block: 10px max(10px, env(safe-area-inset-bottom)) }
+  .highlights a { display: flex; justify-content: center; gap: 4px; padding: 0; min-height: 46px }
+  .highlights span { display: none }
+  .highlights strong { font-size: clamp(.8rem, 3.7vw, 1rem) }
+  .highlights svg { margin: 0; width: 14px; color: var(--accent) }
 }
 @media (max-width: 370px) {
   #home .button { font-size: .81rem; padding-inline: 12px }
   .hero-links { gap: 3px }
   .location { padding-left: 7px }
 }
-@media (max-height: 740px) and (min-width: 701px) and (orientation: landscape) {
-  .hero-content { padding-block: calc(var(--header) + 36px) 112px; min-height: max(560px, 100svh) }
-  .scroll-hint { bottom: 22px }
+@media (max-height: 660px), (max-width: 700px) {
+  .scroll-hint { display: none }
+}
+@media (max-height: 660px) {
+  .hero-content { padding-block: 8px }
+  .hero-text .actions { margin-block: 16px 6px }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .hero-content { grid-template-columns: minmax(290px, 57%) 1fr; grid-template-rows: auto; padding-block: 4px }
+  .hero-text .eyebrow { display: none }
+  h1 { font-size: clamp(1.85rem, 5vw, 2.5rem); margin-block: 0 5px }
+  .role { font-size: clamp(.83rem, 2.3vw, 1rem) }
+  .hero-text .actions { margin-block: 10px 2px }
+  #home .button { min-height: 40px; font-size: .81rem; padding-inline: 13px }
+  .highlights { padding-block: 4px }
+  .highlights span { display: none }
+  .highlights a { display: flex; min-height: 44px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }

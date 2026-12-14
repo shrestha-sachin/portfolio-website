@@ -275,8 +275,9 @@ test('the introduction keeps Sachin sharp over a blurred marina in both themes',
     await photo.evaluate(image => image.decode())
     await expect(photo).toHaveCSS('filter', 'none')
     await expect(photo).toHaveCSS('mask-image', /url\(/)
+    await expect(hero.locator('.sticker')).toHaveCSS('filter', /sticker-rim/)
     const backdrop = await photo.evaluate(image => {
-      const style = getComputedStyle(image.parentElement, '::before')
+      const style = getComputedStyle(image.closest('.scenery'), '::before')
       return { sameImage: style.backgroundImage.includes(image.src), blur: style.filter, mask: style.maskImage }
     })
     expect(backdrop.sameImage).toBe(true)
@@ -347,10 +348,10 @@ test('home highlights reach the correct work and recognition', async ({ page }) 
   await expect(page.locator('#hackgb h3')).toBeInViewport()
 })
 
-test('the name stays compact and the assistant leaves home actions unobstructed', async ({ page }) => {
+test('the portrait and all three highlights fit the first screen with clear actions', async ({ page }) => {
   for (const [width, height] of [
     [320, 568], [375, 667], [390, 844], [430, 932], [768, 1024], [860, 980],
-    [861, 600], [1024, 768], [1440, 900], [1920, 1080],
+    [568, 320], [844, 390], [861, 600], [1024, 768], [1440, 900], [1920, 1080],
   ]) {
     await page.setViewportSize({ width, height })
     await page.evaluate(() => document.fonts.ready)
@@ -359,6 +360,8 @@ test('the name stays compact and the assistant leaves home actions unobstructed'
       const box = name.getBoundingClientRect()
       const photo = document.querySelector('.scenery img').getBoundingClientRect()
       const intro = document.querySelector('.hero-text').getBoundingClientRect()
+      const highlights = [...document.querySelectorAll('#home .highlights a')]
+        .map(link => link.getBoundingClientRect())
       // The face spans roughly the middle third of the original marina photo.
       const faceTop = photo.top + photo.height * .36
       const faceLeft = photo.left + photo.width * .36
@@ -376,10 +379,14 @@ test('the name stays compact and the assistant leaves home actions unobstructed'
           faceTop > document.querySelector('header').getBoundingClientRect().bottom &&
           photo.top + photo.height * .63 < innerHeight,
         covered,
+        visibleLinks: highlights.filter(rect => rect.width > 0 && rect.height >= 44 &&
+          rect.left >= 0 && rect.right <= innerWidth && rect.top >= photo.bottom &&
+          rect.bottom <= innerHeight).length,
       }
     })
     expect(metrics.lines, String(width)).toBe(1)
     expect(metrics.faceClear, String(width)).toBe(true)
+    expect(metrics.visibleLinks, String(width)).toBe(3)
     expect(metrics.size, String(width)).toBeLessThanOrEqual(width <= 430 ? 43 : 66)
     expect(metrics.covered, String(width)).toEqual([])
   }
