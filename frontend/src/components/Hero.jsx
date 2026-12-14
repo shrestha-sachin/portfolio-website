@@ -1,6 +1,8 @@
 import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react'
 import { Socials } from './Shared'
 
+const portrait = './Resources/Images/Stories/sachin-marina.webp'
+
 const highlights = [
   ['togress', 'Togress', 'Co-founder'],
   ['research', 'FedHemo', 'IEEE ICHI 2026'],
@@ -11,9 +13,6 @@ export default function Hero() {
   return (
     <>
       <section id="home" aria-labelledby="intro">
-        <div className="scenery" aria-hidden="true">
-          <img src="./Resources/Images/Stories/sunrise.jpg" fetchPriority="high" alt="" />
-        </div>
         <div className="wrap hero-content">
           <div className="hero-text">
             <p className="eyebrow">Namaste, I’m</p>
@@ -35,6 +34,10 @@ export default function Hero() {
               <Socials />
               <span className="location"><MapPin size={16} /> Green Bay, WI</span>
             </div>
+          </div>
+          <div className="scenery" style={{ '--portrait': `url("${new URL(portrait, document.baseURI)}")` }}>
+            <img src={portrait} width="1151" height="1536" fetchPriority="high"
+              alt="Sachin Shrestha smiling in sunglasses and a blue polo at the marina" />
           </div>
           <a className="scroll-hint" href="#about"><ArrowDown size={17} /> My story</a>
         </div>

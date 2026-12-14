@@ -263,7 +263,7 @@ test('mobile dialogs, résumé visibility and portrait layouts', async ({ page }
   }
 })
 
-test('one softly focused sunrise frames the introduction in both themes', async ({ page }) => {
+test('the introduction keeps Sachin sharp over a blurred marina in both themes', async ({ page }) => {
   const hero = page.locator('#home')
   for (const theme of ['dark', 'light']) {
     await expect(page.locator('html')).toHaveCSS('color-scheme', theme)
@@ -271,16 +271,22 @@ test('one softly focused sunrise frames the introduction in both themes', async 
     await expect(hero.locator('.role')).toHaveText('Software Developer · AI & Data Engineer')
     await expect(hero.locator('img')).toHaveCount(1)
     const photo = hero.locator('.scenery img')
-    await expect(photo).toHaveAttribute('src', './Resources/Images/Stories/sunrise.jpg')
+    await expect(photo).toHaveAttribute('src', './Resources/Images/Stories/sachin-marina.webp')
     await photo.evaluate(image => image.decode())
-    await expect(photo).toHaveCSS('filter', /blur/)
-    expect(await hero.locator('.scenery').evaluate(el =>
-      getComputedStyle(el, '::before').maskImage)).toContain('radial-gradient')
+    await expect(photo).toHaveCSS('filter', 'none')
+    await expect(photo).toHaveCSS('mask-image', /url\(/)
+    const backdrop = await photo.evaluate(image => {
+      const style = getComputedStyle(image.parentElement, '::before')
+      return { sameImage: style.backgroundImage.includes(image.src), blur: style.filter, mask: style.maskImage }
+    })
+    expect(backdrop.sameImage).toBe(true)
+    expect(backdrop.blur).toContain('blur(')
+    expect(backdrop.mask).toContain('radial-gradient')
     await expect(hero.locator('button')).toHaveCount(0)
     await page.locator('.nav-actions button').click()
   }
   expect(await page.evaluate(() => performance.getEntriesByType('resource')
-    .some(entry => /annapurna|golden-gate/.test(entry.name)))).toBe(false)
+    .some(entry => /annapurna|golden-gate|sunrise/.test(entry.name)))).toBe(false)
 })
 
 test('published research, citation, gallery shortcut and software link', async ({ page, context }) => {
@@ -351,6 +357,11 @@ test('the name stays compact and the assistant leaves home actions unobstructed'
     const metrics = await page.evaluate(() => {
       const name = document.querySelector('h1')
       const box = name.getBoundingClientRect()
+      const photo = document.querySelector('.scenery img').getBoundingClientRect()
+      const intro = document.querySelector('.hero-text').getBoundingClientRect()
+      // The face spans roughly the middle third of the original marina photo.
+      const faceTop = photo.top + photo.height * .36
+      const faceLeft = photo.left + photo.width * .36
       const assistant = document.querySelector('.assistant').getBoundingClientRect()
       const covered = [...document.querySelectorAll('header a, header button, #home a, #home button')]
         .filter((el) => {
@@ -361,10 +372,14 @@ test('the name stays compact and the assistant leaves home actions unobstructed'
       return {
         size: parseFloat(getComputedStyle(name).fontSize),
         lines: Math.round(box.height / parseFloat(getComputedStyle(name).lineHeight)),
+        faceClear: (faceLeft > intro.right || faceTop > intro.bottom) &&
+          faceTop > document.querySelector('header').getBoundingClientRect().bottom &&
+          photo.top + photo.height * .63 < innerHeight,
         covered,
       }
     })
     expect(metrics.lines, String(width)).toBe(1)
+    expect(metrics.faceClear, String(width)).toBe(true)
     expect(metrics.size, String(width)).toBeLessThanOrEqual(width <= 430 ? 43 : 66)
     expect(metrics.covered, String(width)).toEqual([])
   }
@@ -480,7 +495,7 @@ test('homepage motion follows the device preference', async ({ page }) => {
   await expect(title).toHaveCSS('animation-name', 'none')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(title).toHaveCSS('animation-name', 'enter')
-  await expect(page.locator('.scenery')).toHaveCSS('animation-name', 'sunrise')
+  await expect(page.locator('.scenery')).toHaveCSS('animation-name', 'portrait-in')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator('.scenery')).toHaveCSS('animation-name', 'none')
   await expect(title).toHaveCSS('animation-name', 'none')
@@ -540,4 +555,28 @@ test('Anvaya links to the marketplace from software and the Uunchai mentorship',
   await expect(entry).toHaveAttribute('open', '')
   await expect(entry.getByRole('link', { name: 'Visit Anvaya' })).toHaveAttribute('href', url)
   await expect(entry.getByRole('link', { name: 'About Uunchai' })).toHaveAttribute('href', 'https://uunchai.org/')
+})
+
+test('search and social metadata identify the same homepage and author', async ({ page }) => {
+  const url = 'https://sachinshrestha.com/'
+  const name = 'Sachin Shrestha'
+  const title = 'Sachin Shrestha | Software Developer & AI Engineer'
+  await expect(page).toHaveTitle(title)
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url)
+  await expect(page.locator('[property="og:url"]')).toHaveAttribute('content', url)
+  await expect(page.locator('[property="og:site_name"]')).toHaveAttribute('content', name)
+  const description = await page.locator('meta[name="description"]').getAttribute('content')
+  expect(description).toContain('Togress')
+  expect(description).toContain('HackGB')
+  for (const [attr, key] of [['property', 'og'], ['name', 'twitter']]) {
+    await expect(page.locator(`meta[${attr}="${key}:title"]`)).toHaveAttribute('content', title)
+    await expect(page.locator(`meta[${attr}="${key}:description"]`)).toHaveAttribute('content', description)
+  }
+  const items = await page.locator('head script[type="application/ld+json"]').evaluateAll(
+    scripts => scripts.map(script => JSON.parse(script.textContent)))
+  const sites = items.filter(item => item['@type'] === 'WebSite')
+  expect(sites).toHaveLength(1)
+  const person = items.find(item => item['@type'] === 'Person')
+  expect(person).toMatchObject({ name, url, description, '@id': url + '#person' })
+  expect(sites[0]).toMatchObject({ name, url, publisher: { '@id': person['@id'] } })
 })
