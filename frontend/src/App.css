@@ -38,6 +38,8 @@ details[open] summary .plus { transform: rotate(45deg) }
 .job-info { margin-left: calc(21% + 20px); max-width: 740px; padding: 0 12px 34px 0; color: var(--muted); font-size: .97rem }
 .job-info p { margin-top: -7px }
 .job-info .text-link { margin-top: 20px }
+.job-award { display: flex; align-items: center; gap: 10px; margin-top: 15px; color: var(--ink); font-weight: 550 }
+.job-award svg { color: var(--accent) }
 .bullets { list-style: disc; margin: 14px 0 22px; padding-left: 18px }
 .bullets li { padding: 3px 0 3px 4px }
 .bullets li::marker { color: var(--accent) }
@@ -226,15 +228,18 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
   footer { font-size: .785rem; padding-bottom: 86px }
 }
 
-/* Keep the assistant out of the reading column once the navigation sticks. */
-header.pinned ~ .assistant { right: 1%; width: 44px; height: 44px; justify-content: center; padding: 0 }
-header.pinned ~ .assistant span { display: none }
+/* Give the assistant a permanent spot in the mobile header so it never covers links. */
+@media (min-width: 941px) {
+  header.pinned ~ .assistant { right: 1%; width: 44px; height: 44px; justify-content: center; padding: 0 }
+  header.pinned ~ .assistant span { display: none }
+}
 @media (max-width: 940px) {
-  header.pinned ~ .assistant { z-index: 11; right: calc(6% + 243px); top: calc(var(--header) / 2 - 20px); bottom: auto; width: 40px; height: 40px; background: none; border: none; box-shadow: none }
-  header.pinned ~ .assistant svg { color: var(--accent) }
+  .assistant span { display: none }
+  .assistant { justify-content: center; padding: 0; z-index: 11; right: calc(6% + 243px); top: calc(var(--header) / 2 - 20px); bottom: auto; width: 40px; height: 40px; background: none; border: none; box-shadow: none }
+  .assistant svg { color: var(--accent) }
 }
 @media (max-width: 700px) {
-  header.pinned ~ .assistant { right: calc(6% + 200px) }
+  .assistant { right: calc(6% + 200px) }
 }
 .details-copy .image-note { margin-top: 10px; font-size: .82rem; color: var(--dim) }
 
@@ -260,7 +265,7 @@ nav a { white-space: nowrap }
   border-bottom: 1px solid var(--line);
 }
 .paper-info { display: flex; flex-direction: column; gap: 5px; font-size: .87rem; color: var(--dim) }
-.paper-info span:first-child { display: flex; align-items: center; gap: 8px; font-weight: 560; color: var(--accent) }
+.paper-info span:first-child, .study-kind { display: flex; align-items: center; gap: 8px; font-size: .87rem; font-weight: 560; color: var(--accent) }
 .paper-info strong { color: var(--ink); margin-top: 11px; font-size: 1rem }
 .paper-body { max-width: 870px }
 .paper-body h3 { font-size: clamp(1.32rem, 2.15vw, 2rem); line-height: 1.23; text-wrap: pretty }
@@ -287,4 +292,23 @@ nav a { white-space: nowrap }
   .paper-info span:last-child { width: 100% }
   .paper-actions { gap: 4px 16px }
   .paper-body h3 { overflow-wrap: anywhere }
+}
+
+.poster-preview { margin-top: 12px; width: min(95%, 232px); border-radius: 9px; overflow: hidden; border: 1px solid var(--line) }
+.poster-preview:hover { transform: translateY(-3px); border-color: var(--accent) }
+.studies { --gutter: clamp(26px,4vw,60px); display: grid; grid-template-columns: 1fr 1fr; gap: calc(2 * var(--gutter)); padding-block: clamp(30px, 3.4vw, 48px); border-bottom: 1px solid var(--line) }
+.studies article + article { border-left: 1px solid var(--line); margin-left: calc(-1 * var(--gutter)); padding-left: var(--gutter) }
+.studies h3 { margin-block: 12px; font-size: clamp(1.28rem, 1.78vw, 1.6rem) }
+.studies .text-link { margin-top: 14px; min-height: 42px }
+@media (max-width: 920px) {
+  .poster { grid-template-columns: 27% minmax(0,1fr) }
+  .poster .paper-info { flex-direction: column; align-items: flex-start }
+  .poster-preview { width: 100% }
+}
+@media (max-width: 740px) {
+  .studies { grid-template-columns: minmax(0, 1fr); gap: 26px }
+  .studies article + article { border-left: none; border-top: 1px solid var(--line); margin: 0; padding: 26px 0 0 }
+  .poster { grid-template-columns: minmax(0,1fr) }
+  .poster .paper-info { flex-direction: row; align-items: center; justify-content: space-between }
+  .poster-preview { width: 26%; margin: 0 }
 }

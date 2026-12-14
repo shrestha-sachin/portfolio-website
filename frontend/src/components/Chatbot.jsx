@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, RotateCcw, Smile, Sparkles, Square } from 'lucide-react'
 import { Modal } from './Shared'
-import { personalInfo, software, experience, fedHemo } from '../data'
+import { personalInfo, software, experience, fedHemo, togress } from '../data'
 
 const endpoint =
   import.meta.env.VITE_CHAT_URL ||
@@ -9,14 +9,47 @@ const endpoint =
 const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?']
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
 
+const sectionNames = {
+  hackgb: 'HackGB',
+  togress: 'Togress',
+  ubifacetemp: 'UbiFaceTemp',
+  poster: 'the research poster',
+  forecasting: 'the forecasting report',
+}
+
 // When the hosted service is unavailable, only quote known portfolio information.
 function localAnswer(question) {
-  if (/paper|research|publish|publication|fedhemo|ieee|hemoglobin/i.test(question)) {
+  if (/togress|co-?founder|wisys|innovation on[- ]ramp/i.test(question))
+    return [
+      'Sachin co-founded Togress, a workspace for student organization officers. His team won 2nd place at WiSys Innovation On-Ramp.',
+      togress.id,
+    ]
+  if (/ubi[ -]?face[ -]?temp|thermography|temperature/i.test(question))
+    return [
+      'UbiFaceTemp is an iOS and Android research prototype for studying facial video and temperature. Its test results are simulated.',
+      'ubifacetemp',
+    ]
+  if (/forecast|energy|electricity|smart home/i.test(question))
+    return [
+      'Sachin compared four ways to forecast appliance energy use an hour ahead. Ridge regression had the lowest test RMSE in his course progress report.',
+      'forecasting',
+    ]
+  if (/pothole|road video|research poster/i.test(question))
+    return [
+      'Sachin’s research poster describes grouping repeated pothole detections in road video and testing ways to filter out lookalikes such as shadows and patches.',
+      'poster',
+    ]
+  if (/paper|publish|publication|fedhemo|ieee|hemoglobin/i.test(question)) {
     return [
       `Sachin coauthored FedHemo at ${fedHemo.conference}. The paper explores how to estimate hemoglobin from smartphone fingertip pulse signals using federated learning and synthetic data. DOI: ${fedHemo.doi}`,
       'research',
     ]
   }
+  if (/research/i.test(question))
+    return [
+      'Sachin coauthored FedHemo and a poster on pothole detection. His other work includes UbiFaceTemp and smart home electricity forecasting.',
+      'research',
+    ]
   const project = software.find((p) => question.toLowerCase().includes(p.title.toLowerCase()))
   if (project) return [project.description, 'projects']
   if (/contact|email|linkedin|reach|hire/i.test(question))
@@ -41,7 +74,7 @@ function localAnswer(question) {
       'Sachin works with Python, SQL, React, Flask, BigQuery and PyTorch, among other tools.',
       'skills',
     ]
-  if (/project|build|built|capstone|vision|pothole/i.test(question))
+  if (/project|build|built|capstone|vision/i.test(question))
     return [
       'His capstone uses computer vision to verify pothole reports. He also built XChange with his HackPrinceton team and worked on Connect Well Nepal, a telehealth prototype.',
       'projects',
@@ -184,12 +217,12 @@ export default function Chatbot() {
               </div>
             )}
             {messages.map((m, i) => (
-              <p key={i} className={m.role}>
+              <p key={i} className={m.role === 'user' ? 'user' : 'reply'}>
                 {m.section && <small>Offline · From this portfolio</small>}
                 {m.content}
                 {m.section && (
                   <a className="inline-link" href={'#' + m.section} onClick={close}>
-                    Go to {m.section === 'hackgb' ? 'HackGB' : m.section}
+                    Go to {sectionNames[m.section] || m.section}
                   </a>
                 )}
               </p>

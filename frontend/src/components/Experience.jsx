@@ -1,4 +1,4 @@
-import { ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowUpRight, Plus, Trophy } from 'lucide-react'
 import { experience } from '../data'
 import { External, SectionHeading } from './Shared'
 import { Tags } from './Skills'
@@ -12,7 +12,7 @@ export default function Experience() {
         </SectionHeading>
         <div className="accordions">
           {experience.map((job, i) => (
-            <details className="job" key={job.company} open={i === 0}>
+            <details id={job.id} className="job" key={job.company} open={i === 0}>
               <summary>
                 <span className="when">{job.period}</span>
                 <span className="employer">
@@ -24,12 +24,24 @@ export default function Experience() {
               </summary>
               <div className="job-info">
                 <p>{job.summary}</p>
-                <ul className="bullets">
-                  {job.details.map((detail) => (
-                    <li key={detail}>{detail}</li>
-                  ))}
-                </ul>
-                <Tags items={job.tags} />
+                {job.recognition && (
+                  <div className="job-award">
+                    <Trophy size={18} aria-hidden="true" /> {job.recognition}
+                  </div>
+                )}
+                {job.details && (
+                  <ul className="bullets">
+                    {job.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
+                )}
+                {job.tags && <Tags items={job.tags} />}
+                {job.website && (
+                  <External href={job.website} className="text-link">
+                    Visit Togress.com <ArrowUpRight size={16} />
+                  </External>
+                )}
                 {job.post && (
                   <External href={job.post} className="text-link">
                     Internship reflection on LinkedIn <ArrowUpRight size={16} />

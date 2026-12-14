@@ -32,7 +32,7 @@ test('navigation, downloads, keyboard and theme preferences', async ({ page }) =
       ),
   ).toEqual([])
   await page.getByText('View projects').click()
-  await expect(page.locator('#projects h2')).toBeInViewport()
+  await expect(page.locator('#gallery h3')).toBeInViewport()
   await page.locator('nav a[href="#about"]').click()
   for (const id of ['education', 'skills']) {
     await page.locator('#' + id + ' summary').focus()
@@ -309,4 +309,105 @@ test('mobile publication deep link and manual citation fallback', async ({ page 
   await page.getByText('Copy citation').click()
   await expect(page.locator('.manual-citation textarea')).toHaveValue(/FedHemo.*10.1109\/ICHI69079/)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toEqual(360)
+})
+
+test('home highlights reach the correct work and recognition', async ({ page }) => {
+  const highlights = page.getByRole('region', { name: 'Highlights' })
+  await expect(highlights.getByRole('link')).toHaveCount(3)
+  await page.locator('#togress summary').click()
+  await expect(page.locator('#togress')).not.toHaveAttribute('open', '')
+  await highlights.getByRole('link', { name: /Togress/ }).click()
+  await expect(page.locator('#togress')).toHaveAttribute('open', '')
+  await expect(page.locator('#togress .job-award')).toBeInViewport()
+  await expect(page.locator('#togress summary')).toContainText('Co-founder')
+  await expect(page.locator('#togress a')).toHaveAttribute('href', 'https://togress.com/')
+  await expect(page.locator('#togress')).toContainText('2nd place at WiSys Innovation On-Ramp')
+  await page.locator('#awards summary').click()
+  await expect(page.locator('#awards li').filter({ hasText: 'WiSys Innovation On-Ramp' }))
+    .toContainText('2nd place · Togress')
+  await highlights.getByRole('link', { name: /FedHemo/ }).click()
+  await expect(page.locator('#fedhemo')).toBeInViewport()
+  await highlights.getByRole('link', { name: /HackGB/ }).click()
+  await expect(page.locator('#hackgb h3')).toBeInViewport()
+})
+
+test('the name stays compact and the assistant leaves home actions unobstructed', async ({ page }) => {
+  for (const [width, height] of [
+    [320, 568], [375, 667], [390, 844], [430, 932], [768, 1024], [860, 980],
+    [861, 600], [1024, 768], [1440, 900], [1920, 1080],
+  ]) {
+    await page.setViewportSize({ width, height })
+    await page.evaluate(() => document.fonts.ready)
+    const metrics = await page.evaluate(() => {
+      const name = document.querySelector('h1')
+      const box = name.getBoundingClientRect()
+      const assistant = document.querySelector('.assistant').getBoundingClientRect()
+      const covered = [...document.querySelectorAll('header a, header button, #home a')]
+        .filter((el) => {
+          const rect = el.getBoundingClientRect()
+          return rect.width && rect.height && rect.left < assistant.right &&
+            rect.right > assistant.left && rect.top < assistant.bottom && rect.bottom > assistant.top
+        }).map(el => el.textContent)
+      return {
+        size: parseFloat(getComputedStyle(name).fontSize),
+        lines: Math.round(box.height / parseFloat(getComputedStyle(name).lineHeight)),
+        covered,
+      }
+    })
+    expect(metrics.lines, String(width)).toBe(1)
+    expect(metrics.size, String(width)).toBeLessThanOrEqual(width <= 430 ? 43 : 66)
+    expect(metrics.covered, String(width)).toEqual([])
+  }
+})
+
+test('updated résumé, poster and full progress report are real, reachable PDFs', async ({ page }) => {
+  const poster = 'Research/Pothole-Detection-Poster.pdf'
+  const report = 'Research/Smart_Home_Forecasting_Progress_Report.pdf'
+  const resume = 'Resume/Resume_Sachin_AI.pdf'
+  for (const [selector, path] of [
+    ['#home a[download]', resume],
+    ['#poster .button', poster],
+    ['#forecasting a', report],
+  ]) {
+    const link = page.locator(selector)
+    await expect(link).toHaveAttribute('href', './Resources/' + path)
+    const pdf = await page.request.get(await link.evaluate(el => el.href))
+    expect(pdf.status()).toBe(200)
+    expect(pdf.headers()['content-type']).toContain('application/pdf')
+    const content = await pdf.body()
+    expect(content.subarray(0, 5).toString()).toBe('%PDF-')
+    expect(content.equals(await readFile('../Resources/' + path))).toBe(true)
+  }
+  await page.goto('/#poster')
+  await expect(page.locator('#poster-title')).toBeInViewport()
+  await expect(page.locator('#poster .byline')).toContainText('Sachin Shrestha, Iftekhar Anam, Nafi Us Sabbir Sabith')
+  await expect(page.locator('.poster-preview')).toHaveAttribute('href', './Resources/' + poster)
+  await page.locator('.poster-preview img').evaluate(el => el.decode())
+  await expect(page.locator('#ubifacetemp')).toContainText('simulated results')
+  await expect(page.locator('#ubifacetemp a[href*="github.com"]')).toHaveCount(0)
+  await expect(page.locator('#forecasting')).toContainText('80.90 Wh')
+  await page.locator('.project').filter({ hasText: 'Pothole verification' }).click()
+  await expect(page.locator('dialog a').filter({ hasText: 'View poster' }))
+    .toHaveAttribute('href', './Resources/' + poster)
+})
+
+test('mobile research links and offline answers work without external services', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.route(chat, route => route.fulfill({ status: 503, json: {} }))
+  for (const [question, target, summary] of [
+    ['What is Togress?', 'togress', 'WiSys Innovation On-Ramp'],
+    ['What is UbiFaceTemp?', 'ubifacetemp', 'simulated'],
+    ['Pothole research poster', 'poster', 'pothole detections'],
+    ['Tell me about the smart home research', 'forecasting', 'Ridge regression'],
+  ]) {
+    await page.locator('.assistant').click()
+    const input = page.getByLabel('Question for SacAI')
+    await input.fill(question)
+    await input.press('Enter')
+    const answer = page.locator('.chat-log .reply').last()
+    await expect(answer).toContainText(summary)
+    await answer.locator('a').click()
+    await expect(page).toHaveURL(new RegExp('#' + target + '$'))
+    await expect(page.locator('#' + target)).toBeInViewport()
+  }
 })

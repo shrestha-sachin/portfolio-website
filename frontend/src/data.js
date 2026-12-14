@@ -49,6 +49,12 @@ export const skills = {
     'YOLO',
     'Pandas',
     'scikit-learn',
+    'XGBoost',
+    'CatBoost',
+    'K-means',
+    'CTAB-GAN+',
+    'SHAP',
+    'Grok API',
     'BigQuery',
     'PostgreSQL',
     'Vertex AI',
@@ -58,7 +64,20 @@ export const skills = {
   'Cloud & tools': ['Google Cloud', 'Docker', 'Git', 'Firebase', 'Boomi', 'Figma', 'Jira'],
 }
 
+export const togress = {
+  id: 'togress',
+  role: 'Co-founder',
+  company: 'Togress',
+  location: 'Green Bay, WI',
+  period: 'Present',
+  summary:
+    'I co-founded Togress to help student organizations keep track of who owns each task, when it’s due and what the next group of officers needs to know.',
+  recognition: 'Our team won 2nd place at WiSys Innovation On-Ramp.',
+  website: 'https://togress.com/',
+}
+
 export const experience = [
+  togress,
   {
     role: 'Data Engineering Intern',
     company: 'Faith Technologies Incorporated',
@@ -67,9 +86,9 @@ export const experience = [
     summary:
       'On FTI’s Data & Analytics team, I worked on data quality, cost estimation and a safety assistant.',
     details: [
-      'Built BigQuery transformations and checks for duplicate keys, missing records and broken relationships between tables.',
-      'Used K-means clustering to group similar builds for estimating costs, then analyzed margins and labor utilization.',
-      'Moved a safety chatbot from a notebook into a React and Flask app with interactive Plotly dashboards.',
+      'Built BigQuery transformations with three checks for duplicate keys, lost records and records without a matching parent.',
+      'Tuned K-means models in Python with pandas and scikit-learn to group similar builds for pricing, labor and capacity estimates.',
+      'Moved SafetyBot from a Jupyter notebook to a React and Flask app with a BigQuery backend and interactive Plotly charts.',
     ],
     tags: ['BigQuery', 'SQL', 'Python', 'Google Cloud', 'React', 'Flask'],
     post: 'https://www.linkedin.com/posts/sachin-stha_dataengineering-internship-fti-activity-7494535819559337984-UOZ-',
@@ -130,6 +149,15 @@ export const fedHemo = {
 
 export const publications = [fedHemo]
 
+export const poster = {
+  title: 'Enhancing Pothole Detection Accuracy Using Road Video Analysis',
+  authors: ['Sachin Shrestha', 'Iftekhar Anam', 'Nafi Us Sabbir Sabith'],
+  pdf: './Resources/Research/Pothole-Detection-Poster.pdf',
+  preview: preview('pothole-poster'),
+}
+
+export const forecastingReport = './Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf'
+
 export const software = [
   {
     title: 'Pothole verification',
@@ -142,6 +170,7 @@ export const software = [
       'A single pothole can appear in dozens of frames. My capstone groups detections into road events, then checks each one against lookalikes such as shadows, pavement repairs and manhole covers. I compare the results on local Green Bay footage and public road datasets.',
     tags: ['YOLO', 'BoT-SORT', 'MobileNetV3', 'Python'],
     repo: gh + 'pothole-verification',
+    more: ['View poster (PDF)', poster.pdf],
   },
   {
     title: 'XChange',
@@ -320,6 +349,7 @@ export const leadership = [
 ]
 
 export const awards = [
+  ['2026', 'WiSys Innovation On-Ramp', '2nd place · Togress'],
   ['2026–27', 'Carl E. Krog Memorial Scholarship', 'Academic achievement'],
   ['2026–27', 'Foundations Health & Wholeness Scholarship', 'Academic achievement'],
   ['2026', 'Sherry Anklam Memorial Award', 'NEW AITP · $1,000 grant'],

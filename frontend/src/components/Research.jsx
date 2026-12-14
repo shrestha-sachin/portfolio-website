@@ -1,7 +1,20 @@
 import { Fragment, useState } from 'react'
-import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, FileText, Presentation, ScanFace, ChartLine } from 'lucide-react'
 import { External } from './Shared'
-import { personalInfo, publications } from '../data'
+import { forecastingReport, personalInfo, poster, publications } from '../data'
+
+function Byline({ authors }) {
+  return (
+    <p className="byline">
+      {authors.map((name, i) => (
+        <Fragment key={name}>
+          <span>{name === personalInfo.name ? <strong>{name}</strong> : name}</span>
+          {i < authors.length - 1 && ', '}
+        </Fragment>
+      ))}
+    </p>
+  )
+}
 
 function Publication({ paper }) {
   const [status, setStatus] = useState('')
@@ -30,15 +43,7 @@ function Publication({ paper }) {
         <h3 id={paper.id}>
           <External href={paper.url}>{paper.title}</External>
         </h3>
-        <p className="byline">
-          {paper.authors.map((name, i) => (
-            <Fragment key={name}>
-              <span>
-              {name === personalInfo.name ? <strong>{name}</strong> : name}</span>
-              {i < paper.authors.length - 1 && ', '}
-            </Fragment>
-          ))}
-        </p>
+        <Byline authors={paper.authors} />
         <p className="paper-summary">{paper.summary}</p>
         <div className="paper-actions">
           <External className="button primary" href={paper.url}>
@@ -77,12 +82,80 @@ function Publication({ paper }) {
   )
 }
 
+function ResearchPoster() {
+  return (
+    <article id="poster" className="paper poster" aria-labelledby="poster-title">
+      <div className="paper-info">
+        <span>
+          <Presentation size={18} aria-hidden="true" /> Research poster
+        </span>
+        <External className="poster-preview" href={poster.pdf}>
+          <img src={poster.preview} alt="Open the full pothole detection poster (PDF)"
+            loading="lazy" width="1100" height="900" />
+        </External>
+      </div>
+      <div className="paper-body">
+        <h3 id="poster-title">{poster.title}</h3>
+        <Byline authors={poster.authors} />
+        <p className="paper-summary">
+          A pothole can appear in dozens of video frames. We use YOLO11 to find possible potholes
+          and BoT-SORT to group repeated sightings. The poster presents early results and a plan to
+          filter out shadows, patches and manhole covers with MobileNetV3-Small.
+        </p>
+        <div className="paper-actions">
+          <External className="button secondary" href={poster.pdf}>
+            View poster (PDF) <ArrowUpRight size={17} />
+          </External>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function Studies() {
+  return (
+    <div className="studies">
+      <article id="ubifacetemp" aria-labelledby="ubifacetemp-title">
+        <p className="study-kind">
+          <ScanFace size={18} aria-hidden="true" /> Research prototype
+        </p>
+        <h3 id="ubifacetemp-title">UbiFaceTemp</h3>
+        <p>
+          Can facial video help estimate temperature without contact? Our iOS and Android
+          prototypes guide users through recording a short video and entering a reference
+          reading. The current prototype uses simulated results to test the workflow.
+        </p>
+      </article>
+      <article id="forecasting" aria-labelledby="forecasting-title">
+        <p className="study-kind">
+          <ChartLine size={18} aria-hidden="true" /> Course progress report
+        </p>
+        <h3 id="forecasting-title">Smart home electricity forecasting</h3>
+        <p>
+          I compared four ways to predict appliance energy use one hour ahead. Ridge regression
+          had the lowest test RMSE (80.90 Wh), while carrying the latest reading forward gave the
+          lowest mean absolute error (46.37 Wh).
+        </p>
+        <External className="text-link" href={forecastingReport}>
+          Read progress report (PDF) <ArrowUpRight size={16} />
+        </External>
+      </article>
+    </div>
+  )
+}
+
 export default function Research() {
   return (
-    <section id="research" aria-label="Research publications">
-      {publications.map((paper) => (
-        <Publication key={paper.doi} paper={paper} />
-      ))}
-    </section>
+    <div id="research">
+      <section aria-label="Research publications">
+        {publications.map((paper) => (
+          <Publication key={paper.doi} paper={paper} />
+        ))}
+      </section>
+      <section aria-label="Research poster and studies">
+        <ResearchPoster />
+        <Studies />
+      </section>
+    </div>
   )
 }

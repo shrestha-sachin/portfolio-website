@@ -48,11 +48,14 @@ app.post('/api/chat', async (req, res) => {
 
       SKILLS
       • Programming Languages: Python, SQL, R, Java, HTML, CSS, JavaScript, Dart
-      • Frameworks/Tools: Angular, Flask, React, Flutter, Node.js, TailwindCSS, Firebase, Docker, Material Design, GCP, Vertex AI, Boomi, PyTorch, Streamlit
+      • Frameworks/Tools: Angular, Flask, React, Flutter, Node.js, TailwindCSS, Firebase, Docker, Material Design, GCP, Vertex AI, Boomi, PyTorch, Streamlit, scikit-learn, Pandas, CatBoost, XGBoost, CTAB-GAN+, SHAP, Azure OpenAI, Grok API
       • Core Concepts: OOP, Web Services, RESTful APIs, Data Structures & Algorithms, Multi-threading, CI/CD, Agile/Scrum, Data Pipelines
       • Soft Skills: Critical Thinking, Project Management, Communication, Problem Solving, Team Collaboration
 
       EXPERIENCE
+      Togress | Co-founder | https://togress.com/
+      • A workspace where student organization officers can assign roles, track deadlines and hand work over to new leaders.
+
       Faith Technologies Incorporated | Appleton, WI
       Data Engineering Intern | June 2026 – August 2026
       • Built BigQuery transformations and validation checks in the Data & Analytics team. Used Python and K-means clustering for parametric estimation and analyzed margins and labor utilization.
@@ -84,6 +87,7 @@ app.post('/api/chat', async (req, res) => {
       • Organized Dashain for 120+ guests, Tihar, Deusi Bhailo and flood relief fundraising.
 
       AWARDS
+      • Togress won 2nd place at WiSys Innovation On-Ramp.
       • Sherry Anklam Memorial Award (2026): Awarded a $1,000 grant from the NEW AITP SAMA Committee.
       • Carl E. Krog Memorial Scholarship and Foundations Health & Wholeness Scholarship (2026–27).
       • HackPrinceton (Fall 2025), XChange: Won 2nd Place for Most Impactful Use of X API (Top 12 out of 194 projects).
@@ -94,6 +98,9 @@ app.post('/api/chat', async (req, res) => {
       • Academic Excellence Awards: Recipient of Dr. Prakash Dev Award and Laxmi Award (4.0/4.0 GPA in National Secondary Education Exams).
 
       RESEARCH & PROJECTS
+      • Pothole detection research poster with Iftekhar Anam and Nafi Us Sabbir Sabith. The poster discusses YOLO11 and BoT-SORT, with MobileNetV3-Small verification planned. https://sachinshrestha.com/#poster
+      • UbiFaceTemp is a mobile research prototype for studying facial video and temperature. The iOS and Android prototypes use simulated results for workflow testing. https://sachinshrestha.com/#ubifacetemp
+      • Course progress report on one-hour-ahead smart home electricity forecasting. Ridge regression had the lowest test RMSE (80.90 Wh) and persistence the lowest test MAE (46.37 Wh). https://sachinshrestha.com/#forecasting
       • Solo capstone on reducing false pothole reports in smartphone video using YOLO, MobileNetV3 and Streamlit.
       • Built a Python autograd engine for reverse-mode differentiation.
       • Sachin coauthored FedHemo: A Federated CTAB-GAN+ Framework for Privacy-Preserving Non-Invasive Hemoglobin Prediction using Smartphone-based PPG Signals. Published at the 2026 IEEE 14th International Conference on Healthcare Informatics (ICHI), pp. 1539–1547. DOI: 10.1109/ICHI69079.2026.00248. Paper: https://ieeexplore.ieee.org/document/11635057

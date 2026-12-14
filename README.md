@@ -1,14 +1,18 @@
 # Sachin Shrestha
 
-[Visit my portfolio](https://sachinshrestha.com/) · [Research & Projects](https://sachinshrestha.com/#projects) · [HackGB](https://sachinshrestha.com/#hackgb)
+[Visit my portfolio](https://sachinshrestha.com/) · [Research & Projects](https://sachinshrestha.com/#projects) · [Togress](https://sachinshrestha.com/#togress) · [HackGB](https://sachinshrestha.com/#hackgb)
 
 ![Sachin Shrestha’s portfolio in the dark theme](./Resources/Images/portfolio-evening.webp)
 
 My portfolio brings together software projects, data engineering, computer vision, student leadership and a gallery of design work and sketches. The HackGB illustration comes from my [event website repository](https://github.com/shrestha-sachin/hackgb-2026).
 
+I co-founded [Togress](https://togress.com/) to help student organizations manage roles and handoffs. Our team took second place at WiSys Innovation On-Ramp.
+
 ## Research
 
 I coauthored [FedHemo](https://ieeexplore.ieee.org/document/11635057), a paper on estimating hemoglobin levels from smartphone pulse signals published at IEEE ICHI 2026. See the [publication and citation](https://sachinshrestha.com/#research).
+
+My [pothole detection poster](./Resources/Research/Pothole-Detection-Poster.pdf) and [smart home electricity forecasting report](./Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf) are available as PDFs. The [UbiFaceTemp research prototype](https://sachinshrestha.com/#ubifacetemp) explores facial video and temperature on iOS and Android.
 
 ## Frontend
 

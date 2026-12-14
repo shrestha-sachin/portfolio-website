@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-Edit profile entries, project links and galleries in `src/data.js`. The homepage, biography and HackGB feature are React components in `src/components`. Keep the SacAI profile in the root `server.js` consistent with public details. The full artwork and résumé are served from the repository’s `Resources` folder. Small gallery previews live in `Resources/Images/Previews`.
+Edit profile entries, project links and galleries in `src/data.js`. The homepage, biography and HackGB feature are React components in `src/components`. Keep the SacAI profile in the root `server.js` consistent with public details. The full artwork, research PDFs and résumé are served from the repository’s `Resources` folder. Small gallery previews live in `Resources/Images/Previews`.
 
 ## Build and test
 
