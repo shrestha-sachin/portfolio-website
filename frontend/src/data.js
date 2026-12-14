@@ -157,6 +157,8 @@ export const poster = {
 
 export const forecastingReport = './Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf'
 
+const visitAnvaya = ['Visit Anvaya', 'https://anvayanepal.com/']
+
 export const software = [
   {
     title: 'Pothole verification',
@@ -197,6 +199,18 @@ export const software = [
       'I built the sign-in, profile and appointment screens in Flutter. The Android and web versions share the same components.',
     tags: ['Flutter', 'Dart', 'Firebase', 'Material Design'],
     repo: 'https://github.com/Connect-Well-Nepal/connect-well-nepal',
+  },
+  {
+    title: 'Anvaya',
+    category: 'Web app · Project co-mentor',
+    image: stories + 'anvaya.png',
+    style: 'anvaya',
+    alt: 'Anvaya logo',
+    summary: 'A marketplace where farmers in Nepal can sell directly to retailers and arrange transport.',
+    description:
+      'I co-mentored six students building Anvaya, a marketplace for farmers and retailers in Nepal. I helped them design the backend, sync offline changes and integrate eSewa payments.',
+    tags: ['Node.js', 'PostgreSQL', 'IndexedDB', 'eSewa'],
+    more: visitAnvaya,
   },
   {
     title: 'FedHemo',
@@ -336,12 +350,13 @@ export const leadership = [
       'More than 120 people joined us for Dashain. We also hosted Tihar, Deusi Bhailo, Momo Night and Teej, and raised money for flood relief.',
   },
   {
+    id: 'anvaya',
     role: 'Project Co-Mentor',
     organization: 'Uunchai · Anvaya',
     period: 'Summer 2026',
     detail:
-      'I spent six weeks mentoring six high school students in Nepal. They built Anvaya, a marketplace for farmers and retailers. I helped them add offline access and eSewa payments.',
-    link: 'https://uunchai.org/',
+      'For six weeks, I co-mentored six high school students in Nepal as they built Anvaya. I helped the team plan weekly sprints and design a marketplace that farmers could use even when they lost their internet connection.',
+    links: [visitAnvaya, ['About Uunchai', 'https://uunchai.org/']],
   },
   {
     role: 'Vice President',

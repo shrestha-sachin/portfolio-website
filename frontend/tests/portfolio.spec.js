@@ -65,7 +65,7 @@ test('gallery filters, every modal, image loading and arrow keys', async ({ page
   const modal = page.locator('dialog')
   for (const [name, count] of Object.entries({
     featured: 3,
-    software: 7,
+    software: 8,
     design: 5,
     sketches: 5,
     videos: 3,
@@ -405,6 +405,7 @@ test('mobile research links and offline answers work without external services',
   await page.setViewportSize({ width: 360, height: 740 })
   await page.route(chat, route => route.fulfill({ status: 503, json: {} }))
   for (const [question, target, summary] of [
+    ['What is Anvaya?', 'anvaya', 'co-mentored six students'],
     ['What is Togress?', 'togress', 'WiSys Innovation On-Ramp'],
     ['What is UbiFaceTemp?', 'ubifacetemp', 'simulated'],
     ['Pothole research poster', 'poster', 'pothole detections'],
@@ -459,8 +460,8 @@ test('each event and award photo opens from its own entry', async ({ page }) => 
 test('original project covers and football sketch credits', async ({ page }) => {
   await page.locator('#software').click()
   const images = page.locator('.project img')
-  await expect(images).toHaveCount(3)
-  for (const [i, name] of ['road-study.jpg', 'hackprinceton.jpg', 'connect-well.png'].entries()) {
+  await expect(images).toHaveCount(4)
+  for (const [i, name] of ['road-study.jpg', 'hackprinceton.jpg', 'connect-well.png', 'anvaya.png'].entries()) {
     await expect(images.nth(i)).toHaveAttribute('src', './Resources/Images/Stories/' + name)
     await images.nth(i).evaluate(image => image.decode())
   }
@@ -519,4 +520,24 @@ test('campus links open the correct organizations in new tabs', async ({ page })
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link).toHaveAttribute('rel', /noopener/)
   }
+})
+
+
+test('Anvaya links to the marketplace from software and the Uunchai mentorship', async ({ page }) => {
+  const url = 'https://anvayanepal.com/'
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#software')
+  await page.locator('.project').filter({ hasText: 'Anvaya' }).click()
+  const viewer = page.getByRole('dialog')
+  await expect(viewer).toContainText('co-mentored')
+  const visit = viewer.getByRole('link', { name: 'Visit Anvaya' })
+  await expect(visit).toHaveAttribute('href', url)
+  await expect(visit).toBeInViewport({ ratio: 1 })
+  await page.keyboard.press('Escape')
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('/#anvaya')
+  const entry = page.locator('#anvaya')
+  await expect(entry).toHaveAttribute('open', '')
+  await expect(entry.getByRole('link', { name: 'Visit Anvaya' })).toHaveAttribute('href', url)
+  await expect(entry.getByRole('link', { name: 'About Uunchai' })).toHaveAttribute('href', 'https://uunchai.org/')
 })

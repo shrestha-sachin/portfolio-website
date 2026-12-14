@@ -74,9 +74,9 @@ app.post('/api/chat', async (req, res) => {
 
       LEADERSHIP & AFFILIATION
       Uunchai Summer Cohort 2026 | Remote
-      Project Co-Mentor | Anvaya, a marketplace connecting farmers and retailers | Summer 2026
+      Project Co-Mentor | Anvaya, a marketplace connecting farmers and retailers | Summer 2026 | https://anvayanepal.com/
       • Co-mentored six high school students in Nepal over six weeks.
-      • Architected a Node.js and PostgreSQL backend featuring offline data synchronization via IndexedDB and secured digital payments through an eSewa HMAC-SHA256 cryptographic handshake.
+      • Guided students on backend design with Node.js and PostgreSQL, offline sync with IndexedDB and eSewa payments.
 
       Google Developer Groups (GDG) on Campus - UWGB | Green Bay, WI
       Founder & President | Nov. 2025 – Present

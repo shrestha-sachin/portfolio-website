@@ -112,6 +112,8 @@ details[open] summary .plus { transform: rotate(45deg) }
 .campus-story p:not(.eyebrow) { font-size: .97rem; margin: 18px 0 }
 .campus-links { display: flex; flex-wrap: wrap; gap: 2px 24px }
 .campus-links a { min-height: 40px }
+.job-info .campus-links { margin-top: 12px }
+.job-info .campus-links a { margin-top: 0 }
 .campus-story .story-photo { aspect-ratio: 3/2 }
 #gdg { grid-template-columns: 38% 1fr }
 #gdg .story-photo { grid-area: 1 / 1; aspect-ratio: 1.28 }
@@ -185,6 +187,9 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
 .viewer-content .preview img { object-fit: contain }
 
 .viewer-content .preview.nepal { background: #f8fafc }
+.project .preview.anvaya, .viewer-content .preview.anvaya { background: #f4f7f1 }
+.preview.anvaya img { object-fit: contain; padding: 5% 12% }
+.viewer-content .preview.anvaya { height: auto; aspect-ratio: 2.2; max-height: 38dvh }
 .viewer-content .video { width: 100%; display: block; aspect-ratio: 16/9; border: none }
 .video + .text-link { margin: 18px 0 0 5% }
 .details-copy { padding: 24px 5% 32px }

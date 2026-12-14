@@ -11,6 +11,7 @@ const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
 
 const sectionNames = {
   hackgb: 'HackGB',
+  anvaya: 'Anvaya',
   togress: 'Togress',
   ubifacetemp: 'UbiFaceTemp',
   poster: 'the research poster',
@@ -19,6 +20,11 @@ const sectionNames = {
 
 // When the hosted service is unavailable, only quote known portfolio information.
 function localAnswer(question) {
+  if (/anvaya|uunchai/i.test(question))
+    return [
+      'Sachin co-mentored six students building Anvaya, a marketplace for farmers and retailers in Nepal. He helped with offline sync and eSewa payments.',
+      'anvaya',
+    ]
   if (/togress|co-?founder|wisys|innovation on[- ]ramp/i.test(question))
     return [
       'Sachin co-founded Togress to help student clubs track tasks and deadlines. His team took second place at WiSys Innovation On-Ramp.',

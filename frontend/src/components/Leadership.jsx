@@ -4,6 +4,18 @@ import { coverage, leadership } from '../data'
 import Awards from './Awards'
 import StoryPhoto from './StoryPhoto'
 
+function CampusLinks({ links }) {
+  return (
+    <div className="campus-links">
+      {links.map(([label, url]) => (
+        <External key={url} href={url} className="text-link">
+          {label} <ArrowUpRight size={16} aria-hidden="true" />
+        </External>
+      ))}
+    </div>
+  )
+}
+
 export default function Leadership() {
   return (
     <section className="section alt" id="leadership">
@@ -60,20 +72,14 @@ export default function Leadership() {
               <h3>{item.organization}</h3>
               <span className="when">UW–Green Bay · {item.period}</span>
               <p>{item.detail}</p>
-              <div className="campus-links">
-                {item.links.map(([label, url]) => (
-                  <External key={url} href={url} className="text-link">
-                    {label} <ArrowUpRight size={16} aria-hidden="true" />
-                  </External>
-                ))}
-              </div>
+              <CampusLinks links={item.links} />
             </div>
             <StoryPhoto {...item.photo} />
           </article>
         ))}
         <div className="accordions community">
           {leadership.filter(item => !item.photo).map((item) => (
-            <details key={item.organization}>
+            <details id={item.id} key={item.organization}>
               <summary>
                 <span className="when">{item.period}</span>
                 <span className="employer">
@@ -84,11 +90,7 @@ export default function Leadership() {
               </summary>
               <div className="job-info">
                 <p>{item.detail}</p>
-                {item.link && (
-                  <External href={item.link} className="text-link">
-                    Visit organization <ArrowUpRight size={16} />
-                  </External>
-                )}
+                {item.links && <CampusLinks links={item.links} />}
               </div>
             </details>
           ))}
