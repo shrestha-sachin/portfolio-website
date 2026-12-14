@@ -81,7 +81,7 @@ app.post('/api/chat', async (req, res) => {
       Google Developer Groups (GDG) on Campus - UWGB | Green Bay, WI
       Founder & President | Nov. 2025 – Present
       • Founded the first GDG chapter at UWGB by drafting the governing constitution, securing official university approval, and directing a core executive board to lead campus-wide technology programs.
-      • Organized technical workshops and represented UWGB at Google I/O and the North America GDG Summit. GDG won Rising Student Organization of the Year (2025–26).
+      • Organized technical workshops and represented UWGB at Google I/O and the North America GDG Summit. GDG won Rising New Organization of the Year (2025–26).
       • Led HackGB, UW–Green Bay’s first collegiate hackathon, Oct. 17–18, 2026. Over 100 attendees, including 58 hackers who submitted 24 projects. Interview: https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/ Recap: https://www.startupwi.org/blog/hackgb-2026-recap
       President | Nepalese Students’ Association at UW–Green Bay | 2026 – Present
       • Organized Dashain for 120+ guests, Tihar, Deusi Bhailo and flood relief fundraising.

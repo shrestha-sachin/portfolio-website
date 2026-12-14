@@ -8,6 +8,9 @@ import {
   Play,
   Expand,
   Braces,
+  Activity,
+  Cylinder,
+  SquareTerminal,
 } from 'lucide-react'
 import { software, sketches, videos, graphics } from '../data'
 import { External, Modal, SectionHeading } from './Shared'
@@ -23,6 +26,13 @@ const categories = {
   Videos: videos,
 }
 
+const covers = {
+  pulse: [Activity, 'FedHemo'],
+  tanks: [Cylinder, 'PLC'],
+  terminal: [SquareTerminal, 'SecAPI'],
+  autograd: [Braces, '∂L / ∂w'],
+}
+
 function Preview({ item, detail = false }) {
   if (item.id)
     return detail ? (
@@ -32,21 +42,19 @@ function Preview({ item, detail = false }) {
         <Play size={28} />
       </span>
     )
-  if (!item.image)
+  if (!item.image) {
+    const [Icon, label] = covers[item.style]
     return (
-      <span className="math-cover">
-        <Braces size={38} />
-        ∂L / ∂w
+      <span className={'type-cover ' + item.style} aria-hidden="true">
+        <Icon size={46} strokeWidth={1.5} />
+        {label}
       </span>
     )
+  }
   return (
     <span className={'preview ' + (item.style || '')}>
-      <img src={item.preview || item.image} alt={detail ? item.alt || item.title : ''} loading="lazy" />
-      {item.style === 'road' && (
-        <span className="detection" aria-hidden="true">
-          Pothole
-        </span>
-      )}
+      <img src={item.preview || item.image}
+        alt={detail ? item.alt || item.title : ''} loading="lazy" />
     </span>
   )
 }
@@ -86,7 +94,7 @@ function Viewer({ items, index, setIndex }) {
           <h3 aria-live="polite">{item.title}</h3>
           {item.summary && <p>{item.description || item.summary}</p>}
           {item.style === 'road' && (
-            <p className="image-note">The image shows an example detection.</p>
+            <p className="image-note">Detection results from my UW–Green Bay research poster.</p>
           )}
           {item.tags && <Tags items={item.tags} />}
           <div className="actions">

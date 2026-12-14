@@ -236,6 +236,9 @@ test('automated accessibility checks in both themes, viewer and chat', async ({ 
   await page.locator('.project').first().click()
   await check()
   await page.keyboard.press('Escape')
+  await page.locator('.moment button').first().click()
+  await check()
+  await page.keyboard.press('Escape')
   await page.locator('.assistant').click()
   await check()
 })
@@ -260,13 +263,21 @@ test('mobile dialogs, résumé visibility and portrait layouts', async ({ page }
   }
 })
 
-test('the introduction is typography only in both themes', async ({ page }) => {
+test('visitors can switch homepage photographs in both themes', async ({ page }) => {
   const hero = page.locator('#home')
   for (const theme of ['dark', 'light']) {
     await page.evaluate(() => document.fonts.ready)
-    await expect(hero.locator('img, picture, video, canvas')).toHaveCount(0)
     await expect(hero.locator('h1')).toHaveText('Sachin Shrestha.')
-    expect(await hero.evaluate(el => getComputedStyle(el).backgroundImage), theme).toBe('none')
+    await expect(hero.locator('.role')).toHaveText('Software Developer · AI & Data Engineer')
+    for (const [name, file] of [['Golden Gate Bridge', 'golden-gate'], ['Sunrise', 'sunrise']]) {
+      const button = hero.getByRole('button', { name: 'Show ' + name })
+      await button.click()
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      const current = hero.locator('.scenery .current')
+      await expect(current, theme).toHaveAttribute('src', './Resources/Images/Stories/' + file + '.jpg')
+      await current.evaluate(image => image.decode())
+      expect(await current.evaluate(image => getComputedStyle(image).transitionDuration)).toBe('0s')
+    }
     await page.locator('.nav-actions button').click()
   }
   expect(await page.evaluate(() => performance.getEntriesByType('resource')
@@ -342,7 +353,7 @@ test('the name stays compact and the assistant leaves home actions unobstructed'
       const name = document.querySelector('h1')
       const box = name.getBoundingClientRect()
       const assistant = document.querySelector('.assistant').getBoundingClientRect()
-      const covered = [...document.querySelectorAll('header a, header button, #home a')]
+      const covered = [...document.querySelectorAll('header a, header button, #home a, #home button')]
         .filter((el) => {
           const rect = el.getBoundingClientRect()
           return rect.width && rect.height && rect.left < assistant.right &&
@@ -410,4 +421,58 @@ test('mobile research links and offline answers work without external services',
     await expect(page).toHaveURL(new RegExp('#' + target + '$'))
     await expect(page.locator('#' + target)).toBeInViewport()
   }
+})
+
+
+test('campus photos open at full size and support keyboard and touch controls', async ({ page }) => {
+  const photos = ['hackgb-organizers', 'hackgb-participants', 'google-io', 'dashain', 'aitp', 'gdg-award']
+  const buttons = page.locator('.moment button')
+  await expect(buttons).toHaveCount(photos.length)
+  for (const width of [1280, 390, 320]) {
+    await page.setViewportSize({ width, height: 670 })
+    await buttons.first().click()
+    const album = page.getByRole('dialog', { name: 'Campus photos' })
+    for (const file of photos) {
+      await expect(album.locator('img')).toHaveAttribute('src', './Resources/Images/Stories/' + file + '.jpg')
+      await album.locator('img').evaluate(image => image.decode())
+      await expect(album.getByLabel('Next photo')).toBeInViewport()
+      if (width === 1280) await page.keyboard.press('ArrowRight')
+      else await album.getByLabel('Next photo').click()
+    }
+    await page.keyboard.press('ArrowLeft')
+    await expect(album.locator('figcaption')).toHaveText('Rising New Organization of the Year')
+    await page.keyboard.press('Escape')
+    await expect(album).toHaveCount(0)
+    await expect(buttons.first()).toBeFocused()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+})
+
+test('original project covers and football sketch credits', async ({ page }) => {
+  await page.locator('#software').click()
+  const images = page.locator('.project img')
+  await expect(images).toHaveCount(3)
+  for (const [i, name] of ['road-study.jpg', 'hackprinceton.jpg', 'connect-well.png'].entries()) {
+    await expect(images.nth(i)).toHaveAttribute('src', './Resources/Images/Stories/' + name)
+    await images.nth(i).evaluate(image => image.decode())
+  }
+  await page.locator('#sketches').click()
+  for (const [player, file] of [['Neymar Jr.', 4], ['Lionel Messi', 5]]) {
+    await page.getByRole('button', { name: new RegExp(player) }).click()
+    await expect(page.locator('.viewer img')).toHaveAttribute('src', './Resources/Images/Previews/art-' + file + '.webp')
+    await expect(page.getByText('Full resolution')).toHaveAttribute('href', './Resources/Images/Projects/Arts/art-' + file + '.png')
+    await expect(page.locator('.viewer img')).toHaveAttribute('alt', player)
+    await page.keyboard.press('Escape')
+  }
+})
+
+test('homepage motion follows the device preference', async ({ page }) => {
+  const title = page.locator('#intro')
+  await expect(title).toHaveCSS('animation-name', 'none')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(title).toHaveCSS('animation-name', 'enter')
+  await page.locator('.scene-switch button').last().click()
+  await expect(page.locator('.scenery .current')).toHaveCSS('opacity', '1')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(title).toHaveCSS('animation-name', 'none')
 })

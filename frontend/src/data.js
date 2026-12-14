@@ -1,4 +1,4 @@
-import street from './media/road.webp'
+const stories = './Resources/Images/Stories/'
 
 export const personalInfo = {
   name: 'Sachin Shrestha',
@@ -161,9 +161,9 @@ export const software = [
   {
     title: 'Pothole verification',
     category: 'Computer vision',
-    image: street,
+    image: stories + 'road-study.jpg',
     style: 'road',
-    alt: 'Illustration of a pothole on a paved road',
+    alt: 'Four road frames with pothole detections from my research poster',
     summary: 'Checking phone and dashcam video for false pothole reports.',
     description:
       'A shadow or a manhole cover can fool a pothole detector. For my capstone, I’m testing how often that happens on roads in Green Bay and comparing the results with public road datasets.',
@@ -174,9 +174,8 @@ export const software = [
   {
     title: 'XChange',
     category: 'Full stack · HackPrinceton',
-    image: preview('xchange'),
-    style: 'trading',
-    alt: 'Dark trading dashboard showing price history and market activity',
+    image: stories + 'hackprinceton.jpg',
+    alt: 'Teammates high-fiving over laptops at HackPrinceton',
     summary: 'A stock trading simulator with live sentiment from X.',
     description:
       'We built XChange in 36 hours at HackPrinceton. I worked on simulated trades and portfolio tracking. The app uses Grok to summarize market sentiment on X. We finished in the top 12 of 194 projects and took second place for Most Impactful Use of the X API.',
@@ -190,9 +189,9 @@ export const software = [
   {
     title: 'Connect Well Nepal',
     category: 'Mobile · Web',
-    image: preview('connect_well_nepal'),
+    image: stories + 'connect-well.png',
     style: 'nepal',
-    alt: 'Two views of the Connect Well Nepal doctor directory and booking flow',
+    alt: 'Connect Well Nepal logo',
     summary: 'A prototype for finding doctors and booking visits in Nepal.',
     description:
       'I built the sign-in, profile and appointment screens in Flutter. The Android and web versions share the same components.',
@@ -203,8 +202,7 @@ export const software = [
     title: 'FedHemo',
     more: ['Read the paper', fedHemo.url],
     category: 'Machine learning',
-    image: preview('fedhemo'),
-    alt: 'FedHemo federated learning concept illustration',
+    style: 'pulse',
     summary: 'Estimating hemoglobin levels from a pulse recorded on a phone.',
     description:
       'I used CTAB-GAN+ to generate synthetic training data while each site kept its patient records private. I compared XGBoost and CatBoost, then used SHAP to see which features mattered most to each model.',
@@ -213,8 +211,7 @@ export const software = [
   {
     title: 'PLC monitoring',
     category: 'Industrial software',
-    image: preview('plc-monitoring-system'),
-    alt: 'Illustration of a dashboard for monitoring industrial tank levels',
+    style: 'tanks',
     summary: 'A live view of flour and oil levels across production lines.',
     description:
       'Operators can check several tanks at once and compare today’s readings with past levels. I built the dashboard in Flask and used separate threads to read from ControlLogix and SLC500 controllers.',
@@ -224,8 +221,7 @@ export const software = [
   {
     title: 'SecAPI',
     category: 'Developer tools',
-    image: preview('secapi'),
-    alt: 'Illustration of a digital lock and terminal',
+    style: 'terminal',
     summary: 'An encrypted vault for API keys that runs in your terminal.',
     description:
       'I wrote SecAPI in Python to keep API keys out of source code. It encrypts keys locally with AES and lets you manage them using plain English commands.',
@@ -261,8 +257,8 @@ export const sketches = [
   'Portrait in light and shadow',
   'In bloom',
   'Portrait in a topi',
+  'Neymar Jr.',
   'Lionel Messi',
-  'Cristiano Ronaldo',
 ].map((title, i) => ({
   title,
   category: 'Pencil drawing',
@@ -352,7 +348,7 @@ export const awards = [
   ['2026–27', 'Carl E. Krog Memorial Scholarship', 'Academic achievement'],
   ['2026–27', 'Foundations Health & Wholeness Scholarship', 'Academic achievement'],
   ['2026', 'Sherry Anklam Memorial Award', 'NEW AITP · $1,000 grant'],
-  ['2025–26', 'Rising Student Organization of the Year', 'GDG on Campus · UW–Green Bay'],
+  ['2025–26', 'Rising New Organization of the Year', 'GDG on Campus · UW–Green Bay'],
   ['2025', 'HackPrinceton · XChange', '2nd place · Most Impactful Use of the X API'],
   ['2024', 'Campus Service Award', 'The College of Idaho · IT support'],
   ['2022', 'I-FIT Challenge', 'Iowa State University · $500 grant'],

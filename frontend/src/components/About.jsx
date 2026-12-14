@@ -1,4 +1,3 @@
-import portrait from '../media/sachin.webp'
 import { SectionHeading } from './Shared'
 import Education from './Education'
 import Skills from './Skills'
@@ -9,11 +8,11 @@ export default function About() {
       <div className="wrap split bio">
         <figure>
           <img
-            alt="Sachin Shrestha outdoors on campus"
+            alt="Sachin Shrestha outdoors by the water with the Chicago skyline behind him"
             loading="lazy"
-            src={portrait}
-            width="900"
-            height="900"
+            src="./Resources/Images/Stories/sachin.jpg"
+            width="1152"
+            height="1536"
           />
           <figcaption>
             Damauli, Nepal <span aria-hidden="true">→</span> Green Bay, WI

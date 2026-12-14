@@ -58,20 +58,22 @@ details[open] summary .plus { transform: rotate(45deg) }
 .filters button:hover, .suggestions button:hover { border-color: var(--accent) }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px }
 .project { display: flex; flex-direction: column; text-align: left; border-radius: 16px }
-.preview, .math-cover, .video-cover { display: grid; place-items: center; width: 100%; aspect-ratio: 1.48; overflow: hidden; border-radius: 17px; position: relative; background: var(--panel) }
+.preview, .type-cover, .video-cover { display: grid; place-items: center; width: 100%; aspect-ratio: 1.48; overflow: hidden; border-radius: 17px; position: relative; background: var(--panel) }
 .preview img { width: 100%; height: 100%; object-fit: cover; position: absolute; transition: transform .55s cubic-bezier(.21,.75,.32,1) }
 .project:hover .preview img { transform: scale(1.04) }
 .preview.nepal { background: #f8fafc }
-.preview.nepal img { object-fit: contain }
-.preview.trading { background: linear-gradient(155deg,#2b3754,#172438) }
-.project .trading img { width: 90%; height: auto; top: 9%; border-radius: 8px; box-shadow: 0 18px 34px #05081288 }
-.detection { position: absolute; inset: 44% 9% 17% 11%; font: 500 11px/1.4 Inter, sans-serif; border: 2px solid var(--orange); color: #0b1724; text-align: left; text-indent: 5px; line-height: 20px; background: linear-gradient(var(--orange) 0 0) left top/56px 20px no-repeat }
-.math-cover, .video-cover { background: repeating-linear-gradient(90deg,#ffffff09 0 1px, transparent 1px 28px),repeating-linear-gradient(#ffffff09 0 1px, transparent 1px 28px),linear-gradient(135deg,#163851,#071727); font: 650 2.6rem var(--heading); color: white; align-content: center; gap: 14px }
-.math-cover svg { color: var(--orange) }
+.preview.nepal img { object-fit: contain; padding: 4% }
+.type-cover, .video-cover { background: #16344b; font: 650 2.4rem var(--heading); letter-spacing: -.04em; color: white; align-content: center; gap: 14px }
+.type-cover svg { color: #ffc796; transition: transform .35s }
+.project:hover .type-cover svg { transform: translateY(-5px) }
+.type-cover.pulse { background: #632942 }
+.type-cover.tanks { background: #134344 }
+.type-cover.terminal { font-family: monospace; background: #181d2a }
+.type-cover.terminal svg { color: #80f6c2 }
 .video-cover svg { border-radius: 50%; border: 1px solid #fff9; width: 66px; height: 66px; padding: 20px; transition: background .2s }
 .video-cover { background: linear-gradient(135deg,#22534c,#0c242b) }
 .project:first-child .video-cover { background: linear-gradient(135deg,#334463,#0e1d37) }
-.project:last-child .video-cover { background: linear-gradient(#01162a40,#01162a80),url('./media/fox-river.jpg') center/cover }
+.project:last-child .video-cover { background: #4d3246 }
 .project:hover .video-cover svg { background: #0008 }
 .card-caption { display: grid; width: 100%; gap: 6px; margin-top: 20px }
 .card-caption strong { display: flex; gap: 10px; justify-content: space-between; align-items: center; font: 720 clamp(1.26rem,1.8vw,1.6rem)/1.35 var(--heading); letter-spacing: -.035em }
@@ -84,21 +86,32 @@ details[open] summary .plus { transform: rotate(45deg) }
 .sketches .preview { background: #e5e1da }
 
 /* HackGB */
-#hackgb { display: grid; grid-template-columns: 44% 1fr; border-radius: 22px; overflow: hidden; background: var(--bg); border: 1px solid var(--line) }
-.hack-image { display: grid; position: relative; min-height: 340px; isolation: isolate; background: #0b2329; color: white }
-.hack-image img, .hack-image::after { position: absolute; inset: 0; height: 100%; object-fit: cover; z-index: -1 }
-.hack-image::after { content: ""; background: linear-gradient(0deg, #011c1ffc, transparent 56%) }
-.hack-image div { align-self: end; padding: 8% }
-.hack-image strong { font: 800 clamp(3.4rem,5.4vw,5.5rem)/1 var(--heading); letter-spacing: -.07em }
-.hack-image strong span { color: #a1e4ad }
-.hack-image p { color: #d4ede0; font-size: .89rem; margin-top: 10px }
-.hack-story { padding: clamp(30px, 4vw, 64px) }
+#hackgb { display: grid; grid-template-columns: 1.6fr 1fr; gap: 32px 6%; align-items: center }
+.hack-story .text-link { margin-top: 16px }
+.hack-photos, .campus-photos { display: grid; gap: clamp(14px, 1.8vw, 24px); align-items: start }
+.hack-photos { grid-column: 1/-1; grid-template-columns: 1.5fr 1.778fr }
+.campus-title { font-size: clamp(1.5rem,2.5vw,2rem); margin: 0 0 26px }
+.campus-photos { grid-template-columns: .72fr 1.5fr .77fr 1.295fr; margin-bottom: 44px }
+.moment button { position: relative; display: block; overflow: hidden; border-radius: 15px; width: 100%; background: var(--panel); cursor: zoom-in }
+.moment img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s }
+.moment button:hover img { transform: scale(1.035) }
+.hack-photos button, .campus-photos .moment:nth-child(2) button { aspect-ratio: 3/2 }
+.hack-photos .moment:last-child button { aspect-ratio: 16/9 }
+.campus-photos .moment:first-child button { aspect-ratio: .72 }
+.campus-photos .moment:nth-child(3) button { aspect-ratio: .77 }
+.campus-photos .moment:last-child button { aspect-ratio: 1.295 }
+.moment svg { position: absolute; top: 10px; right: 10px; border-radius: 50%; padding: 8px; width: 32px; height: 32px; background: #091524b5; color: white }
+.moment figcaption { color: var(--muted); font-size: .875rem; line-height: 1.5; padding-top: 11px; text-wrap: pretty }
+.album { width: min(94%, 1000px) }
+.album figure { overflow: auto }
+.album img { background: #040910; height: min(66dvh, 760px); width: 100%; object-fit: contain; animation: appear .28s ease-out }
+.album figcaption { text-align: center; padding: 12px; font-size: .93rem }
 .hack-story h3 { font-size: clamp(1.8rem,2.6vw,2.6rem); line-height: 1.14; margin: 14px 0 18px; letter-spacing: -.045em }
 .hack-story > p:not(.eyebrow) { font-size: .97rem }
 .numbers { display: flex; margin: 28px 0; gap: 7% }
 .numbers div { display: flex; flex-direction: column-reverse }
 .numbers div + div { border-left: 1px solid var(--line); padding-left: 7% }
-.numbers dd { font: 730 2rem/1.2 var(--heading); letter-spacing: -.04em }
+.numbers dd { font: 730 clamp(2rem, 3.8vw, 3.4rem)/1.2 var(--heading); letter-spacing: -.04em }
 .numbers dt { color: var(--dim); font-size: .84rem }
 .press { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding-block: 35px 56px }
 .press a { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 0 12px 0 0 }
@@ -140,9 +153,10 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
 .viewer { width: min(710px, 94%) }
 .viewer-nav { display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums }
 .viewer-content, .chat-log { overflow: auto; overscroll-behavior: contain }
-.viewer-content .preview, .viewer-content .math-cover { border-radius: 0; background: #040910; aspect-ratio: auto; height: min(46dvh, 450px); color: white }
+.viewer-content .preview { background: #040910 }
+.viewer-content .preview, .viewer-content .type-cover { border-radius: 0; aspect-ratio: auto; height: min(46dvh, 450px); color: white }
 .viewer-content .preview img { object-fit: contain }
-.viewer-content .road { height: auto; aspect-ratio: 16/9 }
+
 .viewer-content .preview.nepal { background: #f8fafc }
 .viewer-content .video { width: 100%; display: block; aspect-ratio: 16/9; border: none }
 .video + .text-link { margin: 18px 0 0 5% }
@@ -185,9 +199,9 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
   .bio figure { max-width: 440px; margin-inline: auto }
   .bio img { aspect-ratio: 5/4; object-position: 50% 30% }
   .bio figure + div { grid-row: 1 }
-  #hackgb { gap: 0 }
-  .hack-image { min-height: 260px }
-  .hack-image div { padding: 5% }
+  #hackgb { gap: 24px }
+  .numbers { margin: 0 }
+  .campus-photos { grid-template-columns: .77fr 1.4fr; gap: 22px 16px }
   .job summary, .community details:not(.recognition) summary { grid-template-columns: 1fr auto; gap: 6px 12px; padding-block: 23px }
   .when, .place { font-size: .81rem }
   .employer, .place { grid-column: 1 }
@@ -206,22 +220,24 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
 }
 @media (max-width: 600px) {
   .section { padding-block: 66px }
-  .project-grid { grid-template-columns: 1fr }
+  .project-grid, .hack-photos { grid-template-columns: 1fr }
+  .campus-photos { grid-template-columns: 1fr 1fr }
+  .campus-photos .moment:nth-child(even) { grid-column: 1/-1 }
+  .campus-photos .moment:first-child { grid-area: 2 / 1 }
+  .campus-photos .moment:nth-child(3) { grid-area: 2 / 2 }
+  .campus-photos .moment:first-child button { aspect-ratio: .77 }
   .split h2 { font-size: 2.35rem }
   .contact-grid h2 { font-size: 3.2rem }
   .section-heading { margin-bottom: 26px }
   .contact-grid { padding-bottom: 56px }
   .email { font-size: .85rem }
   .newsletter fieldset { display: grid; grid-template-columns: 1fr }
-  .hack-story { padding: 26px 22px }
-  .hack-image { min-height: 230px }
-  .hack-image div { padding: 7% }
   .numbers dd { font-size: 1.75rem }
   .numbers dt { font-size: .78rem }
   .employer strong, .community .employer strong { font-size: 1.13rem }
   .card-caption { margin-top: 13px }
   .viewer-content .preview { height: auto; aspect-ratio: 1/1 }
-  .viewer-content .road { aspect-ratio: 16/9 }
+  .viewer-content .road { aspect-ratio: 955/709 }
   .dialog-body { max-height: 92dvh }
   .chat { bottom: 12px }
   .composer .icon-button { width: 36px; height: 36px }
@@ -311,4 +327,18 @@ nav a { white-space: nowrap }
   .poster { grid-template-columns: minmax(0,1fr) }
   .poster .paper-info { flex-direction: row; align-items: center; justify-content: space-between }
   .poster-preview { width: 26%; margin: 0 }
+}
+
+@keyframes story-in {
+  from { opacity: .3; translate: 0 20px }
+  to { opacity: 1; translate: 0 0 }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bio figure, .section-heading, .paper, .project, .moment, .hack-story {
+      animation: story-in linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
 }
