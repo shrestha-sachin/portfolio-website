@@ -36,23 +36,8 @@ export default function Hero() {
         </div>
         <div className="portrait-slot">
           <div className="scenery" style={{ '--portrait': `url("${new URL(portrait, document.baseURI)}")` }}>
-            <svg width="0" height="0" aria-hidden="true" focusable="false">
-              <defs>
-                {/* Expand the silhouette into a smooth white rim behind the original photo. */}
-                <filter id="sticker-rim" colorInterpolationFilters="sRGB">
-                  <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
-                  <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 16 -1" result="rim" />
-                  <feMerge>
-                    <feMergeNode in="rim" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-              </defs>
-            </svg>
-            <div className="sticker">
-              <img src={portrait} width="1151" height="1536" fetchPriority="high"
-                alt="Sachin Shrestha smiling in sunglasses and a blue polo at the marina" />
-            </div>
+            <img src={portrait} width="1151" height="1536" fetchPriority="high"
+              alt="Sachin Shrestha smiling in sunglasses and a blue polo at the marina" />
           </div>
         </div>
         <a className="scroll-hint" href="#about"><ArrowDown size={17} /> My story</a>

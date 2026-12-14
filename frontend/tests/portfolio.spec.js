@@ -248,6 +248,8 @@ test('mobile dialogs, résumé visibility and portrait layouts', async ({ page }
     await page.setViewportSize({ width, height })
     await page.evaluate(() => document.fonts.ready)
     const hero = await page.locator('#home').boundingBox()
+    const about = page.locator('#about .bio img')
+    await expect(about).toHaveCSS('object-position', width <= 820 ? '50% 61%' : '50% 78%')
     const buttons = await page.locator('#home .actions').boundingBox()
     const links = await page.locator('.hero-links').boundingBox()
     expect(buttons.y + buttons.height).toBeLessThan(links.y)
@@ -275,9 +277,9 @@ test('the introduction keeps Sachin sharp over a blurred marina in both themes',
     await photo.evaluate(image => image.decode())
     await expect(photo).toHaveCSS('filter', 'none')
     await expect(photo).toHaveCSS('mask-image', /url\(/)
-    await expect(hero.locator('.sticker')).toHaveCSS('filter', /sticker-rim/)
+    await expect(hero.locator('.portrait-slot')).toHaveCSS('filter', 'none')
     const backdrop = await photo.evaluate(image => {
-      const style = getComputedStyle(image.closest('.scenery'), '::before')
+      const style = getComputedStyle(image.parentElement, '::before')
       return { sameImage: style.backgroundImage.includes(image.src), blur: style.filter, mask: style.maskImage }
     })
     expect(backdrop.sameImage).toBe(true)
@@ -375,7 +377,7 @@ test('the portrait and all three highlights fit the first screen with clear acti
       return {
         size: parseFloat(getComputedStyle(name).fontSize),
         lines: Math.round(box.height / parseFloat(getComputedStyle(name).lineHeight)),
-        faceClear: (faceLeft > intro.right || faceTop > intro.bottom) &&
+        faceClear: (innerHeight >= innerWidth ? photo.bottom <= intro.top + 1 : faceLeft > intro.right) &&
           faceTop > document.querySelector('header').getBoundingClientRect().bottom &&
           photo.top + photo.height * .63 < innerHeight,
         covered,

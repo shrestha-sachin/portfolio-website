@@ -118,7 +118,7 @@ nav a:last-child, .icon-button.menu { display: none }
   align-items: center;
   padding-block: 16px;
 }
-/* Fit the sticker to the space remaining above the three links. */
+/* Fit the portrait to the space remaining above the three links. */
 .portrait-slot {
   position: relative;
   container-type: size;
@@ -134,23 +134,21 @@ nav a:last-child, .icon-button.menu { display: none }
   width: min(116%, 100cqh, 750px);
   aspect-ratio: 1151/1024;
 }
-.scenery::before, .sticker {
+.scenery::before, .scenery img {
   position: absolute;
   inset: auto 0 0;
   width: 100%;
   aspect-ratio: 1151/1536;
 }
-.sticker { filter: url(#sticker-rim) drop-shadow(0 7px 10px #07122133) }
 .scenery::before {
   content: "";
   background: var(--portrait) center/cover;
   filter: blur(36px);
-  opacity: .22;
-  mask-image: radial-gradient(ellipse 49% 34% at 50% 65%, black 22%, transparent 100%);
+  opacity: .38;
+  mask-image: radial-gradient(ellipse 50% 39% at 50% 60%, black 24%, #0007 65%, transparent 100%);
 }
-[data-theme=light] .scenery::before { opacity: .5 }
+[data-theme=light] .scenery::before { opacity: .68 }
 .scenery img {
-  position: relative;
   mask: url('./media/marina-focus.svg') center/100% 100% no-repeat;
 }
 .hero-text .eyebrow { font-size: .76rem }
@@ -236,13 +234,17 @@ h1 {
   .highlights a { display: grid; grid-template-columns: 1fr auto; gap: 2px; padding: 4px 3% }
   .highlights span { grid-row: 2; grid-column: 1 / -1 }
 }
-@media (max-width: 700px), (orientation: portrait) {
+@media (orientation: portrait), (max-width: 700px) and (height > 540px) {
   .hero-content {
     grid-template-columns: 100%;
-    grid-template-rows: auto 1fr;
-    padding-block: clamp(14px, 4svh, 60px) 6px;
-    row-gap: 8px;
+    grid-template-rows: 1fr auto;
+    padding-block: 6px clamp(14px, 3.5svh, 42px);
   }
+  .portrait-slot { grid-row: 1 }
+  .hero-text { text-align: center; position: relative }
+  .hero-text :is(.eyebrow, .actions, .hero-links) { justify-content: center }
+  .hero-text .eyebrow::before, .scroll-hint { display: none }
+  .hero-text .socials { margin-left: 0 }
   .hero-text .eyebrow { font-size: .68rem }
   h1 { font-size: clamp(2rem, 10vw, 3.5rem); margin-block: 12px 9px }
   .role { font-size: clamp(.85rem, 4.18vw, 1.24rem) }
@@ -263,10 +265,8 @@ h1 {
   .hero-links { gap: 3px }
   .location { padding-left: 7px }
 }
-@media (max-height: 660px), (max-width: 700px) {
-  .scroll-hint { display: none }
-}
 @media (max-height: 660px) {
+  .scroll-hint { display: none }
   .hero-content { padding-block: 8px }
   .hero-text .actions { margin-block: 16px 6px }
 }
