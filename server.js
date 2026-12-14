@@ -28,7 +28,7 @@ app.post('/api/chat', async (req, res) => {
       EDUCATION
       University of Wisconsin - Green Bay
       Bachelor of Science in Computer Science (Emphasis in Artificial Intelligence) | Expected May 2027
-      • GPA: 3.82/4.00, Rising Senior – Dean’s List (High Honors)
+      • GPA: 3.82/4.00, Senior – Dean’s List (High Honors)
       
       The College of Idaho
       Undergraduate, Computer Science | 2023 - 2024
@@ -36,13 +36,13 @@ app.post('/api/chat', async (req, res) => {
 
       SKILLS
       • Programming Languages: Python, SQL, R, Java, HTML, CSS, JavaScript, Dart
-      • Frameworks/Tools: Angular, Flask, React, Flutter, Node.js, TailwindCSS, Firebase, Docker, Material Design, GCP
+      • Frameworks/Tools: Angular, Flask, React, Flutter, Node.js, TailwindCSS, Firebase, Docker, Material Design, GCP, Vertex AI, Boomi, PyTorch, Streamlit
       • Core Concepts: OOP, Web Services, RESTful APIs, Data Structures & Algorithms, Multi-threading, CI/CD, Agile/Scrum, Data Pipelines
       • Soft Skills: Critical Thinking, Project Management, Communication, Problem Solving, Team Collaboration
 
       EXPERIENCE
       Faith Technologies Incorporated | Appleton, WI
-      Data Engineering Intern | June 2026 – Present
+      Data Engineering Intern | June 2026 – August 2026
       • Engineered and optimized data pipelines within Google Cloud Platform (GCP) using SQL and Python to support parametric estimation projects. Executed comprehensive data quality assessments and conducted Margin and Excellerate Labor analyses, regularly presenting insights to key stakeholders.
       • Designed interface mockups for a Data & Analytics KPI Dashboard using Figma and contributed to the development of enterprise AI solutions, including automated safety bots. Managed project workflows under Agile/Scrum.
 
@@ -59,14 +59,17 @@ app.post('/api/chat', async (req, res) => {
 
       LEADERSHIP & AFFILIATION
       Uunchai Summer Cohort 2026 | Remote
-      Project Mentor | Direct-to-Retail Agricultural Marketplace | June 2026 – Present
+      Project Mentor | Direct-to-Retail Agricultural Marketplace | Summer 2026
       • Directed a 6-week Agile mentorship program, leading a 6-member team to engineer a Progressive Web Application (PWA) that mitigates agricultural supply chain inefficiencies in Nepal.
       • Architected a Node.js and PostgreSQL backend featuring offline data synchronization via IndexedDB and secured digital payments through an eSewa HMAC-SHA256 cryptographic handshake.
 
       Google Developer Groups (GDG) on Campus - UWGB | Green Bay, WI
       Founder & President | Nov. 2025 – Present
       • Founded the first GDG chapter at UWGB by drafting the governing constitution, securing official university approval, and directing a core executive board to lead campus-wide technology programs.
-      • Directed the planning of technical workshops and major campus events, including spearheading the upcoming HackGB hackathon, and represented the university at the Google I/O and North America GDG Summit.
+      • Organized technical workshops and represented UWGB at Google I/O and the North America GDG Summit. GDG won Rising Student Organization of the Year (2025–26).
+      • Led HackGB, UW–Green Bay’s first collegiate hackathon, Oct. 17–18, 2026. Over 100 attendees and $12,000+ in prizes. Interview: https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/ Recap: https://www.startupwi.org/blog/hackgb-2026-recap
+      President | Nepalese Students’ Association at UW–Green Bay | 2026 – Present
+      • Organized Dashain for 120+ guests, Tihar, Deusi Bhailo and flood relief fundraising.
 
       AWARDS
       • Sherry Anklam Memorial Award (2026): Awarded a $1,000 grant from the NEW AITP SAMA Committee.
@@ -78,6 +81,8 @@ app.post('/api/chat', async (req, res) => {
       • Academic Excellence Awards: Recipient of Dr. Prakash Dev Award and Laxmi Award (4.0/4.0 GPA in National Secondary Education Exams).
 
       RESEARCH & PROJECTS
+      • Solo capstone on reducing false pothole reports in smartphone video using YOLO, MobileNetV3 and Streamlit.
+      • Built a Python autograd engine for reverse-mode differentiation.
       • FedHemo: Privacy-Preserving Hemoglobin Prediction (CTAB-GAN+, XGBoost, CatBoost, SHAP, Python)
       • XChange: AI-Powered Social Finance Platform (React, WebSockets, Grok API, X API)
       • Connect Well Nepal: Telehealth App (Flutter, Dart, Firebase, Material Design)

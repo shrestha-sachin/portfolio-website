@@ -12,9 +12,9 @@ export default function Hero() {
   const titles = [
     "Software Engineer",
     "Full Stack Developer",
-    "Tech Enthusiast",
-    "Problem Solver",
-    "Web Developer",
+    "Data Engineer",
+    "HackGB Lead Organizer",
+    "Computer Vision Student",
     "UI/UX Designer"
   ];
 
@@ -177,8 +177,8 @@ export default function Hero() {
             </h2>
 
             <p className="text-base sm:text-lg mb-6 md:mb-8 text-gray-600 dark:text-gray-300 max-w-lg mx-auto md:mx-0 leading-relaxed">
-              I build exceptional digital experiences with modern technologies.
-              Passionate about creating solutions that make an impact.
+              I build software and data pipelines in Green Bay, Wisconsin.
+              My latest project uses computer vision to check pothole reports.
             </p>
 
             {/* CTA Buttons */}

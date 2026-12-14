@@ -189,6 +189,21 @@ export default function Projects() {
           Featured <span className="gradient-text font-extrabold">Projects</span>
         </h2>
 
+        <div className="grid md:grid-cols-2 gap-5 max-w-5xl mx-auto mb-10">
+          {[
+            ["Computer vision · Senior capstone", "Verifying potholes in road video",
+              "A detector flags possible potholes in smartphone footage. I use a second model, MobileNetV3, to check each detection and review false alarms in Streamlit. I’m comparing results on local roads with those from the RDD2022 dataset."],
+            ["Deep learning · Python", "Building a tiny autograd engine",
+              "I implemented reverse-mode automatic differentiation in Python. The engine tracks how operations depend on one another, then walks backward through the graph to calculate each input’s contribution to the gradient."]
+          ].map(([area, title, summary]) => (
+            <article key={title} className="rounded-2xl bg-white dark:bg-gray-700 p-6 shadow-sm">
+              <p className="text-sm font-semibold text-blue-700 dark:text-blue-300">{area}</p>
+              <h3 className="mt-2 mb-3 text-xl font-bold text-gray-900 dark:text-white">{title}</h3>
+              <p className="leading-relaxed text-gray-600 dark:text-gray-200">{summary}</p>
+            </article>
+          ))}
+        </div>
+
         {/* Tab Buttons - Segmented Controls */}
         <div className="flex justify-center mb-12">
           <div className="bg-gray-200/50 dark:bg-gray-700/40 p-1.5 rounded-2xl flex gap-1 shadow-inner border border-gray-300/10 max-w-2xl w-full sm:w-auto">

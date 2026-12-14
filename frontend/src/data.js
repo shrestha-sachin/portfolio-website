@@ -1,6 +1,6 @@
 export const personalInfo = {
   name: "Sachin Shrestha",
-  title: "Software Engineer & AI Enthusiast",
+  title: "Software Engineer | AI & Data Engineering",
   address: "Green Bay, WI, USA",
   permanentAddress: "Damauli, Tanahun, Nepal",
   email: "sachinshrestha2635@gmail.com",
@@ -11,7 +11,7 @@ export const personalInfo = {
   instagram: "instagram.com/sachin_shrestha__",
   youtube: "@sachin-stha",
   avatar: "./Resources/Images/profile.jpg",
-  bio: "I am a rising senior studying Computer Science with an emphasis on Artificial Intelligence at the University of Wisconsin-Green Bay. As the Founder and President of the Google Developer Group and the lead organizer for HackGB, I am highly dedicated to building a collaborative student tech community. This summer, I am working as a Data Engineering Intern at Faith Technologies. My technical interests span agentic AI, automation, and full-stack development, often blended with a passion for graphic design to create user-friendly experiences. Academically, I have a strong interest in research—particularly in computer vision—to solve real-world problems. Beyond coding, I am an avid traveler and outdoor enthusiast who loves hiking and seeking new thrill-seeking adventures, like skydiving from 10,000 feet."
+  bio: "I’m a computer science senior at UW–Green Bay, studying artificial intelligence and graduating in May 2027. This past summer at Faith Technologies Incorporated, I built data pipelines for estimating project costs. For my capstone, I’m studying how to tell a real pothole from a false alarm in smartphone video."
 };
 
 export const education = [
@@ -22,7 +22,7 @@ export const education = [
     period: "2024 - Expected May 2027",
     details: [
       "GPA: 3.82/4.00",
-      "Rising Senior",
+      "Senior",
       "Dean's List (High Honors)",
       "Sherry Anklam Memorial Award Recipient"
     ],
@@ -76,7 +76,7 @@ export const skills = {
     { name: "R", level: "70%" }
   ],
   frameworksTools: [
-    "React", "Flask", "Angular", "Flutter", "Node.js", "TailwindCSS", "Firebase", "Docker", "Material Design", "GCP (Google Cloud Platform)", "Git/GitHub", "Azure OpenAI"
+    "React", "Flask", "Angular", "Flutter", "Node.js", "TailwindCSS", "Firebase", "Docker", "Material Design", "GCP (Google Cloud Platform)", "Git/GitHub", "Azure OpenAI", "Vertex AI", "Boomi", "PyTorch", "Streamlit"
   ],
   concepts: [
     "OOP", "Web Services", "RESTful APIs", "Data Structures & Algorithms", "Multi-threading", "CI/CD", "Agile/Scrum", "Data Pipelines"
@@ -91,14 +91,13 @@ export const experience = [
     role: "Data Engineering Intern",
     company: "Faith Technologies Incorporated",
     location: "Appleton, WI",
-    period: "June 2026 - Present",
+    period: "June 2026 - Aug. 2026",
     details: [
-      "Engineered and optimized data pipelines within Google Cloud Platform (GCP) using SQL and Python to support parametric estimation projects.",
-      "Executed comprehensive data quality assessments and conducted Margin and Excellerate Labor analyses, regularly synthesizing and presenting actionable technical insights to key stakeholders.",
-      "Designed interface mockups for a Data & Analytics KPI Dashboard using Figma and contributed to the development of enterprise AI solutions, including automated safety bots.",
-      "Managed project workflows and coordinated cross-functional development efforts by strictly adhering to Agile/Scrum methodologies."
+      "Built data pipelines with Python, SQL and Google Cloud for parametric estimation and used Boomi to ingest data.",
+      "Checked data quality and presented findings from margin and Excellerate labor analyses.",
+      "Designed KPI dashboard mockups in Figma and helped scale an AI assistant for safety questions."
     ],
-    tags: ["GCP", "SQL", "Python", "Figma", "AI Solutions", "Agile/Scrum"],
+    tags: ["GCP", "SQL", "Python", "Figma", "Boomi", "Vertex AI", "Agile/Scrum"],
     icon: "fas fa-database"
   },
   {
@@ -174,7 +173,7 @@ export const projects = {
       title: "SecAPI Vault CLI",
       description: "Built 'SecAPI,' a secure Python-based CLI tool for encrypting and managing API keys locally, using AES encryption and a custom vault system to support automated, secret-free deployments. Integrated an AI agent powered by Azure OpenAI, enabling natural language interaction with the secure vault.",
       image: "./Resources/Images/Projects/secapi.png",
-      tags: ["Python", "AES Encryption", "CLI", "Azure OpenAI", "Security"],
+      tags: ["Python", "AES Encryption", "CLI", "Azure OpenAI", "Vertex AI", "Boomi", "PyTorch", "Streamlit", "Security"],
       links: {
         live: "#",
         github: "#"
@@ -223,10 +222,38 @@ export const videos = [
 
 export const leadership = [
   {
+    id: "hackgb",
+    role: "Lead Organizer",
+    organization: "HackGB 2026 · UW–Green Bay",
+    location: "Green Bay, WI",
+    period: "Oct. 17–18, 2026",
+    details: [
+      "Led the team behind UW–Green Bay’s first collegiate hackathon. We received 236 applications and welcomed more than 100 people, including students, mentors, judges and sponsors.",
+      "Coordinated sponsors, workshops and judging for 24 hours of building. Students presented their projects at an expo and competed for more than $12,000 in prizes."
+    ],
+    icon: "fas fa-laptop-code",
+    hackgb: "https://hackgb.com",
+    coverage: [
+      { label: "My interview with The Business News", url: "https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/" },
+      { label: "Startup Wisconsin’s recap and winners", url: "https://www.startupwi.org/blog/hackgb-2026-recap" }
+    ]
+  },
+  {
+    role: "President",
+    organization: "Nepalese Students’ Association · UW–Green Bay",
+    location: "Green Bay, WI",
+    period: "2026 – Present",
+    details: [
+      "Organized a Dashain celebration for more than 120 guests and brought students and community members together for Tihar and Deusi Bhailo.",
+      "Coordinated a flood relief fundraiser and hosted gatherings including Momo Night and Teej."
+    ],
+    icon: "fas fa-users"
+  },
+  {
     role: "Project Mentor",
     organization: "Uunchai Summer Cohort 2026",
     location: "Remote",
-    period: "June 2026 - Present",
+    period: "Summer 2026",
     details: [
       "Directed a 6-week Agile mentorship program, leading a 6-member team to engineer a Progressive Web Application (PWA) that mitigates agricultural supply chain inefficiencies in Nepal.",
       "Architected a resilient Node.js and PostgreSQL backend featuring offline data synchronization via IndexedDB and secured digital payments through an eSewa HMAC-SHA256 cryptographic handshake."
@@ -241,7 +268,7 @@ export const leadership = [
     period: "Nov. 2025 - Present",
     details: [
       "Founded the first GDG chapter at UWGB by drafting the governing constitution, securing official university approval, and directing a core executive board to lead campus-wide technology programs.",
-      "Directed the planning of technical workshops and major campus events, including spearheading the upcoming HackGB hackathon, and represented the university at the Google I/O and North America GDG Summit to connect students with industry-standard AI and cloud computing practices."
+      "Organized technical workshops and represented UW–Green Bay at Google I/O and the North America GDG Summit."
     ],
     icon: "fab fa-google",
     link: "https://gdg.uwgb.edu",
@@ -272,6 +299,11 @@ export const leadership = [
 ];
 
 export const awards = [
+  {
+    title: "Rising Student Organization of the Year (2025–26)",
+    description: "UW–Green Bay recognized GDG on Campus, the chapter I founded and lead.",
+    icon: "fas fa-trophy"
+  },
   {
     title: "Sherry Anklam Memorial Award (2026)",
     description: "Awarded a $1,000 grant from the NEW AITP SAMA Committee for outstanding coursework and leadership.",

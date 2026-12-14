@@ -37,10 +37,10 @@ export default function About() {
             <h3 className="text-2xl font-semibold mb-4 text-gray-800 dark:text-white">Who am I?</h3>
             <div className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed space-y-4">
               <p>
-                I am a rising senior studying Computer Science with an emphasis on Artificial Intelligence at the University of Wisconsin-Green Bay. As the Founder and President of the Google Developer Group and the lead organizer for HackGB, I am highly dedicated to building a collaborative student tech community. This summer, I am working as a Data Engineering Intern at Faith Technologies.
+                {personalInfo.bio}
               </p>
               <p>
-                My technical interests span agentic AI, automation, and full-stack development, often blended with my passion for graphic design to create user-friendly experiences. Academically, I have a strong interest in research—particularly in computer vision—to solve real-world problems. Beyond coding, I am an avid traveler and outdoor enthusiast who loves hiking and seeking new thrill-seeking adventures, like skydiving from 10,000 feet.
+                I grew up in Damauli, Nepal. At UW–Green Bay, I lead our Google Developer Groups chapter and the Nepalese Students’ Association. In October, I led the team behind <a className="text-blue-600 dark:text-blue-400 underline" href="#hackgb">HackGB, our first collegiate hackathon</a>. Outside of school, I love hiking, traveling and graphic design.
               </p>
             </div>
 

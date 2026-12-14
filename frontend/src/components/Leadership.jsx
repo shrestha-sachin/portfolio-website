@@ -12,7 +12,7 @@ export default function Leadership() {
         <div className="w-full max-w-4xl mx-auto">
           <div className="space-y-8 relative">
             {leadership.map((item, idx) => (
-              <div key={idx} className="timeline-item relative pl-10">
+              <div id={item.id} key={idx} className="scroll-mt-24 timeline-item relative pl-10">
                 {/* Timeline Icon Node */}
                 <div className="absolute left-0 top-0 w-8 h-8 rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white shadow-md z-10">
                   <i className={item.icon || "fas fa-users"}></i>
@@ -41,7 +41,18 @@ export default function Leadership() {
                     ))}
                   </ul>
 
-                  {/* Action Link Buttons */}
+                  {item.coverage && (
+                    <div className="mt-5 border-t border-gray-200 dark:border-gray-600 pt-4">
+                      <h4 className="font-semibold text-gray-800 dark:text-white">In the news</h4>
+                      {item.coverage.map(({ label, url }) => (
+                        <a key={url} href={url} target="_blank" rel="noopener noreferrer"
+                          className="block mt-2 text-blue-700 dark:text-blue-300 underline underline-offset-4">
+                          {label} <span aria-hidden="true">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+
                   {(item.link || item.hackgb) && (
                     <div className="mt-4 flex flex-wrap gap-3">
                       {item.link && (
