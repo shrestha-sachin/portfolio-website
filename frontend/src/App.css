@@ -201,7 +201,7 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
 .chat .dialog-body { height: min(575px, 90dvh) }
 .chat-header, .composer > div { display: flex; align-items: center }
 .chat-header { gap: 10px; padding: 10px 56px 10px 20px; border-bottom: 1px solid var(--line) }
-.chat-header > svg { color: var(--accent) }
+.chat-header > svg { color: var(--ink) }
 .chat-header button { margin-left: auto }
 .chat-log { flex: 1; padding: 20px; font-size: .9rem }
 .chat-log p { padding: 12px 16px; background: var(--panel); border-radius: 16px 16px 16px 2px; margin-bottom: 14px; width: fit-content; max-width: 94%; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--ink); line-height: 1.6 }
@@ -282,7 +282,7 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
 @media (max-width: 940px) {
   .assistant span { display: none }
   .assistant { justify-content: center; padding: 0; z-index: 11; right: calc(6% + 243px); top: calc(var(--header) / 2 - 20px); bottom: auto; width: 40px; height: 40px; background: none; border: none; box-shadow: none }
-  .assistant svg { color: var(--accent) }
+  .assistant svg { color: var(--ink) }
 }
 @media (max-width: 700px) {
   .assistant { right: calc(6% + 200px) }

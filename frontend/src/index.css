@@ -134,22 +134,31 @@ nav a:last-child, .icon-button.menu { display: none }
   width: min(116%, 100cqh, 750px);
   aspect-ratio: 1151/1024;
 }
-.scenery::before, .scenery img {
-  mask: url('./media/marina-focus.svg') center/100% 100% no-repeat;
-  position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  aspect-ratio: 1151/1536;
-}
+/* Keep the light from the marina on the right. Fade it to the page
+   color independently of the sharp foreground, with no enclosing frame. */
 .scenery::before {
   content: "";
-  background: var(--portrait) center/cover;
-  filter: blur(36px);
-  opacity: .38;
-  transform: scale(1.1);
-  transform-origin: 50% 62%;
+  position: absolute;
+  inset: -12% -36% -5% -45%;
+  background: var(--portrait) center 62% / cover;
+  filter: blur(56px) saturate(.75);
+  opacity: .17;
+  mask-image:
+    linear-gradient(to left, transparent, #000d 12%, black 24%, #000e 37%, #0008 58%, #0002 80%, transparent),
+    linear-gradient(to bottom, transparent, #0003 13%, #000d 36%, black 54%, #0009 75%, transparent 96%);
+  mask-composite: intersect;
 }
-[data-theme=light] .scenery::before { opacity: .68 }
+[data-theme=light] .scenery::before { opacity: .52 }
+.scenery img {
+  position: absolute;
+  inset: auto 0 0;
+  mask-image:
+    url('./media/marina-focus.svg'),
+    linear-gradient(to left, black 62%, #000e 70%, #0008 79%, transparent 91%);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
 .hero-text .eyebrow { font-size: .76rem }
 .hero-text .eyebrow::before { width: 28px }
 h1 {
@@ -189,7 +198,7 @@ h1 {
   .scenery { animation: portrait-in .85s ease-out }
 }
 .assistant { position: fixed; right: clamp(22px, 3.2vw, 60px); bottom: 32px; z-index: 9; border: 1px solid #ffffff38; background: #111c2bf2; display: flex; align-items: center; gap: 10px; border-radius: 50px; color: white; font-weight: 550; font-size: .86rem; height: 48px; padding: 0 19px; box-shadow: 0 8px 34px #0003 }
-.assistant svg { color: var(--orange) }
+.assistant svg { color: #f5f7fb }
 .assistant:hover { border-color: var(--orange); transform: translateY(-3px) }
 
 @media (max-width: 1150px) {
@@ -219,7 +228,7 @@ h1 {
   .hero-links { gap: 8px }
   .location { font-size: .78rem; padding-left: 15px; gap: 6px }
   .socials { gap: 2px }
-  .assistant svg { width: 22px; height: 22px }
+
 }
 @media (min-width: 941px) {
   header:not(.pinned) ~ .assistant { width: 44px; height: 44px; right: 1%; bottom: 24px; justify-content: center; padding: 0 }
@@ -249,7 +258,7 @@ h1 {
   .role { font-size: clamp(.85rem, 4.18vw, 1.24rem) }
   .hero-text .actions { margin-block: 24px 13px }
   #home .button { padding-inline: 17px; min-height: 45px; font-size: .86rem }
-  .scenery::before { filter: blur(22px) }
+  .scenery::before { filter: blur(32px) saturate(.75) }
   #home .hero-links { color: var(--ink) }
 }
 @media (max-width: 575px) {

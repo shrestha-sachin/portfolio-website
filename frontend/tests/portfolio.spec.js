@@ -200,7 +200,12 @@ test('chat replies, offline recovery, history and clear', async ({ page }) => {
     r.fulfill({ json: { choices: [{ message: { content: 'Test answer' } }] } }),
   )
   const ask = page.getByRole('button', { name: 'Ask SacAI' })
+  const paths = locator => locator.locator(':scope > svg path').evaluateAll(nodes => nodes.map(node => node.getAttribute('d')))
+  const mark = await paths(ask)
+  expect(mark).toHaveLength(3)
+  expect(mark.slice(0, 2)).toEqual(await paths(page.locator('.wordmark')))
   await ask.click()
+  expect(await paths(page.locator('.chat-header'))).toEqual(mark)
   await page.getByText('What did Sachin build?').click()
   await expect(page.locator('.chat-log')).toContainText('Test answer')
   await page.keyboard.press('Escape')
@@ -284,7 +289,9 @@ test('the introduction keeps Sachin sharp over a blurred marina in both themes',
     })
     expect(backdrop.sameImage).toBe(true)
     expect(backdrop.blur).toContain('blur(')
-    expect(backdrop.mask).toBe(await photo.evaluate(image => getComputedStyle(image).maskImage))
+    expect(backdrop.mask).toContain('linear-gradient')
+    expect(backdrop.mask).not.toContain('radial-gradient')
+    await expect(photo).toHaveCSS('mask-image', /linear-gradient/)
     await expect(hero.locator('button')).toHaveCount(0)
     await page.locator('.nav-actions button').click()
   }

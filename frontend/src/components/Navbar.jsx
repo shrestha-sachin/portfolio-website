@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react'
+import { BrandMark } from './Shared'
 
 const sections = ['Home', 'About', 'Experience', 'Projects', 'Leadership', 'Contact']
 
@@ -61,10 +62,7 @@ export default function Navbar({ light, changeTheme }) {
           aria-label="Sachin Shrestha, home"
           onClick={() => setOpen(false)}
         >
-          <svg width="52" height="42" viewBox="0 0 52 42" aria-hidden="true">
-            <path fill="currentColor" d="M47 3H19L3 23h27l5-7H17l5-6h19z" />
-            <path fill="var(--orange)" d="M5 39h28l16-20H22l-5 7h18l-5 6H11z" />
-          </svg>
+          <BrandMark />
         </a>
         <button
           ref={toggle}

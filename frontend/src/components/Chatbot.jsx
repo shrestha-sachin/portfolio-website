@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUp, Mic, RotateCcw, Smile, Sparkles, Square } from 'lucide-react'
-import { Modal } from './Shared'
+import { ArrowUp, Mic, RotateCcw, Smile, Square } from 'lucide-react'
+import { BrandMark, Modal } from './Shared'
 import { personalInfo, software, experience, fedHemo, togress } from '../data'
 
 const endpoint =
@@ -199,13 +199,13 @@ export default function Chatbot() {
   return (
     <>
       <button className="assistant" aria-label="Ask SacAI" onClick={() => setOpen(true)}>
-        <Sparkles size={19} />
+        <BrandMark assistant />
         <span>Ask SacAI</span>
       </button>
       {open && (
         <Modal label="Ask SacAI" className="chat" close={close}>
           <div className="chat-header">
-            <Sparkles size={22} />
+            <BrandMark assistant />
             <strong>SacAI</strong>
             <button onClick={clear} className="icon-button" title="Clear chat" aria-label="Clear chat">
               <RotateCcw size={17} />
