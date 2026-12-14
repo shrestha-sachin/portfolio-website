@@ -82,11 +82,11 @@ export default function Hero() {
             Sachin Shrestha<span>.</span>
           </h1>
           <p className="role">
-            Software Engineer <span>/</span> AI &amp; Data
+            Software Engineer <span>/</span> Applied AI
           </p>
           <p className="intro">
-            I build data pipelines and computer vision tools. I also co-founded Togress to
-            help student leaders assign work and hand it off to the next group of officers.
+            I build full-stack applications and AI tools, from a workplace safety assistant
+            to a computer vision system that spots potholes in road footage.
           </p>
           <div className="actions">
             <a href="#gallery" className="button primary">
