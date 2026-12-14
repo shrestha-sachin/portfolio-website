@@ -305,7 +305,14 @@ export const coverage = [
 export const leadership = [
   {
     role: 'Founder & President',
-    organization: 'GDG on Campus · UW–Green Bay',
+    id: 'gdg',
+    organization: 'Google Developer Groups on Campus',
+    photo: {
+      file: 'google-io',
+      caption: 'Google I/O · Mountain View',
+      alt: 'The white canopy of Shoreline Amphitheatre at Google I/O',
+    },
+    linkText: 'Visit GDG UW–Green Bay',
     period: 'Nov 2025 – Present',
     detail:
       'I started our chapter and run workshops on software, AI and cloud computing. I also represented UW–Green Bay at Google I/O and the North America GDG Summit.',
@@ -313,7 +320,14 @@ export const leadership = [
   },
   {
     role: 'President',
-    organization: 'Nepalese Students’ Association · UW–Green Bay',
+    id: 'nsa',
+    organization: 'Nepalese Students’ Association',
+    photo: {
+      file: 'dashain',
+      caption: 'Dashain celebration · October 2026',
+      alt: 'Nepalese Students’ Association members celebrating Dashain at the Mauthe Center',
+    },
+    linkText: 'NSA on LinkedIn',
     period: '2026 – Present',
     detail:
       'More than 120 people joined us for Dashain. We also hosted Tihar, Deusi Bhailo, Momo Night and Teej, and raised money for flood relief.',
@@ -347,8 +361,14 @@ export const awards = [
   ['2026', 'WiSys Innovation On-Ramp', '2nd place · Togress'],
   ['2026–27', 'Carl E. Krog Memorial Scholarship', 'Academic achievement'],
   ['2026–27', 'Foundations Health & Wholeness Scholarship', 'Academic achievement'],
-  ['2026', 'Sherry Anklam Memorial Award', 'NEW AITP · $1,000 grant'],
-  ['2025–26', 'Rising New Organization of the Year', 'GDG on Campus · UW–Green Bay'],
+  ['2026', 'Sherry Anklam Memorial Award', 'NEW AITP · $1,000 grant', {
+    file: 'aitp',
+    alt: 'Sachin holding a $1,000 award check from NEW AITP',
+  }],
+  ['2025–26', 'Rising New Organization of the Year', 'GDG on Campus · UW–Green Bay', {
+    file: 'gdg-award',
+    alt: 'UW–Green Bay’s 2025–26 certificate for our Google Developer Group',
+  }],
   ['2025', 'HackPrinceton · XChange', '2nd place · Most Impactful Use of the X API'],
   ['2024', 'Campus Service Award', 'The College of Idaho · IT support'],
   ['2022', 'I-FIT Challenge', 'Iowa State University · $500 grant'],

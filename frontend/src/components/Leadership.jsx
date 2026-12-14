@@ -1,61 +1,10 @@
-import { useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, Plus } from 'lucide-react'
-import { External, Modal, SectionHeading } from './Shared'
+import { ArrowUpRight, Plus } from 'lucide-react'
+import { External, SectionHeading } from './Shared'
 import { coverage, leadership } from '../data'
 import Awards from './Awards'
-
-const moments = [
-  ['hackgb-organizers', 'Our organizing team', 'Four HackGB organizers wearing their event badges'],
-  ['hackgb-participants', 'HackGB closing ceremony', 'Participants on stage with their prizes'],
-  ['google-io', 'Google I/O', 'The white canopy at Shoreline Amphitheatre in Mountain View'],
-  ['dashain', 'Dashain with the Nepalese Students’ Association', 'Our group at the Mauthe Center after celebrating Dashain'],
-  ['aitp', 'Sherry Anklam Memorial Award', 'Sachin holding a $1,000 award check from NEW AITP'],
-  ['gdg-award', 'Rising New Organization of the Year', 'UW–Green Bay’s 2025–26 certificate for our Google Developer Group'],
-].map(([file, caption, alt]) => ({ src: './Resources/Images/Stories/' + file + '.jpg', caption, alt }))
-
-function Photo({ index, open }) {
-  const { src, caption, alt } = moments[index]
-  return (
-    <figure className="moment">
-      <button aria-label={'Enlarge ' + caption} aria-haspopup="dialog" onClick={() => open(index)}>
-        <img src={src} alt={alt} loading="lazy" />
-        <Expand size={17} aria-hidden="true" />
-      </button>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  )
-}
-
-function PhotoViewer({ index, setIndex }) {
-  const { src, caption, alt } = moments[index]
-  function move(by) {
-    setIndex((index + by + moments.length) % moments.length)
-  }
-  return (
-    <Modal label="Campus photos" className="album" close={() => setIndex(null)}
-      onKeyDown={(event) => {
-        if (event.key === 'ArrowLeft') move(-1)
-        if (event.key === 'ArrowRight') move(1)
-      }}>
-      <div className="viewer-nav">
-        <button aria-label="Previous photo" className="icon-button" onClick={() => move(-1)}>
-          <ChevronLeft />
-        </button>
-        <span>{index + 1} / {moments.length}</span>
-        <button aria-label="Next photo" className="icon-button" onClick={() => move(1)}>
-          <ChevronRight />
-        </button>
-      </div>
-      <figure aria-live="polite">
-        <img key={src} src={src} alt={alt} />
-        <figcaption>{caption}</figcaption>
-      </figure>
-    </Modal>
-  )
-}
+import StoryPhoto from './StoryPhoto'
 
 export default function Leadership() {
-  const [photo, setPhoto] = useState(null)
   return (
     <section className="section alt" id="leadership">
       <div className="wrap">
@@ -81,8 +30,16 @@ export default function Leadership() {
             <div><dt>Projects</dt><dd>24</dd></div>
           </dl>
           <div className="hack-photos">
-            <Photo index={0} open={setPhoto} />
-            <Photo index={1} open={setPhoto} />
+            <figure>
+              <StoryPhoto file="hackgb-organizers" caption="Our organizing team"
+                alt="Four HackGB organizers wearing their event badges" />
+              <figcaption>Our organizing team</figcaption>
+            </figure>
+            <figure>
+              <StoryPhoto file="hackgb-participants" caption="HackGB closing ceremony"
+                alt="HackGB participants on stage with their prizes" />
+              <figcaption>HackGB closing ceremony</figcaption>
+            </figure>
           </div>
         </article>
         <div className="press">
@@ -96,15 +53,22 @@ export default function Leadership() {
             </External>
           ))}
         </div>
-        <h3 className="campus-title">Beyond HackGB</h3>
-        <div className="campus-photos">
-          {moments.map(({ src }, index) => index >= 2 && (
-            <Photo key={src} index={index} open={setPhoto} />
-          ))}
-        </div>
-        {photo !== null && <PhotoViewer index={photo} setIndex={setPhoto} />}
+        {leadership.filter(item => item.photo).map((item) => (
+          <article className="campus-story" id={item.id} key={item.id}>
+            <div>
+              <p className="eyebrow">{item.role}</p>
+              <h3>{item.organization}</h3>
+              <span className="when">UW–Green Bay · {item.period}</span>
+              <p>{item.detail}</p>
+              <External href={item.link} className="text-link">
+                {item.linkText} <ArrowUpRight size={16} />
+              </External>
+            </div>
+            <StoryPhoto {...item.photo} />
+          </article>
+        ))}
         <div className="accordions community">
-          {leadership.map((item) => (
+          {leadership.filter(item => !item.photo).map((item) => (
             <details key={item.organization}>
               <summary>
                 <span className="when">{item.period}</span>

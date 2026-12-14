@@ -100,29 +100,33 @@ nav a[aria-current]::after, nav a:hover::after { transform: translateX(-50%) }
 .talk:hover { color: var(--accent); border-color: currentColor }
 nav a:last-child, .icon-button.menu { display: none }
 
-/* Two photographs, framed around the sun and bridge tower. */
+/* Keep the horizon in soft focus and diffuse the edges behind the text. */
 #home { position: relative; isolation: isolate; overflow: hidden; --paper: 8 15 25 }
 [data-theme=light] #home { --paper: 255 254 250 }
-.scenery, .scenery::after, .scenery img { position: absolute; inset: 0 }
-.scenery { z-index: -1; pointer-events: none }
+.scenery, .scenery::before, .scenery::after, .scenery img { position: absolute; inset: 0 }
+.scenery { z-index: -1; pointer-events: none; background: var(--bg) }
 .scenery img {
   left: auto;
+  width: 70%;
   height: 100%;
   object-fit: cover;
-  width: 68%;
-  object-position: 50% 63%;
-  opacity: 0;
-  mask-image: linear-gradient(90deg, transparent, black 46%);
-  transition: opacity .85s ease, transform 1.25s ease;
-  transform: scale(1.03);
+  object-position: 50% 65%;
+  filter: blur(1.6px);
+  mask-image: linear-gradient(90deg, transparent, black 44%);
 }
-.scenery img + img { width: 80%; object-position: 12% 48% }
-.scenery .current { opacity: 1; transform: none }
+.scenery::before {
+  content: "";
+  z-index: 1;
+  backdrop-filter: blur(16px);
+  mask-image: radial-gradient(ellipse 42% 40% at 67% 60%, transparent 10%, #0004 38%, black 85%);
+}
 .scenery::after {
   content: "";
+  z-index: 2;
   background:
-    linear-gradient(180deg, rgb(var(--paper) / .94), rgb(var(--paper) / .24) 24%, transparent 50%, transparent 68%, rgb(var(--paper) / .94) 100%),
-    linear-gradient(90deg, var(--bg) 10%, rgb(var(--paper) / .87) 33%, rgb(var(--paper) / .06) 68%);
+    linear-gradient(180deg, rgb(var(--paper) / .96), rgb(var(--paper) / .36) 25%, transparent 54%, transparent 64%, var(--bg) 100%),
+    linear-gradient(90deg, var(--bg) 12%, rgb(var(--paper) / .88) 34%, rgb(var(--paper) / .07) 66%, rgb(var(--paper) / .25)),
+    radial-gradient(ellipse at 48% 59%, #ed874f24, transparent 51%);
 }
 .hero-content {
   position: relative;
@@ -147,15 +151,9 @@ h1 {
 #home .secondary:hover { border-color: var(--ink); transform: translateY(-2px) }
 .hero-links { gap: 17px; color: var(--muted) }
 .location { border-left: 1px solid var(--line); padding-left: 21px; font-size: .84rem; gap: 7px }
-.hero-foot { display: flex; align-items: center; justify-content: space-between; position: absolute; bottom: 32px; inset-inline: 0 }
-.scroll-hint { gap: 9px; font-size: .82rem; color: var(--ink); padding-block: 12px }
+.scroll-hint { position: absolute; bottom: 32px; gap: 9px; font-size: .82rem; color: var(--ink); padding-block: 12px }
 .scroll-hint svg { color: var(--accent); transition: transform .3s }
 .scroll-hint:hover svg { transform: translateY(4px) }
-.scene-switch { display: flex; align-items: center; gap: 10px }
-.scene-switch span { font-size: .8rem; color: var(--ink); margin-right: 8px; font-weight: 550 }
-.scene-switch button { width: 58px; height: 44px; border: 1px solid #8887; border-radius: 9px; padding: 3px; opacity: .75; transition: opacity .3s, border-color .3s, transform .3s }
-.scene-switch img { height: 100%; object-fit: cover; border-radius: 5px; object-position: 50% 70% }
-.scene-switch button[aria-pressed=true], .scene-switch button:hover { border-color: var(--ink); opacity: 1; transform: translateY(-2px) }
 .highlights { display: flex; padding: 22px 0; border-bottom: 1px solid var(--line) }
 .highlights a { display: flex; align-items: center; flex: 1; gap: 13px; min-height: 46px; padding-inline: 3%; font-size: .84rem; color: var(--dim) }
 .highlights a + a { border-left: 1px solid var(--line) }
@@ -182,11 +180,9 @@ h1 {
 @media (max-width: 1150px) {
   .wrap { width: 88% }
   nav { left: 46% }
-  .scene-switch { margin-right: 18px }
 }
 @media (max-width: 940px) {
   :root { --header: 74px }
-  .scene-switch { margin-right: 0 }
   .icon-button.menu { display: flex; order: 3; margin-right: -9px }
   .nav-actions { margin-left: auto; margin-right: 14px; gap: 10px }
   .wordmark svg { width: 43px }
@@ -230,14 +226,14 @@ h1 {
   .role { font-size: clamp(.85rem, 4.18vw, 1.24rem) }
   .hero-text .actions { margin-block: 24px 13px }
   #home .button { padding-inline: 17px; min-height: 45px; font-size: .86rem }
-  .scenery img, .scenery img + img { width: 100%; height: 78%; top: auto; mask-image: none; object-position: 50% 38% }
-  .scenery img + img { object-position: 40% center; height: 59% }
-  .scenery::after { background: linear-gradient(var(--bg) 24%, rgb(var(--paper) / .95) 38%, rgb(var(--paper) / .91) 52%, transparent 70%, transparent 79%, rgb(var(--paper) / .86) 94%, var(--bg) 100%) }
-  .hero-foot { bottom: 20px }
+  .scenery img { width: 100%; height: 78%; top: auto; mask-image: none; object-position: 50% 50%; filter: blur(1px) }
+  .scenery::before {
+    backdrop-filter: blur(10px);
+    mask-image: radial-gradient(ellipse 70% 22% at 47% 72%, transparent 14%, #0004 44%, black 88%);
+  }
+  .scenery::after { background: linear-gradient(var(--bg) 24%, rgb(var(--paper) / .95) 38%, rgb(var(--paper) / .84) 51%, transparent 70%, transparent 76%, rgb(var(--paper) / .88) 93%, var(--bg)) }
+  .scroll-hint { bottom: 20px }
   #home .hero-links { color: var(--ink) }
-  .scene-switch button { width: 50px }
-  .scene-switch span { display: none }
-  .scroll-hint { display: flex }
 }
 @media (max-width: 575px) {
   .highlights { display: block; padding-block: 0; border: none }
@@ -250,7 +246,7 @@ h1 {
 }
 @media (max-height: 740px) and (min-width: 701px) {
   .hero-content { padding-block: calc(var(--header) + 36px) 112px; min-height: max(560px, 100svh) }
-  .hero-foot { bottom: 22px }
+  .scroll-hint { bottom: 22px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }

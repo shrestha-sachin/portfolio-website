@@ -236,7 +236,7 @@ test('automated accessibility checks in both themes, viewer and chat', async ({ 
   await page.locator('.project').first().click()
   await check()
   await page.keyboard.press('Escape')
-  await page.locator('.moment button').first().click()
+  await page.locator('.story-photo').first().click()
   await check()
   await page.keyboard.press('Escape')
   await page.locator('.assistant').click()
@@ -263,25 +263,24 @@ test('mobile dialogs, résumé visibility and portrait layouts', async ({ page }
   }
 })
 
-test('visitors can switch homepage photographs in both themes', async ({ page }) => {
+test('one softly focused sunrise frames the introduction in both themes', async ({ page }) => {
   const hero = page.locator('#home')
   for (const theme of ['dark', 'light']) {
-    await page.evaluate(() => document.fonts.ready)
+    await expect(page.locator('html')).toHaveCSS('color-scheme', theme)
     await expect(hero.locator('h1')).toHaveText('Sachin Shrestha.')
     await expect(hero.locator('.role')).toHaveText('Software Developer · AI & Data Engineer')
-    for (const [name, file] of [['Golden Gate Bridge', 'golden-gate'], ['Sunrise', 'sunrise']]) {
-      const button = hero.getByRole('button', { name: 'Show ' + name })
-      await button.click()
-      await expect(button).toHaveAttribute('aria-pressed', 'true')
-      const current = hero.locator('.scenery .current')
-      await expect(current, theme).toHaveAttribute('src', './Resources/Images/Stories/' + file + '.jpg')
-      await current.evaluate(image => image.decode())
-      expect(await current.evaluate(image => getComputedStyle(image).transitionDuration)).toBe('0s')
-    }
+    await expect(hero.locator('img')).toHaveCount(1)
+    const photo = hero.locator('.scenery img')
+    await expect(photo).toHaveAttribute('src', './Resources/Images/Stories/sunrise.jpg')
+    await photo.evaluate(image => image.decode())
+    await expect(photo).toHaveCSS('filter', /blur/)
+    expect(await hero.locator('.scenery').evaluate(el =>
+      getComputedStyle(el, '::before').maskImage)).toContain('radial-gradient')
+    await expect(hero.locator('button')).toHaveCount(0)
     await page.locator('.nav-actions button').click()
   }
   expect(await page.evaluate(() => performance.getEntriesByType('resource')
-    .some(entry => entry.name.includes('annapurna')))).toBe(false)
+    .some(entry => /annapurna|golden-gate/.test(entry.name)))).toBe(false)
 })
 
 test('published research, citation, gallery shortcut and software link', async ({ page, context }) => {
@@ -424,26 +423,35 @@ test('mobile research links and offline answers work without external services',
 })
 
 
-test('campus photos open at full size and support keyboard and touch controls', async ({ page }) => {
-  const photos = ['hackgb-organizers', 'hackgb-participants', 'google-io', 'dashain', 'aitp', 'gdg-award']
-  const buttons = page.locator('.moment button')
-  await expect(buttons).toHaveCount(photos.length)
+test('each event and award photo opens from its own entry', async ({ page }) => {
+  const entries = [
+    ['#hackgb', 'hackgb-organizers'],
+    ['#hackgb', 'hackgb-participants'],
+    ['#gdg', 'google-io'],
+    ['#nsa', 'dashain'],
+    ['#awards li', 'aitp', 'Sherry Anklam Memorial Award'],
+    ['#awards li', 'gdg-award', 'Rising New Organization of the Year'],
+  ]
+  await page.locator('#awards summary').click()
+  await expect(page.locator('.story-photo')).toHaveCount(entries.length)
   for (const width of [1280, 390, 320]) {
     await page.setViewportSize({ width, height: 670 })
-    await buttons.first().click()
-    const album = page.getByRole('dialog', { name: 'Campus photos' })
-    for (const file of photos) {
-      await expect(album.locator('img')).toHaveAttribute('src', './Resources/Images/Stories/' + file + '.jpg')
-      await album.locator('img').evaluate(image => image.decode())
-      await expect(album.getByLabel('Next photo')).toBeInViewport()
-      if (width === 1280) await page.keyboard.press('ArrowRight')
-      else await album.getByLabel('Next photo').click()
+    for (const [selector, file, title] of entries) {
+      const entry = page.locator(selector).filter({ hasText: title })
+      const src = './Resources/Images/Stories/' + file + '.jpg'
+      const button = entry.locator('.story-photo').filter({ has: page.locator('img[src="' + src + '"]') })
+      await button.click()
+      const dialog = page.getByRole('dialog')
+      await expect(dialog.locator('img')).toHaveAttribute('src', src)
+      await dialog.locator('img').evaluate(image => image.decode())
+      await expect(dialog.getByRole('button')).toHaveCount(1)
+      const close = dialog.getByLabel('Close')
+      await expect(close).toBeInViewport()
+      if (width === 1280) await page.keyboard.press('Escape')
+      else await close.click()
+      await expect(dialog).toHaveCount(0)
+      await expect(button).toBeFocused()
     }
-    await page.keyboard.press('ArrowLeft')
-    await expect(album.locator('figcaption')).toHaveText('Rising New Organization of the Year')
-    await page.keyboard.press('Escape')
-    await expect(album).toHaveCount(0)
-    await expect(buttons.first()).toBeFocused()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   }
 })
@@ -471,8 +479,8 @@ test('homepage motion follows the device preference', async ({ page }) => {
   await expect(title).toHaveCSS('animation-name', 'none')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(title).toHaveCSS('animation-name', 'enter')
-  await page.locator('.scene-switch button').last().click()
-  await expect(page.locator('.scenery .current')).toHaveCSS('opacity', '1')
+  await expect(page.locator('.scenery')).toHaveCSS('animation-name', 'sunrise')
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.scenery')).toHaveCSS('animation-name', 'none')
   await expect(title).toHaveCSS('animation-name', 'none')
 })

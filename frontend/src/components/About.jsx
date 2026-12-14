@@ -27,8 +27,8 @@ export default function About() {
             senior at UW–Green Bay. I’m studying AI and expect to graduate in May 2027.
           </p>
           <p>
-            On campus, I lead our Google Developer Groups chapter and the Nepalese Students’
-            Association. I co-founded{' '}
+            On campus, I lead our <a className="inline-link" href="#gdg">Google Developer Groups chapter</a>
+            {' '}and the <a className="inline-link" href="#nsa">Nepalese Students’ Association</a>. I co-founded{' '}
             <a className="inline-link" href="#togress">Togress</a> to make it easier for new
             officers to pick up where the last team left off.
           </p>
