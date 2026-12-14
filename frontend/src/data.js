@@ -315,6 +315,7 @@ export const leadership = [
     links: [
       ['gdg.uwgb.edu', 'https://gdg.uwgb.edu/'],
       ['GDG on LinkedIn', 'https://www.linkedin.com/company/gdg-uwgb/'],
+      ['My Google I/O post', 'https://www.linkedin.com/feed/update/urn:li:activity:7464066009096761344/'],
     ],
     period: 'Nov 2025 – Present',
     detail:

@@ -511,6 +511,7 @@ test('campus links open the correct organizations in new tabs', async ({ page })
   for (const [section, label, url] of [
     ['gdg', 'gdg.uwgb.edu', 'https://gdg.uwgb.edu/'],
     ['gdg', 'GDG on LinkedIn', 'https://www.linkedin.com/company/gdg-uwgb/'],
+    ['gdg', 'My Google I/O post', 'https://www.linkedin.com/feed/update/urn:li:activity:7464066009096761344/'],
     ['nsa', 'NSA on LinkedIn', 'https://www.linkedin.com/company/nsa-uwgb/'],
   ]) {
     const link = page.locator('#' + section).getByRole('link', { name: label })
