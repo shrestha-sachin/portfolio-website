@@ -85,7 +85,7 @@ h1 span, h2 span { color: var(--orange) }
 .socials a { width: 40px; height: 42px; justify-content: center }
 
 /* Navigation */
-header { position: fixed; z-index: 10; inset: 0 0 auto; transition: background-color .22s, border-color .22s; color: white; border-bottom: 1px solid transparent }
+header { position: fixed; z-index: 10; inset: 0 0 auto; transition: background-color .22s, border-color .22s; color: var(--ink); border-bottom: 1px solid transparent }
 header.pinned { background-color: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(18px); color: var(--ink); border-color: var(--line) }
 .nav-wrap { height: var(--header); justify-content: space-between; position: relative }
 .wordmark { display: block; line-height: 1; margin-left: -3px }
@@ -100,33 +100,48 @@ nav a[aria-current]::after, nav a:hover::after { transform: translateX(-50%) }
 .talk:hover { color: var(--accent); border-color: currentColor }
 nav a:last-child, .icon-button.menu { display: none }
 
-/* Keep the ridge and the hiker visible to the right of the type. */
-#home { background: #041020; position: relative; isolation: isolate; overflow: hidden; color: #fff; --accent: #ff9c62; --muted: #c8d2df }
-.mountains, #home::after { position: absolute; inset: 0; height: 100%; width: 100%; z-index: -1 }
-.mountains { object-fit: cover; object-position: 56% 50% }
-#home::after {
-  content: "";
-  background: linear-gradient(90deg, rgba(3,13,26,.82), rgba(4,16,31,.55) 32%, rgba(5,16,30,.08) 61%, transparent 74%),
-    linear-gradient(0deg, var(--bg) 0%, rgba(4,12,24,.48) 10%, transparent 30%, transparent 78%, rgba(2,10,20,.48) 100%);
+/* The masthead scales to the text column, independent of viewport height. */
+#home { border-bottom: 1px solid var(--line) }
+.hero-content {
+  position: relative;
+  min-height: min(100svh, 1040px);
+  display: flex;
+  align-items: center;
+  padding-block: calc(var(--header) + 72px) 156px;
+  container-type: inline-size;
 }
-
-.hero-content { position: relative; min-height: max(720px, 100svh); display: flex; align-items: center; padding-block: calc(var(--header) + 48px) 130px }
-.hero-text { position: relative; animation: appear .65s ease-out }
-@keyframes appear { from { opacity: 0; transform: translateY(12px) } }
-.hero-text .eyebrow { font-size: .83rem; letter-spacing: .19em }
-h1 { font-size: clamp(5.75rem, min(8.8vw, 13.8vh), 9.1rem); font-weight: 800; line-height: .98; letter-spacing: -.057em; margin: 18px 0 26px -.047em }
-.role { color: #f4f6fb; font-size: clamp(1.23rem, 1.85vw, 1.8rem); font-weight: 550; letter-spacing: -.037em; line-height: 1.35 }
-.role span { margin-inline: .18em; font-weight: 400; color: var(--orange) }
-.intro { font-size: clamp(1rem, 1.19vw, 1.13rem); max-width: 455px; margin: 14px 0 32px; line-height: 1.68; letter-spacing: -.008em; text-wrap: pretty }
-.intro a { font-weight: 550; color: white; text-decoration: underline; text-decoration-color: #8893a5; text-underline-offset: 4px }
+.hero-text { width: 100%; animation: appear .55s ease-out }
+@keyframes appear { from { opacity: 0; transform: translateY(10px) } }
+.hero-text .eyebrow { font-size: .82rem; letter-spacing: .18em }
+h1 {
+  font-size: 12.8cqw;
+  font-weight: 760;
+  letter-spacing: -.055em;
+  word-spacing: .08em;
+  line-height: 1.04;
+  margin: .13em 0 .28em -.047em;
+}
+.hero-details {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(26px, 3vw, 46px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+}
+.role { color: var(--ink); font-size: clamp(1.23rem, 1.85vw, 1.8rem); font-weight: 550; letter-spacing: -.037em; line-height: 1.35 }
+.role span { margin-inline: .18em; font-weight: 400; color: var(--accent) }
+.intro { font-size: clamp(1rem, 1.19vw, 1.13rem); max-width: 460px; margin-top: 12px; line-height: 1.65; letter-spacing: -.008em; text-wrap: pretty }
+.intro a { font-weight: 550; color: var(--ink); text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 4px }
 .intro a:hover { color: var(--accent) }
-#home .secondary { border-color: #ffffff66; color: white; background: #14223468 }
-#home .secondary:hover { background: #ffffff18; border-color: white; transform: translateY(-2px) }
-.hero-base { position: absolute; inset: auto 0 36px; color: #e5eaf1 }
+.hero-details .actions { flex-shrink: 0 }
+#home .secondary { border-color: color-mix(in srgb, var(--ink) 40%,transparent) }
+#home .secondary:hover { border-color: var(--ink); transform: translateY(-2px) }
+.hero-base { position: absolute; inset: auto 0 36px; color: var(--ink) }
 .hero-links { gap: 20px }
-.location { border-left: 1px solid #ffffff40; padding-left: 25px; font-size: .87rem; gap: 8px; color: #cdd5e0 }
-.scroll-hint { position: absolute; left: 50%; transform: translateX(-50%); gap: 9px; font-size: .765rem; color: #cbd2de; letter-spacing: .02em; padding-block: 12px }
-.scroll-hint:hover { color: white; transform: translate(-50%,3px) }
+.location { border-left: 1px solid var(--line); padding-left: 25px; font-size: .87rem; gap: 8px; color: var(--muted) }
+.scroll-hint { position: absolute; left: 50%; transform: translateX(-50%); gap: 9px; font-size: .765rem; color: var(--muted); letter-spacing: .02em; padding-block: 12px }
+.scroll-hint:hover { color: var(--ink); transform: translate(-50%,3px) }
 .assistant { position: fixed; right: clamp(22px, 3.2vw, 60px); bottom: 32px; z-index: 9; border: 1px solid #ffffff38; background: #111c2bf2; display: flex; align-items: center; gap: 10px; border-radius: 50px; color: white; font-weight: 550; font-size: .86rem; height: 48px; padding: 0 19px; box-shadow: 0 8px 34px #0003 }
 .assistant svg { color: var(--orange) }
 .assistant:hover { border-color: var(--orange); transform: translateY(-3px) }
@@ -135,7 +150,6 @@ h1 { font-size: clamp(5.75rem, min(8.8vw, 13.8vh), 9.1rem); font-weight: 800; li
   .wrap { width: 88% }
   nav { left: 46% }
   .intro { max-width: 385px }
-  .mountains { object-position: 63% 50% }
 }
 @media (max-width: 940px) {
   :root { --header: 74px }
@@ -148,11 +162,9 @@ h1 { font-size: clamp(5.75rem, min(8.8vw, 13.8vh), 9.1rem); font-weight: 800; li
   nav a + a { border-top: 1px solid var(--line) }
   nav a[aria-current] { color: var(--accent) }
   nav a::after, .scroll-hint { display: none }
-  .hero-content { min-height: clamp(700px,100svh,1000px) }
-  h1 { font-size: clamp(4.7rem, 10.8vw, 6rem) }
-  .mountains { object-position: 70% 50% }
-  .hero-text { max-width: 54% }
-  #home::after { background-color: #03102226 }
+  .hero-content { padding-block: 125px 140px }
+  .hero-details { align-items: flex-start; flex-direction: column }
+  .hero-details .actions { max-width: 100% }
   .button { min-height: 49px; padding-inline: 21px }
 }
 @media (max-width: 700px) {
@@ -160,12 +172,12 @@ h1 { font-size: clamp(5.75rem, min(8.8vw, 13.8vh), 9.1rem); font-weight: 800; li
   .wordmark svg { width: 38px }
   .nav-actions { gap: 5px; margin-right: 6px }
   .button.talk { font-size: .83rem; padding-inline: 15px; min-height: 39px; gap: 7px }
-  .hero-content { min-height: clamp(690px,100svh,940px); padding-block: clamp(90px, 13svh, 120px) 275px; align-items: flex-start }
-  .hero-text { max-width: none; width: 100% }
+  .hero-content { min-height: min(100svh, 920px); padding-block: 110px 122px }
   .hero-text .eyebrow { font-size: .72rem }
-  h1 { font-size: clamp(4.1rem, 15vw, 5.8rem); margin-block: 14px 20px }
+  h1 { font-size: min(22.4cqw, 7.6rem); line-height: 1; margin-block: 18px 30px }
+  .hero-details { padding-top: 24px }
   .role { font-size: clamp(1.02rem, 4.5vw, 1.32rem) }
-  .intro { max-width: 340px; margin-block: 11px 24px; font-size: .96rem; line-height: 1.55 }
+  .intro { max-width: 340px; margin-block: 11px 0; font-size: .96rem; line-height: 1.55 }
   .button { min-height: 47px; gap: 8px; padding-inline: 18px; font-size: .87rem }
   .actions { gap: 10px }
   .hero-base { bottom: 22px }
@@ -175,46 +187,29 @@ h1 { font-size: clamp(5.75rem, min(8.8vw, 13.8vh), 9.1rem); font-weight: 800; li
   .assistant { width: 48px; justify-content: center; padding: 0; right: 5%; bottom: 20px }
   .assistant span { display: none }
   .assistant svg { width: 22px; height: 22px }
-  .mountains { height: min(59%, calc(100% - 315px)); top: auto; object-position: 76% center; mask-image: linear-gradient(to bottom,transparent 0%,black 21%) }
-  #home { background: linear-gradient(155deg, #021021, #0c2038 58%, #071323) }
-  #home::after { background: linear-gradient(180deg,transparent 30%, #041123ce 53%, transparent 68%, transparent 79%, #07101bf0 96%, var(--bg)),linear-gradient(90deg,#06122570,transparent 75%) }
 }
 @media (max-width: 370px) {
-  .mountains { height: calc(100% - 360px) }
   .button { padding-inline: 13px; font-size: .82rem }
   .hero-links { gap: 3px }
   .location { padding-left: 7px }
 }
+@media (max-width: 700px) and (max-height: 680px) {
+  .hero-content { padding-block: 84px 92px }
+  h1 { font-size: min(20cqw, 5rem); margin-block: 12px 20px }
+  .hero-details { padding-top: 16px; gap: 18px }
+  .hero-base { bottom: 16px }
+}
+@media (min-width: 701px) and (max-width: 940px) and (orientation: portrait) {
+  h1 { font-size: min(20cqw, 8rem); line-height: 1; margin-block: 22px 36px }
+  .role { font-size: 1.55rem }
+  .intro { font-size: 1.08rem; max-width: 465px }
+}
 @media (max-height: 740px) and (min-width: 701px) {
-  .hero-content { min-height: max(640px,100svh); padding-block: 104px 95px }
-  h1 { font-size: min(6rem,11vw); margin-block: 12px 18px }
   .intro { margin: 10px 0 22px }
+  .hero-content { padding-block: 112px 104px }
   .hero-base { bottom: 19px }
   .assistant { bottom: 16px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
-}
-
-/* The same ridge in morning light. */
-[data-theme=light] header { color: var(--ink) }
-[data-theme=light] #home { background: #f6f6f3; color: var(--ink); --accent: #a74007; --muted: #37495d }
-[data-theme=light] #home::after {
-  background: linear-gradient(90deg, #fffefa99, #fffefa61 34%, transparent 65%),
-    linear-gradient(0deg, var(--bg), #fffefa8c 8%, transparent 21%, transparent 79%, #f3f8febf);
-}
-[data-theme=light] #home .role, [data-theme=light] #home .intro a { color: var(--ink) }
-[data-theme=light] .hero-base, [data-theme=light] .location, [data-theme=light] .scroll-hint { color: #26394d }
-[data-theme=light] .location { border-color: #13233845 }
-[data-theme=light] .role span, [data-theme=light] h1 span { color: #d85f20 }
-[data-theme=light] #home .secondary { color: var(--ink); border-color: #11253980; background: #fff6 }
-[data-theme=light] #home .secondary:hover { background: white; border-color: var(--ink) }
-@media (max-width: 700px) {
-  [data-theme=light] #home { background: linear-gradient(160deg,#d7e7f3, #fffafa 49%, #eef2f4) }
-  [data-theme=light] #home::after { background: linear-gradient(180deg,transparent 30%, #fffefa9c 51%, transparent 66%, transparent 82%, var(--bg) 98%) }
-  [data-theme=light] #home .secondary { background: #fffefaeb }
-}
-@media (min-width: 701px) and (max-aspect-ratio: 5/4) {
-  #home::after { background-image: linear-gradient(90deg,#041326cb, #04132688 45%, transparent 75%),linear-gradient(0deg,var(--bg),transparent 20%, transparent 80%, #020d1f70) }
-  [data-theme=light] #home::after { background-image: linear-gradient(90deg,#fffefacc, #fffefa88 46%, transparent 78%),linear-gradient(0deg,var(--bg),transparent 22%,transparent 77%,#f5f9ffc4) }
 }

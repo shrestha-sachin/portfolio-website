@@ -259,3 +259,16 @@ test('mobile dialogs, résumé visibility and portrait layouts', async ({ page }
     await expect(page.locator('h1')).toBeInViewport()
   }
 })
+
+test('the introduction is typography only in both themes', async ({ page }) => {
+  const hero = page.locator('#home')
+  for (const theme of ['dark', 'light']) {
+    await page.evaluate(() => document.fonts.ready)
+    await expect(hero.locator('img, picture, video, canvas')).toHaveCount(0)
+    await expect(hero.locator('h1')).toHaveText('Sachin Shrestha.')
+    expect(await hero.evaluate(el => getComputedStyle(el).backgroundImage), theme).toBe('none')
+    await page.locator('.nav-actions button').click()
+  }
+  expect(await page.evaluate(() => performance.getEntriesByType('resource')
+    .some(entry => entry.name.includes('annapurna')))).toBe(false)
+})

@@ -43,7 +43,7 @@ export default function App() {
       </a>
       <Navbar light={light} changeTheme={changeTheme} />
       <main id="main">
-        <Hero light={light} />
+        <Hero />
         <About />
         <Experience />
         <Projects />

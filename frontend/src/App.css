@@ -68,7 +68,7 @@ details[open] summary .plus { transform: rotate(45deg) }
 .math-cover, .video-cover { background: repeating-linear-gradient(90deg,#ffffff09 0 1px, transparent 1px 28px),repeating-linear-gradient(#ffffff09 0 1px, transparent 1px 28px),linear-gradient(135deg,#163851,#071727); font: 650 2.6rem var(--heading); color: white; align-content: center; gap: 14px }
 .math-cover svg { color: var(--orange) }
 .video-cover svg { border-radius: 50%; border: 1px solid #fff9; width: 66px; height: 66px; padding: 20px; transition: background .2s }
-.video-cover { background: linear-gradient(#01162a56,#01162a96),url('./media/annapurna.webp') 80% center/cover }
+.video-cover { background: linear-gradient(135deg,#22534c,#0c242b) }
 .project:first-child .video-cover { background: linear-gradient(135deg,#334463,#0e1d37) }
 .project:last-child .video-cover { background: linear-gradient(#01162a40,#01162a80),url('./media/fox-river.jpg') center/cover }
 .project:hover .video-cover svg { background: #0008 }
