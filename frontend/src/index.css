@@ -135,6 +135,7 @@ nav a:last-child, .icon-button.menu { display: none }
   aspect-ratio: 1151/1024;
 }
 .scenery::before, .scenery img {
+  mask: url('./media/marina-focus.svg') center/100% 100% no-repeat;
   position: absolute;
   inset: auto 0 0;
   width: 100%;
@@ -145,12 +146,10 @@ nav a:last-child, .icon-button.menu { display: none }
   background: var(--portrait) center/cover;
   filter: blur(36px);
   opacity: .38;
-  mask-image: radial-gradient(ellipse 50% 39% at 50% 60%, black 24%, #0007 65%, transparent 100%);
+  transform: scale(1.1);
+  transform-origin: 50% 62%;
 }
 [data-theme=light] .scenery::before { opacity: .68 }
-.scenery img {
-  mask: url('./media/marina-focus.svg') center/100% 100% no-repeat;
-}
 .hero-text .eyebrow { font-size: .76rem }
 .hero-text .eyebrow::before { width: 28px }
 h1 {

@@ -1,20 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1151 1536">
-  <!-- Preserve the original scenery around the face. Gradually fade the
-       foreground into the blurred copy of the same photograph. -->
+  <!-- Sweep up toward the open sky on the right, then taper across the water.
+       Feather only the frame so the original portrait stays sharp. -->
   <defs>
-    <radialGradient id="face">
-      <stop offset="44%" stop-color="white"/>
-      <stop offset="64%" stop-color="white" stop-opacity=".76"/>
-      <stop offset="85%" stop-color="white" stop-opacity=".14"/>
-      <stop offset="100%" stop-color="white" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="shoulders">
-      <stop offset="30%" stop-color="white"/>
-      <stop offset="58%" stop-color="white" stop-opacity=".8"/>
-      <stop offset="85%" stop-color="white" stop-opacity=".18"/>
-      <stop offset="100%" stop-color="white" stop-opacity="0"/>
-    </radialGradient>
+    <filter id="soften" filterUnits="userSpaceOnUse" x="0" y="0" width="1151" height="1536">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+    <linearGradient id="fade" x1="0" y1="0" x2="0.14" y2="1">
+      <stop stop-color="white" stop-opacity=".35"/>
+      <stop offset=".2" stop-color="white"/>
+      <stop offset=".7" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity=".12"/>
+    </linearGradient>
   </defs>
-  <ellipse cx="577" cy="772" rx="359" ry="386" fill="url(#face)"/>
-  <ellipse cx="584" cy="1114" rx="490" ry="418" fill="url(#shoulders)"/>
+  <path fill="url(#fade)" filter="url(#soften)" d="
+    M 218 776
+    C 240 495 397 524 583 466
+    C 728 421 917 337 970 554
+    C 1013 710 867 813 946 995
+    C 1038 1206 977 1302 786 1304
+    C 553 1306 438 1462 236 1388
+    C 74 1329 162 1147 200 1014
+    C 221 940 209 872 218 776 Z"/>
 </svg>

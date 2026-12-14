@@ -344,7 +344,7 @@ export const leadership = [
       caption: 'Dashain celebration · October 2026',
       alt: 'Nepalese Students’ Association members celebrating Dashain at the Mauthe Center',
     },
-    links: [['NSA on LinkedIn', 'https://www.linkedin.com/company/nsa-uwgb/']],
+    links: [['NSA on Instagram', 'https://www.instagram.com/nsauwgb/']],
     period: '2026 – Present',
     detail:
       'More than 120 people joined us for Dashain. We also hosted Tihar, Deusi Bhailo, Momo Night and Teej, and raised money for flood relief.',

@@ -284,7 +284,7 @@ test('the introduction keeps Sachin sharp over a blurred marina in both themes',
     })
     expect(backdrop.sameImage).toBe(true)
     expect(backdrop.blur).toContain('blur(')
-    expect(backdrop.mask).toContain('radial-gradient')
+    expect(backdrop.mask).toBe(await photo.evaluate(image => getComputedStyle(image).maskImage))
     await expect(hero.locator('button')).toHaveCount(0)
     await page.locator('.nav-actions button').click()
   }
@@ -537,7 +537,7 @@ test('campus links open the correct organizations in new tabs', async ({ page })
     ['gdg', 'gdg.uwgb.edu', 'https://gdg.uwgb.edu/'],
     ['gdg', 'GDG on LinkedIn', 'https://www.linkedin.com/company/gdg-uwgb/'],
     ['gdg', 'My Google I/O post', 'https://www.linkedin.com/feed/update/urn:li:activity:7464066009096761344/'],
-    ['nsa', 'NSA on LinkedIn', 'https://www.linkedin.com/company/nsa-uwgb/'],
+    ['nsa', 'NSA on Instagram', 'https://www.instagram.com/nsauwgb/'],
   ]) {
     const link = page.locator('#' + section).getByRole('link', { name: label })
     await expect(link).toHaveAttribute('href', url)
