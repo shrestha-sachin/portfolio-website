@@ -116,6 +116,23 @@ details[open] summary .plus { transform: rotate(45deg) }
 #gdg { grid-template-columns: 38% 1fr }
 #gdg .story-photo { grid-area: 1 / 1; aspect-ratio: 1.28 }
 #gdg img { object-position: center 71% }
+/* Frame the group and NSA sign in both views, trimming the ceiling and floor. */
+#nsa .story-photo { aspect-ratio: 1408/640 }
+#nsa .photo-detail { width: min(1100px, 155dvh) }
+#nsa .photo-detail .close { top: auto; bottom: 6px; right: 7px }
+#nsa .photo-detail figcaption { display: grid; place-items: center; min-height: 54px; padding: 8px 56px }
+#nsa .photo-detail figure { overflow-x: hidden }
+#nsa img {
+  width: calc(100% * 1536 / 1408);
+  max-width: none;
+  margin-left: calc(-100% * 24 / 1408);
+  height: auto;
+  aspect-ratio: 1536/640;
+  object-fit: cover;
+  object-position: center 42%;
+}
+#nsa .story-photo:hover img { transform: none }
+#nsa .story-photo svg { inset: auto 7px 7px auto; width: 26px; height: 26px; padding: 6px }
 .hack-story h3 { font-size: clamp(1.8rem,2.6vw,2.6rem); line-height: 1.14; margin: 14px 0 18px; letter-spacing: -.045em }
 .hack-story > p:not(.eyebrow) { font-size: .97rem }
 .numbers { display: flex; margin: 28px 0; gap: 7% }
