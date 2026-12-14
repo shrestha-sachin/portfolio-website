@@ -60,9 +60,13 @@ export default function Leadership() {
               <h3>{item.organization}</h3>
               <span className="when">UW–Green Bay · {item.period}</span>
               <p>{item.detail}</p>
-              <External href={item.link} className="text-link">
-                {item.linkText} <ArrowUpRight size={16} />
-              </External>
+              <div className="campus-links">
+                {item.links.map(([label, url]) => (
+                  <External key={url} href={url} className="text-link">
+                    {label} <ArrowUpRight size={16} aria-hidden="true" />
+                  </External>
+                ))}
+              </div>
             </div>
             <StoryPhoto {...item.photo} />
           </article>

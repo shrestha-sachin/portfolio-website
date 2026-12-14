@@ -312,11 +312,13 @@ export const leadership = [
       caption: 'Google I/O · Mountain View',
       alt: 'The white canopy of Shoreline Amphitheatre at Google I/O',
     },
-    linkText: 'Visit GDG UW–Green Bay',
+    links: [
+      ['gdg.uwgb.edu', 'https://gdg.uwgb.edu/'],
+      ['GDG on LinkedIn', 'https://www.linkedin.com/company/gdg-uwgb/'],
+    ],
     period: 'Nov 2025 – Present',
     detail:
       'I started our chapter and run workshops on software, AI and cloud computing. I also represented UW–Green Bay at Google I/O and the North America GDG Summit.',
-    link: 'https://gdg.uwgb.edu/',
   },
   {
     role: 'President',
@@ -327,11 +329,10 @@ export const leadership = [
       caption: 'Dashain celebration · October 2026',
       alt: 'Nepalese Students’ Association members celebrating Dashain at the Mauthe Center',
     },
-    linkText: 'NSA on LinkedIn',
+    links: [['NSA on LinkedIn', 'https://www.linkedin.com/company/nsa-uwgb/']],
     period: '2026 – Present',
     detail:
       'More than 120 people joined us for Dashain. We also hosted Tihar, Deusi Bhailo, Momo Night and Teej, and raised money for flood relief.',
-    link: 'https://www.linkedin.com/company/nsa-uwgb/',
   },
   {
     role: 'Project Co-Mentor',

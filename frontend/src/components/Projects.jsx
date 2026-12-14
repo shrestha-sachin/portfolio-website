@@ -38,8 +38,10 @@ function Preview({ item, detail = false }) {
     return detail ? (
       <Videos item={item} />
     ) : (
-      <span className="video-cover">
-        <Play size={28} />
+      <span className="video-cover" aria-hidden="true">
+        <img src={'./Resources/Images/Previews/' + item.id + '.jpg'}
+          width="1280" height="720" loading="lazy" alt="" />
+        <Play size={40} fill="currentColor" />
       </span>
     )
   if (!item.image) {

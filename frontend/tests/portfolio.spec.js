@@ -484,3 +484,38 @@ test('homepage motion follows the device preference', async ({ page }) => {
   await expect(page.locator('.scenery')).toHaveCSS('animation-name', 'none')
   await expect(title).toHaveCSS('animation-name', 'none')
 })
+
+test('video thumbnails match each player and load locally before playback', async ({ page }) => {
+  const ids = ['Ezjd3myC9ZA', '59qX-nbr_sg', 'Ho4NSggbu6E']
+  await page.goto('/#videos')
+  await expect(page.locator('.video-cover img')).toHaveCount(ids.length)
+  await expect(page.locator('iframe')).toHaveCount(0)
+  await page.route('https://www.youtube-nocookie.com/**', route =>
+    route.fulfill({ contentType: 'text/html', body: 'Player' }))
+  for (const [i, id] of ids.entries()) {
+    const card = page.locator('.project').nth(i)
+    const image = card.locator('img')
+    await expect(image).toHaveAttribute('src', './Resources/Images/Previews/' + id + '.jpg')
+    await image.scrollIntoViewIfNeeded()
+    expect(await image.evaluate(async img => {
+      await img.decode()
+      return [img.naturalWidth, img.naturalHeight]
+    })).toEqual([1280, 720])
+    await card.click()
+    await expect(page.locator('dialog iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/' + id)
+    await page.keyboard.press('Escape')
+  }
+})
+
+test('campus links open the correct organizations in new tabs', async ({ page }) => {
+  for (const [section, label, url] of [
+    ['gdg', 'gdg.uwgb.edu', 'https://gdg.uwgb.edu/'],
+    ['gdg', 'GDG on LinkedIn', 'https://www.linkedin.com/company/gdg-uwgb/'],
+    ['nsa', 'NSA on LinkedIn', 'https://www.linkedin.com/company/nsa-uwgb/'],
+  ]) {
+    const link = page.locator('#' + section).getByRole('link', { name: label })
+    await expect(link).toHaveAttribute('href', url)
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', /noopener/)
+  }
+})
