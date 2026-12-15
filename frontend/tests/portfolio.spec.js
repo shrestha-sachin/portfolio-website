@@ -165,6 +165,9 @@ test('contact is limited to the form and social profiles', async ({ page }) => {
 test('local draft never submits personal information', async ({ page, context }) => {
   const form = page.locator('.contact-form')
   await expect(form.getByText('Copy message')).toBeVisible()
+  await expect(form.getByLabel('Name')).toBeVisible()
+  await expect(form.getByLabel('Email')).toBeVisible()
+  await expect(form.getByText('Send message')).toBeDisabled()
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await form.getByLabel('Message').fill('Private inquiry')
   await form.getByText('Copy message').click()

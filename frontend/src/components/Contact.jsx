@@ -30,10 +30,11 @@ export default function Contact() {
 
   async function submit(event) {
     event.preventDefault()
-    if (submitting.current || ready === null) return
-    const form = event.currentTarget
+    if (submitting.current || ready === null || (!ready && event.type === 'submit')) return
+    const form = event.currentTarget.form || event.currentTarget
     const data = new FormData(form)
     if (!ready) {
+      if (!form.elements.message.reportValidity()) return
       try {
         await navigator.clipboard.writeText(data.get('message').trim())
         setStatus('copied')
@@ -78,36 +79,35 @@ export default function Contact() {
             <p>
               For professional inquiries or research collaborations, {ready && 'use the form or '}
               connect with me on <a href={linkedIn} className="inline-link" target="_blank" rel="noreferrer">LinkedIn</a>.
-              {ready === false && ' Direct delivery is unavailable. You can draft your message here and copy it to LinkedIn.'}
+              {ready === false && ' Direct delivery is unavailable. Copy your message to send through LinkedIn. Only the message text will be copied.'}
             </p>
             <Socials all />
           </div>
           <form className="contact-form" method="post" onSubmit={submit}
             onInput={() => { if (!pending) setStatus('idle') }}>
             <fieldset disabled={pending}>
-              {ready && (
-                <>
-                  <label>
-                    Name
-                    <input name="name" autoComplete="name" required maxLength={100} pattern=".*\S.*" placeholder="Your name" />
-                  </label>
-                  <label>
-                    Email
-                    <input name="email" type="email" autoComplete="email" required maxLength={254} placeholder="you@example.com" />
-                  </label>
-                  <input hidden name="website" tabIndex={-1} autoComplete="off" aria-label="Leave empty" />
-                </>
-              )}
+              <label>
+                Name
+                <input name="name" autoComplete="name" required={ready === true} maxLength={100} pattern=".*\S.*" placeholder="Your name" />
+              </label>
+              <label>
+                Email
+                <input name="email" type="email" autoComplete="email" required={ready === true} maxLength={254} placeholder="you@example.com" />
+              </label>
+              <input hidden name="website" tabIndex={-1} autoComplete="off" aria-label="Leave empty" />
               <label>
                 Message
                 <textarea name="message" rows={5} required maxLength={4000} placeholder="Your message"
                   onChange={e => e.target.setCustomValidity(e.target.value.trim() ? '' : 'Please include a message.')} />
               </label>
-              <button type="submit" disabled={ready === null} className="button primary">
-                {ready === null ? 'Connecting…' : ready
-                  ? <>{pending ? 'Sending…' : 'Send message'} <Send size={16} /></>
-                  : <>Copy message <Copy size={16} /></>}
+              <button type="submit" disabled={!ready} className="button primary">
+                {pending ? 'Sending…' : 'Send message'} <Send size={16} />
               </button>
+              {ready === false && (
+                <button type="button" className="button secondary" onClick={submit}>
+                  Copy message <Copy size={16} />
+                </button>
+              )}
             </fieldset>
             <div role="status" className="form-status">
               {status === 'sent' && <p>Thank you. Your message has been submitted.</p>}

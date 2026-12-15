@@ -51,20 +51,32 @@ az webapp config appsettings set "${target[@]}" --settings "@$tmp/settings.json"
 rm -f "$tmp/settings.json"
 fi
 
-# Kudu's ZIP repository accepts master but may inherit main from Git deployment.
-settings=(az webapp config appsettings)
-branch=$("${settings[@]}" list "${target[@]}" --query "[?name=='DEPLOYMENT_BRANCH'].value | [0]" -o tsv)
+# Kudu may have a stored branch independent of App Service environment settings.
+scm="https://${host/.eastus-01./.scm.eastus-01.}/api/settings"
+kudu=(az rest --resource https://management.azure.com/ --url "$scm" --only-show-errors)
+branch=$("${kudu[@]}" --method get --query "branch || BRANCH" -o tsv)
+if [[ -n "$branch" && "$branch" != main && "$branch" != master ]]; then
+  echo "No supported Kudu branch found. No deployment changes made." >&2
+  exit 1
+fi
+set_branch() {
+  "${kudu[@]}" --method post --headers Content-Type=application/json --body "{\"branch\":\"$1\"}" --output none
+}
 restore() {
   rm -rf "$tmp"
-  if [[ -z "$branch" || "$branch" == None ]]; then
-    "${settings[@]}" delete "${target[@]}" --setting-names DEPLOYMENT_BRANCH -o none
+  if [[ -n "$branch" ]]; then
+    set_branch "$branch"
   else
-    "${settings[@]}" set "${target[@]}" --settings "DEPLOYMENT_BRANCH=$branch" -o none
+    az rest --resource https://management.azure.com/ --url "$scm/branch" --method delete --output none
   fi
 }
 if [[ "$branch" != master ]]; then
   trap restore EXIT
-  "${settings[@]}" set "${target[@]}" --settings DEPLOYMENT_BRANCH=master -o none
+  set_branch master
+  [[ $("${kudu[@]}" --method get --query "branch || BRANCH" -o tsv) == master ]] || {
+    echo "Kudu did not accept the temporary branch." >&2
+    exit 1
+  }
 fi
 az webapp deploy "${target[@]}" --type zip --src-path "$tmp/api.zip" --output none --only-show-errors
 if [[ "$branch" != master ]]; then
