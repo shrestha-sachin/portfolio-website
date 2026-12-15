@@ -76,9 +76,9 @@ function contactRouter({ user = process.env.CONTACT_GMAIL_USER, recipient = proc
     recent.set(hash, time + 120000)
     try {
       const result = await mail.sendMail({
-        from: { name, address: user }, to: recipient, replyTo: { name, address: email },
+        from: { name: name + ' via Portfolio', address: user }, to: recipient, replyTo: { name, address: email },
         subject,
-        text: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
+        text: message,
         disableFileAccess: true, disableUrlAccess: true,
       })
       if (!result.accepted?.includes(recipient)) throw new Error('Not accepted')
