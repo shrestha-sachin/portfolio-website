@@ -95,7 +95,7 @@ export default function Navbar({ light, changeTheme }) {
             {light ? <Moon size={20} /> : <Sun size={21} />}
           </button>
           <a href="#contact" className="button talk" onClick={() => setOpen(false)}>
-            Let’s talk <ArrowUpRight size={17} />
+            Contact <ArrowUpRight size={17} />
           </a>
         </div>
       </div>

@@ -155,7 +155,7 @@ export default function Chatbot() {
             </button>
           </div>
           <div className="chat-log" ref={log} role="log" aria-label="Conversation">
-            <p>I’m SacAI. Ask me about Sachin’s work, research or campus life.</p>
+            <p>Ask about Sachin’s professional experience, research, projects, and leadership.</p>
             {!messages.length && (
               <div className="suggestions">
                 {suggestions.map((q) => (

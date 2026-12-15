@@ -1,6 +1,6 @@
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { External, SectionHeading } from './Shared'
-import { coverage, leadership } from '../data'
+import { coverage, hackGB, leadership } from '../data'
 import Awards from './Awards'
 import StoryPhoto from './StoryPhoto'
 
@@ -21,17 +21,14 @@ export default function Leadership() {
     <section className="section alt" id="leadership">
       <div className="wrap">
         <SectionHeading label="Leadership">
-          HackGB &amp; campus life<span>.</span>
+          Campus leadership<span>.</span>
         </SectionHeading>
         <article id="hackgb">
           <div className="hack-story">
             <p className="eyebrow">Lead organizer · Oct 17–18, 2026</p>
-            <h3>Why we started HackGB</h3>
+            <h3>HackGB 2026</h3>
             <p>
-              After traveling to HackPrinceton, I wanted my classmates to have that
-              experience here in Green Bay. I led the effort to bring our first collegiate
-              hackathon to campus. More than 100 people joined us over the weekend,
-              including 58 hackers who spent Saturday night building their projects.
+              {hackGB} More than 100 participants, mentors, organizers, and guests attended the event.
             </p>
             <External className="text-link" href="https://hackgb.com/">
               Visit HackGB <ArrowUpRight size={17} />
@@ -44,9 +41,9 @@ export default function Leadership() {
           </dl>
           <div className="hack-photos">
             <figure>
-              <StoryPhoto file="hackgb-organizers" caption="Our organizing team"
+              <StoryPhoto file="hackgb-organizers" caption="HackGB organizing committee"
                 alt="Four HackGB organizers wearing their event badges" />
-              <figcaption>Our organizing team</figcaption>
+              <figcaption>HackGB organizing committee</figcaption>
             </figure>
             <figure>
               <StoryPhoto file="hackgb-participants" caption="HackGB closing ceremony"

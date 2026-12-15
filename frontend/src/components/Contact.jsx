@@ -75,7 +75,7 @@ function Form({ newsletter = false }) {
               rows={5}
               required
               maxLength={4000}
-              placeholder="What’s on your mind?"
+              placeholder="Your message"
               onChange={(e) =>
                 e.target.setCustomValidity(e.target.value.trim() ? '' : 'Please include a message.')
               }
@@ -89,12 +89,12 @@ function Form({ newsletter = false }) {
       <div role="status" className="form-status">
         {status === 'sent' && (
           <p>
-            {newsletter ? 'Thanks! Subscription request sent.' : 'Thanks! Your message was submitted.'}
+            {newsletter ? 'Subscription request sent.' : 'Thank you. Your message has been submitted.'}
           </p>
         )}
         {status === 'failed' && (
           <p>
-            I couldn’t confirm that went through. Try again or{' '}
+            We couldn’t confirm your submission. Please try again or{' '}
             <a className="inline-link" href={'mailto:' + personalInfo.email}>
               email me directly
             </a>
@@ -123,10 +123,10 @@ export default function Contact() {
         <div className="split contact-grid">
           <div>
             <SectionHeading label="Contact">
-              Let’s talk<span>.</span>
+              Get in touch<span>.</span>
             </SectionHeading>
             <p>
-              If you’re curious about a project or have an idea for something we could build together, I’d love to hear from you.
+              For professional inquiries or research collaborations, please contact me by email or use the form below.
             </p>
             <div className="email">
               <Mail size={20} />

@@ -40,7 +40,7 @@ export default function Hero() {
               alt="Sachin Shrestha smiling in sunglasses and a blue polo at the marina" />
           </div>
         </div>
-        <a className="scroll-hint" href="#about"><ArrowDown size={17} /> My story</a>
+        <a className="scroll-hint" href="#about"><ArrowDown size={17} /> About me</a>
       </div>
       <section className="highlights wrap" aria-label="Highlights">
         {highlights.map(([id, title, role]) => (

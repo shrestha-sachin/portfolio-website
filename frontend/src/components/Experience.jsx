@@ -8,7 +8,7 @@ export default function Experience() {
     <section className="section alt" id="experience">
       <div className="wrap">
         <SectionHeading label="Experience">
-          Where I’ve worked<span>.</span>
+          Professional experience<span>.</span>
         </SectionHeading>
         <div className="accordions">
           {experience.map((job, i) => (
@@ -23,7 +23,7 @@ export default function Experience() {
                 <Plus className="plus" />
               </summary>
               <div className="job-info">
-                <p>{job.summary}</p>
+                {job.summary && <p>{job.summary}</p>}
                 {job.recognition && (
                   <div className="job-award">
                     <Trophy size={18} aria-hidden="true" /> {job.recognition}
@@ -44,7 +44,7 @@ export default function Experience() {
                 )}
                 {job.post && (
                   <External href={job.post} className="text-link">
-                    My summer at FTI on LinkedIn <ArrowUpRight size={16} />
+                    FTI internship recap on LinkedIn <ArrowUpRight size={16} />
                   </External>
                 )}
               </div>

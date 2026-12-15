@@ -20,31 +20,30 @@ export default function About() {
         </figure>
         <div>
           <SectionHeading label="About me">
-            From Nepal to Wisconsin<span>.</span>
+            Professional background<span>.</span>
           </SectionHeading>
           <p>
-            I grew up in Damauli, Nepal, and spent my first year of college in Idaho.
-            I’m now a senior at UW–Green Bay, studying computer science with an emphasis
-            in AI. I expect to graduate in May 2027.
+            I am a senior at the University of Wisconsin–Green Bay pursuing a B.S. in
+            Computer Science with an emphasis in Artificial Intelligence. Originally from
+            Damauli, Nepal, I began my undergraduate studies at The College of Idaho
+            and expect to graduate from UW–Green Bay in May 2027.
           </p>
           <p>
-            In summer 2026, I split my time between a data engineering internship at{' '}
-            <a className="inline-link" href="#fti">FTI</a>, mentoring six students in Nepal
-            through <a className="inline-link" href="#anvaya">Uunchai</a> and planning{' '}
-            <a className="inline-link" href="#hackgb">HackGB</a>.
+            My work focuses on software development, data engineering, and applied machine
+            learning. At <a className="inline-link" href="#fti">Faith Technologies Incorporated</a>,
+            I developed BigQuery data validation pipelines and used clustering models to support cost estimation.
+            My <a className="inline-link" href="#research">research</a> includes privacy-preserving
+            hemoglobin prediction and computer vision for road infrastructure assessment.
           </p>
           <p>
-            On campus, I lead our <a className="inline-link" href="#gdg">Google Developer Groups chapter</a>
-            {' '}and the <a className="inline-link" href="#nsa">Nepalese Students’ Association</a>. One challenge both clubs share is passing work on to new officers.
-            That’s what Sumit and I set out to solve when we co-founded{' '}
-            <a className="inline-link" href="#togress">Togress</a>.
+            As founder and president of the <a className="inline-link" href="#gdg">Google Developer Groups chapter</a>,
+            I led <a className="inline-link" href="#hackgb">HackGB</a>, UW–Green Bay’s first collegiate
+            hackathon. I also serve as president of the{' '}
+            <a className="inline-link" href="#nsa">Nepalese Students’ Association</a> and
+            co-founded <a className="inline-link" href="#togress">Togress</a> with Sumit.
           </p>
           <p>
-            Away from my laptop, I enjoy hiking and drawing{' '}
-            <a className="inline-link" href="#sketches">
-              portraits in pencil
-            </a>
-            .
+            Other interests include hiking and <a className="inline-link" href="#sketches">pencil portraiture</a>.
           </p>
           <div className="accordions">
             <Education />
