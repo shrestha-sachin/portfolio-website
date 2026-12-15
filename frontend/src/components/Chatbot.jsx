@@ -1,3 +1,4 @@
+import ContactForm from './ContactForm'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, RotateCcw, Smile, Square } from 'lucide-react'
 import { BrandMark, Modal } from './Shared'
@@ -7,7 +8,7 @@ import { answer, lookupRequest, matchTopics, readLookup } from '../answers'
 const endpoint =
   import.meta.env.VITE_CHAT_URL ||
   'https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat'
-const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?', 'What has he published?', 'Contact Sachin']
+const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?', 'What has he published?', 'Email Sachin']
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
 
 const related = {
@@ -18,7 +19,7 @@ const related = {
   fedhemo: ['Show the citation', 'Other research'],
   leadership: ['Tell me about HackGB', 'GDG on campus', 'NSA at UWGB'],
   hackgb: ['Show press coverage', 'Tell me about GDG'],
-  unknown: ['About Sachin', 'Research', 'Contact Sachin'],
+  unknown: ['About Sachin', 'Research', 'Email Sachin'],
 }
 
 export default function Chatbot() {
@@ -97,6 +98,11 @@ export default function Chatbot() {
     setEmoji(false)
     field.current?.focus()
     const previous = messages.at(-1)?.topics || []
+    const compose = /\b(?:e-?mail|mail|contact|reach out|message (?:him|sachin)|send (?:a |him a |sachin a )?message)\b/i.test(question)
+    if (compose) {
+      setMessages([...next, { ...answer(['email']), compose: true }])
+      return
+    }
     const topics = matchTopics(question, previous)
     if (topics.length) {
       setMessages([...next, answer(topics, question, previous)])
@@ -164,7 +170,12 @@ export default function Chatbot() {
               <p key={i} className="user">{m.content}</p>
             ) : (
               <div key={i} className="reply">
-                <ChatAnswer content={m.content} />
+                {m.compose ? (
+                  <>
+                    <p>Email Sachin directly. Only the fields below are sent.</p>
+                    <ContactForm chat />
+                  </>
+                ) : <ChatAnswer content={m.content} />}
                 {m.sources.map(({ section, title }) => (
                   <a key={section} className="inline-link" href={'#' + section} onClick={close}>
                     Go to {title}

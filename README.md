@@ -30,7 +30,7 @@ The website handles known questions locally. For other questions it sends the cu
 
 ### Visitor actions
 
-SacAI directs visitors to the contact form and social profiles. The chat endpoint has no mail or calendar permissions.
+SacAI opens an inline contact form for email requests. Visitors review the fields and explicitly select Send email. Only the contact endpoint receives the form fields. The chat endpoint has no mail or calendar permissions.
 
 ### Contact service
 
@@ -38,6 +38,6 @@ Run `bash deploy-contact.sh` from the repository in Azure Cloud Shell Bash with 
 
 For local tests, run `npm ci && npm test` in the root. No credentials are needed. For local delivery, set the two server variables in a private root `.env` file, run `npm start`, and use `VITE_CONTACT_URL=http://localhost:3000/api/contact` in `frontend/.env.local`.
 
-`GET /api/contact` returns only a readiness flag based on SMTP authentication, cached for one minute. If unavailable, visitors can still copy a draft to LinkedIn. `POST /api/contact` accepts JSON containing name, email, message and an empty website spam trap. The mailbox is fixed on the server. The visitor address is used for replies. Success means SMTP accepted the message. Rate limits (five attempts per client and fifty total per ten minutes) and duplicate suppression (two minutes) apply per API process and reset on restart. Only the contact form sends mail. SacAI cannot submit on a visitor’s behalf.
+`GET /api/contact` returns a readiness flag based on SMTP authentication, cached for one minute, and a subject support flag. `POST /api/contact` accepts JSON containing name, email, subject, message and an empty website spam trap. The mailbox is fixed on the server. The visitor address is used for replies. Success means SMTP accepted the message. Rate limits (five attempts per client and fifty total per ten minutes) and duplicate suppression (two minutes) apply per API process and reset on restart. Only the contact form sends mail. SacAI cannot submit on a visitor’s behalf.
 
 [Third-party notices](./frontend/THIRD_PARTY_NOTICES.txt)

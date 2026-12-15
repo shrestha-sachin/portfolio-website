@@ -38,15 +38,17 @@ function contactRouter({ user = process.env.CONTACT_GMAIL_USER, mail = gmail(), 
     res.set('Cache-Control', 'no-store')
     next()
   })
-  router.get('/', async (req, res) => res.json({ ready: await available() }))
+  router.get('/', async (req, res) => res.json({ ready: await available(), subject: true }))
   router.post('/', express.json({ limit: '32kb', inflate: false }), async (req, res) => {
     if (!await available()) return res.sendStatus(503)
     if (!req.is('application/json')) return res.sendStatus(415)
     const input = req.body
     if (!input || typeof input !== 'object' || Array.isArray(input) ||
-        Object.keys(input).some(k => !['name','email','message','website'].includes(k)) ||
+        Object.keys(input).some(k => !['name','email','subject','message','website'].includes(k)) ||
         input.website || /[\r\n]/.test(typeof input.name === 'string' ? input.name : '') ||
         /[\r\n]/.test(typeof input.email === 'string' ? input.email : '')) return res.sendStatus(400)
+    const subject = input.subject === undefined ? 'Portfolio contact request' : clean(input.subject, 120)
+    if (!subject || /[\x00-\x1f\x7f\u2028\u2029]/.test(input.subject || '')) return res.sendStatus(400)
     const name = clean(input.name, 100)
     const email = clean(input.email, 254)
     const message = clean(input.message, 4000)
@@ -67,7 +69,7 @@ function contactRouter({ user = process.env.CONTACT_GMAIL_USER, mail = gmail(), 
       res.set('Retry-After', String(Math.ceil((reset - time) / 1000)))
       return res.sendStatus(429)
     }
-    const hash = createHash('sha256').update(JSON.stringify([email, name, message])).digest('hex')
+    const hash = createHash('sha256').update(JSON.stringify([email, name, subject, message])).digest('hex')
     if (recent.has(hash)) return res.sendStatus(409)
     attempts.set(ip, count + 1)
     total++
@@ -75,7 +77,7 @@ function contactRouter({ user = process.env.CONTACT_GMAIL_USER, mail = gmail(), 
     try {
       const result = await mail.sendMail({
         from: user, to: user, replyTo: email,
-        subject: 'Portfolio contact request',
+        subject: '[Portfolio] ' + subject,
         text: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
         disableFileAccess: true, disableUrlAccess: true,
       })

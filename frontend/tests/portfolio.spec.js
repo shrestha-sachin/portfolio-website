@@ -162,26 +162,13 @@ test('contact is limited to the form and social profiles', async ({ page }) => {
   await expect(page.locator('form[action*="@"]')).toHaveCount(0)
 })
 
-test('local draft never submits personal information', async ({ page, context }) => {
-  const form = page.locator('.contact-form')
-  await expect(form.getByText('Copy message')).toBeVisible()
-  await expect(form.getByLabel('Name')).toBeVisible()
-  await expect(form.getByLabel('Email')).toBeVisible()
-  await expect(form.getByText('Send message')).toBeDisabled()
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await form.getByLabel('Message').fill('Private inquiry')
-  await form.getByText('Copy message').click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual('Private inquiry')
-  await expect(form.getByRole('status')).toContainText('Open LinkedIn')
-})
-
 test('form validation, explicit delivery confirmation and errors', async ({ page }) => {
 
   let success = false
   let submissions = 0
   await page.route(forms, (r) => {
-    if (r.request().method() === 'GET') return r.fulfill({ json: { ready: true } })
-    expect(r.request().postDataJSON()).toEqual({ name: 'Portfolio Test', email: 'reader@example.com', message: 'Test message', website: '' })
+    if (r.request().method() === 'GET') return r.fulfill({ json: { ready: true, subject: true } })
+    expect(r.request().postDataJSON()).toEqual({ name: 'Portfolio Test', email: 'reader@example.com', subject: 'Inquiry', message: 'Test message', website: '' })
     submissions++
     return r.fulfill({ json: { success } })
   })
@@ -192,6 +179,7 @@ test('form validation, explicit delivery confirmation and errors', async ({ page
   expect(submissions).toBe(0)
   await form.getByLabel('Name').fill('Portfolio Test')
   await form.getByLabel('Email').fill('reader@example.com')
+  await form.getByLabel('Subject').fill('Inquiry')
   await form.getByLabel('Message').fill('   ')
   await form.locator('button').click()
   expect(submissions).toBe(0)
@@ -201,7 +189,7 @@ test('form validation, explicit delivery confirmation and errors', async ({ page
   await expect(form.getByLabel('Message')).toHaveValue('Test message')
   success = true
   await form.locator('button').click()
-  await expect(form.getByRole('status')).toContainText('submitted')
+  await expect(form.getByRole('status')).toContainText('Message sent')
   await expect(form.getByLabel('Message')).toHaveValue('')
   expect(submissions).toBe(2)
 })
@@ -265,7 +253,23 @@ test('SacAI directs visitors to Contact without revealing addresses', async ({ p
   const input = page.getByLabel('Question for SacAI')
   await input.fill('Can you email Sachin for me?')
   await input.press('Enter')
-  await expect(page.getByText('Nothing has been sent.', { exact: false })).toBeVisible()
+  let sent = 0
+  await page.route(forms, route => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: { ready: true } })
+    sent++
+    expect(route.request().postDataJSON().message).toBe('Subject: Inquiry\n\nHello')
+    return route.fulfill({ json: { success: true } })
+  })
+  const form = page.locator('.chat .contact-form')
+  await form.getByLabel('Name').fill('Visitor')
+  await form.getByLabel('Email').fill('visitor@example.com')
+  await form.getByLabel('Subject').fill('Inquiry')
+  await form.getByLabel('Message').fill('Hello')
+  await form.getByText('Review email').click()
+  expect(sent).toBe(0)
+  await form.getByRole('button', { name: 'Send email' }).click()
+  await expect(form.locator('.sent')).toContainText('Message sent')
+  expect(sent).toBe(1)
   await expect(page.getByText('Go to Contact')).toHaveAttribute('href', '#contact')
   await expect(page.locator('.chat a[href^="mailto:"]')).toHaveCount(0)
   expect(calls).toBe(0)

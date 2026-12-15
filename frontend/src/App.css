@@ -405,3 +405,12 @@ nav a { white-space: nowrap }
     .story-photo:focus-visible img, .project:focus-visible img { animation: none }
   }
 }
+
+.contact-form .subject, .contact-form fieldset p { grid-column: 1/-1 }
+.form-status p.sent { display: flex; align-items: center; gap: 8px; color: #65e6a3; font-weight: 600 }
+[data-theme=light] .form-status p.sent { color: #116837 }
+.chat-log .reply:has(.contact-form) { width: 100%; max-width: 100% }
+.chat-log .contact-form fieldset { margin-top: 12px; grid-template-columns: 1fr; gap: 10px }
+.chat-log .contact-form label { gap: 3px }
+.chat-log .contact-form input, .chat-log .contact-form textarea { padding: 8px 10px }
+.chat-log .contact-form textarea { min-height: 80px }
