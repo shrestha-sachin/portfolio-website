@@ -34,7 +34,7 @@ test('only server controls sender and recipient, accepted mail returns no privat
   })
   assert.deepEqual(await (await request()).json(), { ready: true, subject: true })
   assert.deepEqual(await (await request(valid)).json(), { success: true })
-  assert.equal(mail.subject, '[Portfolio] Collaboration')
+  assert.equal(mail.subject, valid.subject)
   assert.deepEqual(mail.from, { name: 'Portfolio', address: user })
   assert.equal(mail.to, user)
   assert.equal(mail.replyTo, valid.email)
