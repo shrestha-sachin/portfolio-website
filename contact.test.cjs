@@ -35,9 +35,9 @@ test('only server controls sender and recipient, accepted mail returns no privat
   assert.deepEqual(await (await request()).json(), { ready: true, subject: true })
   assert.deepEqual(await (await request(valid)).json(), { success: true })
   assert.equal(mail.subject, valid.subject)
-  assert.deepEqual(mail.from, { name: 'Portfolio', address: user })
+  assert.deepEqual(mail.from, { name: valid.name, address: user })
   assert.equal(mail.to, user)
-  assert.equal(mail.replyTo, valid.email)
+  assert.deepEqual(mail.replyTo, { name: valid.name, address: valid.email })
   assert.ok(mail.text.includes(valid.message))
   assert.equal(mail.html, undefined)
   assert.equal((await request(valid)).status, 409)
@@ -93,7 +93,7 @@ test('failed SMTP authentication keeps the fallback active and retries after cac
   assert.deepEqual(await (await request()).json(), { ready: true, subject: true })
 })
 
-test('Portfolio sends to a separate private inbox and replies go to the visitor', async t => {
+test('Visitor display name is preserved for a separate private inbox and replies go to the visitor', async t => {
   const inbox = 'inbox@example.org'
   let mail
   const request = await start(t, payload => {
@@ -101,7 +101,7 @@ test('Portfolio sends to a separate private inbox and replies go to the visitor'
     return { accepted: [inbox] }
   }, undefined, undefined, inbox)
   assert.equal((await request(valid)).status, 200)
-  assert.deepEqual(mail.from, { name: 'Portfolio', address: user })
+  assert.deepEqual(mail.from, { name: valid.name, address: user })
   assert.equal(mail.to, inbox)
-  assert.equal(mail.replyTo, valid.email)
+  assert.deepEqual(mail.replyTo, { name: valid.name, address: valid.email })
 })

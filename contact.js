@@ -76,7 +76,7 @@ function contactRouter({ user = process.env.CONTACT_GMAIL_USER, recipient = proc
     recent.set(hash, time + 120000)
     try {
       const result = await mail.sendMail({
-        from: { name: 'Portfolio', address: user }, to: recipient, replyTo: email,
+        from: { name, address: user }, to: recipient, replyTo: { name, address: email },
         subject,
         text: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
         disableFileAccess: true, disableUrlAccess: true,
