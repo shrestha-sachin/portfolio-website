@@ -126,7 +126,7 @@ export default function Contact() {
               Let’s talk<span>.</span>
             </SectionHeading>
             <p>
-              Want to work together or ask about a project? Send me a note.
+              If you’re curious about a project or have an idea for something we could build together, I’d love to hear from you.
             </p>
             <div className="email">
               <Mail size={20} />

@@ -23,17 +23,24 @@ export default function About() {
             From Nepal to Wisconsin<span>.</span>
           </SectionHeading>
           <p>
-            I grew up in Damauli, Nepal, and started college in Idaho. Now I’m a computer science
-            senior at UW–Green Bay. I’m studying AI and expect to graduate in May 2027.
+            I grew up in Damauli, Nepal, and spent my first year of college in Idaho.
+            I’m now a senior at UW–Green Bay, studying computer science with an emphasis
+            in AI. I expect to graduate in May 2027.
+          </p>
+          <p>
+            In summer 2026, I split my time between a data engineering internship at{' '}
+            <a className="inline-link" href="#fti">FTI</a>, mentoring six students in Nepal
+            through <a className="inline-link" href="#anvaya">Uunchai</a> and planning{' '}
+            <a className="inline-link" href="#hackgb">HackGB</a>.
           </p>
           <p>
             On campus, I lead our <a className="inline-link" href="#gdg">Google Developer Groups chapter</a>
-            {' '}and the <a className="inline-link" href="#nsa">Nepalese Students’ Association</a>. I co-founded{' '}
-            <a className="inline-link" href="#togress">Togress</a> to make it easier for new
-            officers to pick up where the last team left off.
+            {' '}and the <a className="inline-link" href="#nsa">Nepalese Students’ Association</a>. One challenge both clubs share is passing work on to new officers.
+            That’s what Sumit and I set out to solve when we co-founded{' '}
+            <a className="inline-link" href="#togress">Togress</a>.
           </p>
           <p>
-            I also like hiking and drawing{' '}
+            Away from my laptop, I enjoy hiking and drawing{' '}
             <a className="inline-link" href="#sketches">
               portraits in pencil
             </a>

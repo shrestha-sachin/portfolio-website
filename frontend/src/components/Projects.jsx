@@ -171,7 +171,7 @@ export default function Projects() {
             ))}
           </div>
         </div>
-        <div className={'project-grid ' + filter.toLowerCase()}>
+        <div key={filter} className={'project-grid ' + filter.toLowerCase()}>
           {items.map((item, i) => (
             <button
               className="project"

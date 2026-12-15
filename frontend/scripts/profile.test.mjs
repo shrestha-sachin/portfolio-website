@@ -81,3 +81,17 @@ test('legacy and updated services can select topics but cannot author replies', 
   assert.deepEqual(readLookup(completion('An unsupported assertion')), ['unknown'])
   assert.deepEqual(readLookup(completion('["email"]')), ['unknown'])
 })
+
+test('Togress identifies both founders and gives Sumit the lead', () => {
+  const reply = ask('Who leads Togress?').content
+  assert.match(reply, /Sumit leads/)
+  assert.match(reply, /Sachin co-founded/)
+  assert.doesNotMatch(reply, /\bteam\b/i)
+  assert.match(experience[0].summary, /Sumit, who leads/)
+})
+
+test('HackPrinceton placement is specific to the X API prize', () => {
+  const reply = ask('How did XChange place?').content
+  assert.match(reply, /second place for .*Most Impactful Use of the X API/)
+  assert.match(reply, /top 12 of 194/)
+})

@@ -71,8 +71,8 @@ export const togress = {
   location: 'Green Bay, WI',
   period: 'Present',
   summary:
-    'We built Togress so student clubs can see who’s doing what, set deadlines and pass unfinished work to new officers.',
-  recognition: 'Our team won 2nd place at WiSys Innovation On-Ramp.',
+    'I co-founded Togress with Sumit, who leads the project. We built it for the moment a new club officer takes over and needs to know what’s still in progress, who’s working on it and what’s due next.',
+  recognition: 'Sumit and I took 2nd place at WiSys Innovation On-Ramp.',
   website: 'https://togress.com/',
 }
 
@@ -84,11 +84,11 @@ export const experience = [
     company: 'Faith Technologies Incorporated',
     location: 'Appleton, WI',
     period: 'Jun – Aug 2026',
-    summary: 'I spent the summer on FTI’s Data & Analytics team.',
+    summary: 'One of my projects with FTI’s Data & Analytics team was to see how past builds could help us estimate the cost of a new one.',
     details: [
-      'Built Bronze-to-Silver transformations and added checks in BigQuery to catch duplicate keys, missing rows and records with no matching parent.',
-      'Used K-means to group similar builds so the team could estimate costs and labor from past work.',
-      'Moved SafetyBot out of a Jupyter notebook and into a React and Flask app with Plotly charts built on BigQuery data.',
+      'I used K-means to group similar builds so estimators could compare a new job with past work and plan for labor and capacity.',
+      'Before the data reached analysts, I checked for duplicate keys, missing rows and records without a matching parent as part of the BigQuery Bronze-to-Silver pipeline.',
+      'I also turned SafetyBot, a Jupyter notebook, into a web app. A Flask API connects BigQuery to interactive Plotly charts in React.',
     ],
     tags: ['BigQuery', 'SQL', 'Python', 'pandas', 'scikit-learn', 'Google Cloud', 'React', 'Flask', 'Plotly'],
     post: 'https://www.linkedin.com/posts/sachin-stha_dataengineering-internship-fti-activity-7494535819559337984-UOZ-',
@@ -99,11 +99,11 @@ export const experience = [
     company: 'Alive & Kickin’ Pizza Crust',
     location: 'Green Bay, WI',
     period: 'Jan – Aug 2025',
-    summary: 'I worked with the help desk and the teams that track ingredients at each plant.',
+    summary: 'I split my time between on-site IT support and building software for the help desk and ingredient suppliers.',
     details: [
-      'Updated the vendor portal so suppliers could check ingredient levels in real time, improving supply chain visibility by 25%.',
-      'Wrote Python scripts that turned support emails into tickets and drafted replies, cutting manual work by 40%.',
-      'Fixed software and equipment issues at several plants.',
+      'I rebuilt the vendor portal so suppliers could see ingredient levels as they changed, improving supply chain visibility by 25%.',
+      'Python scripts and an AI assistant turned incoming emails into support tickets and drafted replies, cutting manual work by 40%.',
+      'At several plants, I worked directly with employees to troubleshoot equipment and software.',
     ],
     tags: ['Python', 'React', 'Flask', 'Plotly', 'Automation'],
   },
@@ -113,10 +113,10 @@ export const experience = [
     company: 'The College of Idaho',
     location: 'Caldwell, ID',
     period: 'Jan – May 2024',
-    summary: 'I helped students and faculty with their campus accounts.',
+    summary: 'At the campus IT desk, I often worked one-on-one with students and faculty who were locked out of their accounts.',
     details: [
-      'Worked with the security team on device protection and spam filters for over 500 people.',
-      'Set up two-factor authentication and helped people get back into their accounts.',
+      'I walked people through account recovery and helped them set up two-factor authentication.',
+      'Behind the scenes, I worked with the security team on device protection and spam filtering for more than 500 people.',
     ],
     tags: ['Technical support', 'Email security', 'MFA'],
   },
@@ -146,7 +146,7 @@ export const fedHemo = {
   doi: '10.1109/ICHI69079.2026.00248',
   url: 'https://ieeexplore.ieee.org/document/11635057',
   summary:
-    'We studied how to estimate hemoglobin levels from a fingertip pulse recorded on a phone. I worked on generating synthetic data for groups with fewer samples. Each site kept its original patient records.',
+    'In FedHemo, we studied how to estimate hemoglobin levels from a fingertip pulse recorded on a phone. I generated synthetic data for groups with fewer samples so each site could keep its original patient records private.',
 }
 
 export const publications = [fedHemo]
@@ -169,9 +169,9 @@ export const software = [
     image: stories + 'road-study.jpg',
     style: 'road',
     alt: 'Four road frames with pothole detections from my research poster',
-    summary: 'Checking phone and dashcam video for false pothole reports.',
+    summary: 'How often do shadows and road repairs pass for potholes on camera?',
     description:
-      'A shadow or a manhole cover can fool a pothole detector. For my capstone, I’m testing how often that happens on roads in Green Bay and comparing the results with public road datasets.',
+      'For my capstone, I’m testing a pothole detector on phone and dashcam footage from Green Bay. I compare those results with public road datasets to see where the detector gets confused by shadows, patches and manhole covers.',
     tags: ['YOLO', 'BoT-SORT', 'MobileNetV3', 'Python'],
     repo: gh + 'pothole-verification',
     more: ['View poster (PDF)', poster.pdf],
@@ -181,9 +181,9 @@ export const software = [
     category: 'Full stack · HackPrinceton',
     image: stories + 'hackprinceton.jpg',
     alt: 'Teammates high-fiving over laptops at HackPrinceton',
-    summary: 'A stock trading simulator with live sentiment from X.',
+    summary: 'Practice trading stocks while following the conversation on X.',
     description:
-      'We built XChange in 36 hours at HackPrinceton. I worked on simulated trades and portfolio tracking. The app uses Grok to summarize market sentiment on X. We finished in the top 12 of 194 projects and received the Most Impactful Use of the X API award.',
+      'Sujal Shah, Binayak Jha and I built XChange in 36 hours at HackPrinceton. Grok summarizes what people are saying about a stock. I worked on the simulated trades and portfolio tracking so you can see how a decision plays out. We finished in the top 12 of 194 projects and took second place for Most Impactful Use of the X API.',
     tags: ['React', 'WebSockets', 'Grok', 'X API'],
     repo: gh + 'Xchange',
     more: [
@@ -197,9 +197,9 @@ export const software = [
     image: stories + 'connect-well.png',
     style: 'nepal',
     alt: 'Connect Well Nepal logo',
-    summary: 'A prototype for finding doctors and booking visits in Nepal.',
+    summary: 'A prototype for finding a doctor in Nepal and booking an appointment.',
     description:
-      'I built the sign-in, profile and appointment screens in Flutter. The Android and web versions share the same components.',
+      'I built the screens that take a patient from signing in and setting up a profile to booking a visit. Using Flutter let me share those screens across Android and the web.',
     tags: ['Flutter', 'Dart', 'Firebase', 'Material Design'],
     repo: 'https://github.com/Connect-Well-Nepal/connect-well-nepal',
   },
@@ -209,9 +209,9 @@ export const software = [
     image: stories + 'anvaya.png',
     style: 'anvaya',
     alt: 'Anvaya logo',
-    summary: 'A marketplace where farmers in Nepal can sell directly to retailers and arrange transport.',
+    summary: 'Farmers in Nepal can sell directly to retailers and arrange delivery.',
     description:
-      'I co-mentored six students building Anvaya, a marketplace for farmers and retailers in Nepal. I helped them design the backend, sync offline changes and integrate eSewa payments.',
+      'A farmer might lose internet access halfway through updating a listing. As a mentor, I helped the students design a way to save changes locally and sync them when the connection returned. We also worked on the backend and eSewa payments.',
     tags: ['Node.js', 'PostgreSQL', 'IndexedDB', 'eSewa'],
     more: visitAnvaya,
   },
@@ -220,18 +220,18 @@ export const software = [
     more: ['Read the paper', fedHemo.url],
     category: 'Machine learning',
     style: 'pulse',
-    summary: 'Estimating hemoglobin levels from a pulse recorded on a phone.',
+    summary: 'Can a phone estimate hemoglobin levels from a fingertip pulse?',
     description:
-      'I used CTAB-GAN+ to generate synthetic training data while each site kept its patient records private. I compared XGBoost and CatBoost, then used SHAP to see which features mattered most to each model.',
+      'Some groups had fewer samples in the training data. I used CTAB-GAN+ to generate additional examples, then compared XGBoost and CatBoost. SHAP helped me see which features each model relied on and how that varied across groups.',
     tags: ['Python', 'CTAB-GAN+', 'XGBoost', 'CatBoost', 'SHAP'],
   },
   {
     title: 'PLC monitoring',
     category: 'Industrial software',
     style: 'tanks',
-    summary: 'A live view of flour and oil levels across production lines.',
+    summary: 'Flour and oil levels across production lines, all on one screen.',
     description:
-      'Operators can check several tanks at once and compare today’s readings with past levels. I built the dashboard in Flask and used separate threads to read from ControlLogix and SLC500 controllers.',
+      'An operator can check several tanks at once and compare a reading with the same tank’s history. I built the dashboard in Flask and used separate threads for ControlLogix and SLC500 controllers so readings could update in parallel.',
     tags: ['Python', 'Flask', 'JavaScript', 'pylogix', 'pycomm3'],
     repo: gh + 'plc',
   },
@@ -239,9 +239,9 @@ export const software = [
     title: 'SecAPI',
     category: 'Developer tools',
     style: 'terminal',
-    summary: 'An encrypted vault for API keys that runs in your terminal.',
+    summary: 'A local vault for managing API keys from the command line.',
     description:
-      'I wrote SecAPI in Python to keep API keys out of source code. It encrypts keys locally with AES and lets you manage them using plain English commands.',
+      'I built SecAPI to keep credentials out of my source code. The Python tool encrypts keys locally with AES, and an Azure OpenAI integration lets me manage the vault in plain English.',
     tags: ['Python', 'AES', 'Azure OpenAI'],
     repo: gh + 'SecAPI',
     more: ['Video demo', 'https://www.youtube.com/watch?v=2Up_qoX97FA'],
@@ -250,9 +250,9 @@ export const software = [
     title: 'Tiny Autograd',
     category: 'Deep learning',
     style: 'autograd',
-    summary: 'A small Python library for backpropagation.',
+    summary: 'A small Python library that shows how gradients flow through a calculation.',
     description:
-      'I wrote my own automatic differentiation engine to understand how backpropagation works. It tracks each calculation in a graph, then walks backward through the graph to compute gradients.',
+      'I wanted to understand what happens when you call backward() on a loss. I wrote an engine that records each operation in a graph, then retraces those steps to calculate the gradients.',
     tags: ['Python', 'Backpropagation', 'Calculus'],
   },
 ]
@@ -288,34 +288,36 @@ export const videos = [
     title: 'Language translator',
     category: 'Project demo · 2023',
     id: 'Ezjd3myC9ZA',
-    summary: 'My Python app detects the language, translates the text and saves past translations.',
+    summary: 'A walkthrough of the Python app I built to detect a language, translate text and look up previous translations.',
     repo: gh + 'Language-Translator',
   },
   {
     title: 'Climate change',
     category: 'Short film · 2023',
     id: '59qX-nbr_sg',
-    summary: 'How a changing climate affects Nepal’s landscape and its people.',
+    summary: 'A short film about the effects of climate change on Nepal’s landscapes and the people who live there.',
   },
   {
     title: 'I-FIT Challenge',
     category: 'Pitch · 2022',
     id: 'Ho4NSggbu6E',
     summary:
-      'We pitched a bank for children in Nepal at Iowa State University’s I-FIT Challenge.',
+      'Our pitch at Iowa State University’s I-FIT Challenge was a bank designed for children in Nepal.',
   },
 ]
 
 export const coverage = [
   [
     'The Business News',
-    'My interview about organizing HackGB',
+    'How we brought HackGB to Green Bay',
     'https://thebusinessnews.com/northeast/first-annual-hackgb-hackathon-held-at-uwgb-it-was-a-success/',
+    'Read interview',
   ],
   [
     'Startup Wisconsin',
-    'What the winning teams built at HackGB',
+    'What the HackGB winners built in 24 hours',
     'https://www.startupwi.org/blog/hackgb-2026-recap',
+    'Read recap',
   ],
 ]
 
@@ -336,7 +338,7 @@ export const leadership = [
     ],
     period: 'Nov 2025 – Present',
     detail:
-      'I started our chapter and run workshops on software, AI and cloud computing. I also represented UW–Green Bay at Google I/O and the North America GDG Summit.',
+      'I started the chapter at UW–Green Bay so students could try out new tools together. We run hands-on workshops in software development, AI and cloud computing. I also represented our campus at Google I/O in Mountain View and at the North America GDG Summit.',
   },
   {
     role: 'President',
@@ -350,7 +352,7 @@ export const leadership = [
     links: [['NSA on Instagram', 'https://www.instagram.com/nsauwgb/']],
     period: '2026 – Present',
     detail:
-      'More than 120 people joined us for Dashain. We also hosted Tihar, Deusi Bhailo, Momo Night and Teej, and raised money for flood relief.',
+      'In October, more than 120 people gathered at the Mauthe Center for our Dashain celebration. We also came together for Momo Night, Teej, Tihar and Deusi Bhailo, and raised funds for flood relief.',
   },
   {
     id: 'anvaya',
@@ -358,7 +360,7 @@ export const leadership = [
     organization: 'Uunchai · Anvaya',
     period: 'Summer 2026',
     detail:
-      'For six weeks, I co-mentored six high school students in Nepal as they built Anvaya. I helped the team plan weekly sprints and design a marketplace that farmers could use even when they lost their internet connection.',
+      'Sumit Karki and I spent six weeks mentoring six high school students in Nepal through Uunchai. Each week, we helped them decide what to build next for Anvaya, their marketplace for farmers and retailers.',
     links: [visitAnvaya, ['About Uunchai', 'https://uunchai.org/']],
   },
   {
@@ -366,14 +368,14 @@ export const leadership = [
     organization: 'Coding Club · The College of Idaho',
     period: 'Dec 2023 – May 2024',
     detail:
-      'We ran coding nights and a coding treasure hunt. I also organized workshops on web development and résumés.',
+      'Alongside our regular coding nights, we put together a treasure hunt with programming challenges. I also organized workshops on building websites and writing résumés.',
   },
   {
     role: 'Founder & Vice President',
     organization: 'Nepalese Students’ Association · The College of Idaho',
     period: 'Oct 2023 – May 2024',
     detail:
-      'I helped start the club, designed our posters and organized celebrations for Dashain, Tihar and Nowruz.',
+      'I helped start the association in Idaho. My part ranged from designing the posters to organizing our Dashain, Tihar and Nowruz celebrations.',
   },
 ]
 
@@ -389,7 +391,7 @@ export const awards = [
     file: 'gdg-award',
     alt: 'UW–Green Bay’s 2025–26 certificate for our Google Developer Group',
   }],
-  ['2025', 'HackPrinceton · XChange', 'Most Impactful Use of the X API'],
+  ['2025', 'HackPrinceton · XChange', '2nd place · Most Impactful Use of the X API'],
   ['2024', 'Campus Service Award', 'The College of Idaho · IT support'],
   ['2022', 'I-FIT Challenge', 'Iowa State University · $500 grant'],
   ['2021', 'National Young Scientists’ Summit', '1st runner-up · Environmental Science'],

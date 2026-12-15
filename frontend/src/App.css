@@ -142,10 +142,17 @@ details[open] summary .plus { transform: rotate(45deg) }
 .numbers div + div { border-left: 1px solid var(--line); padding-left: 7% }
 .numbers dd { font: 730 clamp(2rem, 3.8vw, 3.4rem)/1.2 var(--heading); letter-spacing: -.04em }
 .numbers dt { color: var(--dim); font-size: .84rem }
-.press { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding-block: 35px 56px }
-.press a { display: flex; justify-content: space-between; align-items: center; gap: 22px; padding: 0 12px 0 0 }
-.press h3 { margin-top: 9px; font-size: clamp(1rem,1.4vw,1.25rem); text-wrap: pretty }
-.press a:hover svg { color: var(--accent) }
+.press { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; padding-block: 35px 56px }
+.press a {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 18px; padding: clamp(18px,2vw,30px); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 17px;
+}
+.press a > div { flex: 1 1 210px }
+.press h3 { margin-top: 6px; font-size: clamp(1rem,1.35vw,1.2rem); text-wrap: balance; line-height: 1.4 }
+.press .button { padding-inline: 17px; min-height: 44px; gap: 8px; font-size: .875rem; border-radius: 11px }
+.press a:is(:hover,:focus-visible) { border-color: var(--accent) }
+.press a:is(:hover,:focus-visible) .button { background: #ffad76 }
 
 /* Contact */
 #contact { padding-bottom: 0 }
@@ -264,7 +271,7 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
   .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .filters { gap: 7px }
   .filters button { padding: 9px 14px; font-size: .82rem }
-  .press { grid-template-columns: 1fr; gap: 28px; padding-block: 26px 36px }
+  .press { grid-template-columns: 1fr; gap: 14px; padding-block: 26px 36px }
   .contact-grid { gap: 45px }
   .contact-grid .section-heading { margin-bottom: 20px }
   .subscribe { max-width: 440px }
@@ -387,12 +394,29 @@ nav a { white-space: nowrap }
   from { opacity: .3; translate: 0 20px }
   to { opacity: 1; translate: 0 0 }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .bio figure, .section-heading, .paper, .project, .story-photo, .hack-story {
+@keyframes photo-slide {
+  from { clip-path: inset(0 var(--trim-right, 46%) 0 var(--trim-left, 0%) round 14px); translate: var(--slide, -6%) 0; opacity: .55 }
+  to { clip-path: inset(0 0% 0 0% round 0); translate: 0 0; opacity: 1 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .press svg { transition: transform .25s ease }
+  .press a:is(:hover,:focus-visible) svg { transform: translate(2px,-2px) }
+  details[open] > .job-info, .project-grid { animation: story-in .32s ease-out }
+  .photo-detail[open] img { animation: photo-slide .46s cubic-bezier(.2,.7,.25,1) }
+  @supports (animation-timeline: view()) {
+    .section-heading, .paper, .project, .hack-story, .press a {
       animation: story-in linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 32%;
     }
+    .hack-photos figure:last-child, #nsa, .project:nth-child(even) {
+      --trim-left: 46%; --trim-right: 0%; --slide: 6%;
+    }
+    .bio img, .story-photo img, .project .preview img {
+      animation: photo-slide linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .story-photo:focus-visible img, .project:focus-visible img { animation: none }
   }
 }

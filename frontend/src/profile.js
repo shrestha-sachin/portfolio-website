@@ -19,16 +19,16 @@ const citation = `${fedHemo.authors.join(', ')}. *${fedHemo.title}*. ${fedHemo.v
 
 const jobs = Object.fromEntries(experience.filter(j => j.details).map(job => [
   job.id, topic(job.company, job.id,
-    `${jobTitle(job)}\n\n${list(job.details)}`,
+    `${jobTitle(job)}\n\n“${job.details.join(' ')}”`,
     `${job.location} · ${job.tags.join(', ')}` + (job.post ? '\n\n' + link(['Internship recap', job.post]) : '')),
 ]))
 const campus = Object.fromEntries(leadership.filter(item => item.id).map(item => [
   item.id, topic(item.id === 'gdg' ? 'GDG' : item.organization, item.id,
-    `${role(item)}\n\nAt UW–Green Bay, Sachin says, “${item.detail}”`, links(item.links)),
+    `${role(item)}\n\n“${item.detail}”`, links(item.links)),
 ]))
 const projects = Object.fromEntries(software.map(item => [
   item.title.toLowerCase().replaceAll(' ', ''), topic(item.title, 'software',
-    `**${item.title}** — ${item.summary}\n\nIn Sachin’s words, “${item.description}”`,
+    `**${item.title}** — ${item.summary}\n\n“${item.description}”`,
     `Built with ${item.tags.join(', ')}.` + (item.repo ? '\n\n' + link(['Source code', item.repo]) : '') +
     (item.more ? '\n\n' + link(item.more) : '')),
 ]))
@@ -47,10 +47,10 @@ export const profile = {
   scholarships: topic('Scholarships', 'awards', list(awards.filter(([, title]) => /Scholarship|Anklam/.test(title)).map(([year, title, detail]) => `**${title}** (${year}) — ${detail}`))),
   about: topic('About Sachin', 'about',
     'Sachin Shrestha is a software developer based in Green Bay, Wisconsin. His focus is AI and data engineering. He grew up in Damauli, Nepal, and studies computer science at UW–Green Bay. He expects to graduate in May 2027.',
-    'He co-founded **Togress**, led **HackGB**, and coauthored **FedHemo** at IEEE ICHI 2026.'),
+    'He co-founded **Togress** with Sumit, led **HackGB**, and coauthored **FedHemo** at IEEE ICHI 2026.'),
   current: topic('Current work', 'about',
     'Sachin is a computer science senior at UW–Green Bay, a co-founder of Togress, and president of both GDG on Campus and the Nepalese Students’ Association. His capstone focuses on computer vision for road video.',
-    'His most recent listed internship was in data engineering at Faith Technologies Incorporated, June–August 2026.'),
+    'He spent the summer of 2026 working on data engineering at Faith Technologies Incorporated.'),
   education: topic('Education', 'education', school(education[0]), list(education.slice(1).map(school))),
   idaho: topic('College of Idaho', 'education', school(education[1]),
     list(leadership.filter(i => !i.id).map(i => role(i) + ' — “' + i.detail + '”'))),
@@ -58,9 +58,9 @@ export const profile = {
   skills: topic('Skills', 'skills', list(Object.entries(skills).map(([name, items]) => `**${name}** — ${items.join(', ')}`))),
   experience: topic('Experience', 'experience', list(experience.map(jobTitle)), resume),
   togress: topic('Togress', 'togress',
-    `Sachin co-founded ${link(['Togress', togress.website])} to help student organizations assign work, track deadlines and hand unfinished tasks to new officers. His team took second place at WiSys Innovation On-Ramp.`),
+    `Sumit leads ${link(['Togress', togress.website])}, which he and Sachin co-founded. They built it so incoming club officers can see who’s working on each task and when it’s due. The two of them took second place at WiSys Innovation On-Ramp.`),
   projects: topic('Projects', 'software',
-    'Sachin co-founded **Togress** for student clubs. Here are the projects in his portfolio.\n\n' +
+    'Sachin co-founded **Togress** with Sumit, who leads the project. His other work ranges from mobile apps to computer vision.\n\n' +
       list(software.map(p => `**${p.title}** — ${p.summary}`))),
   research: topic('Research', 'research',
     'Sachin coauthored **FedHemo** at IEEE ICHI 2026. His other research includes a road video poster, the **UbiFaceTemp** prototype and a smart home electricity forecasting course report.',
@@ -79,10 +79,10 @@ export const profile = {
     'Sachin compared four methods for forecasting appliance electricity use one hour ahead. Ridge regression had the lowest test RMSE (80.90 Wh). Reusing the previous reading gave the lowest MAE (46.37 Wh).',
     link(['Course progress report (PDF)', forecastingReport])),
   anvaya: topic('Anvaya', 'anvaya',
-    `In summer 2026, Sachin co-mentored six students in Nepal through Uunchai. They spent six weeks building ${link(['Anvaya', itemByTitle('Anvaya').more[1]])}, a marketplace connecting farmers with retailers.`,
+    `In summer 2026, Sachin and Sumit Karki co-mentored six students in Nepal through Uunchai. They spent six weeks building ${link(['Anvaya', itemByTitle('Anvaya').more[1]])}, a marketplace connecting farmers with retailers.`,
     'He helped the team plan sprints in Jira, design a Node.js and PostgreSQL backend, sync offline data with IndexedDB and integrate eSewa payments.'),
   xchange: topic('XChange', 'software',
-    'Sachin’s team built **XChange** in 36 hours at HackPrinceton in fall 2025. Sachin worked on simulated trades and portfolio tracking. The team placed in the top 12 of 194 projects and received the **Most Impactful Use of the X API** award.',
+    'Sachin, Sujal Shah and Binayak Jha built **XChange** in 36 hours at HackPrinceton in fall 2025. Sachin worked on simulated trades and portfolio tracking. They took second place for **Most Impactful Use of the X API** and finished in the top 12 of 194 projects.',
     'The app combines market sentiment from X with simulated trading using React, Grok and WebSockets.\n\n' + projects.xchange.more),
   leadership: topic('Leadership', 'leadership', list(leadership.map(role)),
     'Sachin also led HackGB, UW–Green Bay’s first collegiate hackathon.'),

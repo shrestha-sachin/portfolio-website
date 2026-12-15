@@ -6,7 +6,7 @@
 
 My portfolio brings together software projects, data engineering, computer vision, student leadership and a gallery of design work and sketches. The photos are from my travels, hackathons and campus events. The road footage comes from my research poster, and the [Connect Well Nepal logo](https://github.com/Connect-Well-Nepal/connect-well-nepal) comes from our app.
 
-I co-founded [Togress](https://togress.com/) to help student organizations manage roles and handoffs. Our team took second place at WiSys Innovation On-Ramp.
+Sumit leads [Togress](https://togress.com/), the project we co-founded to help student clubs pass work on to incoming officers. The two of us took second place at WiSys Innovation On-Ramp.
 
 ## Research
 

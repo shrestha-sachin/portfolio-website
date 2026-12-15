@@ -28,9 +28,10 @@ export default function Leadership() {
             <p className="eyebrow">Lead organizer · Oct 17–18, 2026</p>
             <h3>Why we started HackGB</h3>
             <p>
-              I used to travel to compete in hackathons. I wanted my classmates to try one
-              without leaving campus, so I led the team behind UW–Green Bay’s first collegiate
-              hackathon. More than 100 people joined us over the weekend.
+              After traveling to HackPrinceton, I wanted my classmates to have that
+              experience here in Green Bay. I led the effort to bring our first collegiate
+              hackathon to campus. More than 100 people joined us over the weekend,
+              including 58 hackers who spent Saturday night building their projects.
             </p>
             <External className="text-link" href="https://hackgb.com/">
               Visit HackGB <ArrowUpRight size={17} />
@@ -55,13 +56,15 @@ export default function Leadership() {
           </div>
         </article>
         <div className="press">
-          {coverage.map(([source, title, url]) => (
+          {coverage.map(([source, title, url, action]) => (
             <External href={url} key={source}>
               <div>
                 <small>{source}</small>
                 <h3>{title}</h3>
               </div>
-              <ArrowUpRight />
+              <span className="button primary">
+                {action} <ArrowUpRight size={17} aria-hidden="true" />
+              </span>
             </External>
           ))}
         </div>
