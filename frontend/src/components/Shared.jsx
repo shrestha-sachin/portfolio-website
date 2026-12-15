@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { Github, Linkedin, Mail, Instagram, Youtube, Facebook, X } from 'lucide-react'
+import { Github, Linkedin, Instagram, Youtube, Facebook, X } from 'lucide-react'
 import { personalInfo } from '../data'
 
 export function BrandMark({ assistant = false }) {
@@ -23,7 +23,6 @@ export function Socials({ all = false }) {
   const links = [
     ['GitHub', Github, 'https://' + personalInfo.github],
     ['LinkedIn', Linkedin, 'https://' + personalInfo.linkedin],
-    ['Email', Mail, 'mailto:' + personalInfo.email],
   ]
   if (all)
     links.push(
@@ -39,7 +38,7 @@ export function Socials({ all = false }) {
           aria-label={name}
           title={name}
           href={href}
-          target={name === 'Email' ? undefined : '_blank'}
+          target="_blank"
           rel="noreferrer"
         >
           <Icon size={21} aria-hidden="true" />

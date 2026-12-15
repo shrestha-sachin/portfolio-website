@@ -3,8 +3,6 @@ const stories = './Resources/Images/Stories/'
 export const personalInfo = {
   name: 'Sachin Shrestha',
   address: 'Green Bay, WI, USA',
-  email: 'sachinshrestha2635@gmail.com',
-  phone: '986-268-5223',
   linkedin: 'linkedin.com/in/sachin-stha/',
   github: 'github.com/shrestha-sachin',
   facebook: 'facebook.com/sachin.stha.26',

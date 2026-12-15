@@ -17,7 +17,7 @@ const components = {
   img: ({ alt }) => alt || null,
   table: ({ children }) => <div className="answer-table"><table>{children}</table></div>,
   a({ href, children }) {
-    if (!href || !/^(https?:\/\/|mailto:)/i.test(href)) return <>{children}</>
+    if (!href || !/^(https?:\/\/)/i.test(href)) return <>{children}</>
     return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
   },
 }

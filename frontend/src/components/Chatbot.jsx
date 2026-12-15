@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, RotateCcw, Smile, Square } from 'lucide-react'
 import { BrandMark, Modal } from './Shared'
 import ChatAnswer from './ChatAnswer'
-import { personalInfo } from '../data'
 import { answer, lookupRequest, matchTopics, readLookup } from '../answers'
 
 const endpoint =
@@ -10,10 +9,6 @@ const endpoint =
   'https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat'
 const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?', 'What has he published?', 'Contact Sachin']
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
-
-const emailDraft = 'mailto:' + personalInfo.email + '?subject=' +
-  encodeURIComponent('Getting in touch through your portfolio') + '&body=' +
-  encodeURIComponent('Hi Sachin,\n\nI found your portfolio and wanted to reach out about ')
 
 const related = {
   about: ['What did Sachin build?', 'Where has he worked?'],
@@ -175,9 +170,6 @@ export default function Chatbot() {
                     Go to {title}
                   </a>
                 ))}
-                {m.topics.some(id => id === 'contact' || id === 'email') && (
-                  <a className="inline-link" href={emailDraft}>Open email draft</a>
-                )}
                 {i === messages.length - 1 && related[m.topics[0]] && (
                   <div className="suggestions">
                     {related[m.topics[0]].map(q => (

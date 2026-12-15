@@ -80,7 +80,7 @@ h1 span, h2 span { color: var(--orange) }
 .text-link svg, .project svg, .press svg, .talk svg { transition: transform .22s }
 .text-link:hover svg, .project:hover strong svg, .press a:hover svg, .talk:hover svg { transform: translate(3px,-3px) }
 .inline-link { text-decoration: underline; text-underline-offset: .22em; color: var(--ink) }
-.inline-link:hover, .schools a:hover, .socials a:hover, footer a:hover, .email a:hover { color: var(--accent) }
+.inline-link:hover, .schools a:hover, .socials a:hover, footer a:hover { color: var(--accent) }
 .socials { gap: 7px; margin-left: -9px }
 .socials a { width: 40px; height: 42px; justify-content: center }
 

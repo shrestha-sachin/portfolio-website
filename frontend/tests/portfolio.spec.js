@@ -156,25 +156,24 @@ test('mobile navigation, deep links and horizontal overflow', async ({ page }) =
   }
 })
 
-test('contact details are available through actions only', async ({ page }) => {
-  const contact = page.locator('#contact')
-  const email = await contact.getByRole('link', { name: 'Email me', exact: true }).getAttribute('href')
-  const phone = await contact.getByRole('link', { name: 'Call me' }).getAttribute('href')
-  expect(email).toMatch(/^mailto:.+@/)
-  expect(phone).toMatch(/^tel:.+$/)
-  await expect(contact).not.toContainText(email.slice(7))
-  await expect(contact).not.toContainText(phone.slice(4))
+test('contact is limited to the form and social profiles', async ({ page }) => {
+  await expect(page.locator('a[href^="mailto:"], a[href^="tel:"]')).toHaveCount(0)
+  await expect(page.locator('#contact .socials a[aria-label="LinkedIn"]')).toBeVisible()
+  await expect(page.locator('form[action*="@"]')).toHaveCount(0)
 })
 
-test('form validation, explicit delivery confirmation, errors and copying the email', async ({
-  page,
-  context,
-}) => {
+test('local draft never submits personal information', async ({ page, context }) => {
+  const form = page.locator('.contact-form')
+  test.skip(!!(await form.getAttribute('action')), 'Form delivery configured')
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
-  await page.getByLabel('Copy email address').click()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual(
-    'sachinshrestha2635@gmail.com',
-  )
+  await form.getByLabel('Message').fill('Private inquiry')
+  await form.getByText('Copy message').click()
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toEqual('Private inquiry')
+  await expect(form.getByRole('status')).toContainText('Open LinkedIn')
+})
+
+test('form validation, explicit delivery confirmation and errors', async ({ page }) => {
+  test.skip(!(await page.locator('.contact-form').getAttribute('action')), 'Local draft mode')
   let success = false
   let submissions = 0
   await page.route(forms, (r) => {
@@ -257,7 +256,7 @@ test('chat replies, offline recovery, history and clear', async ({ page }) => {
   await expect(page.locator('#hackgb h3')).toBeInViewport()
 })
 
-test('SacAI prepares email for visitor review without sending', async ({ page }) => {
+test('SacAI directs visitors to Contact without revealing addresses', async ({ page }) => {
   let calls = 0
   await page.route(chat, route => { calls++; return route.abort() })
   await page.getByRole('button', { name: 'Ask SacAI' }).click()
@@ -265,7 +264,8 @@ test('SacAI prepares email for visitor review without sending', async ({ page })
   await input.fill('Can you email Sachin for me?')
   await input.press('Enter')
   await expect(page.getByText('Nothing has been sent.', { exact: false })).toBeVisible()
-  await expect(page.getByText('Open email draft')).toHaveAttribute('href', /^mailto:sachinshrestha2635@gmail\.com\?subject=/)
+  await expect(page.getByText('Go to Contact')).toHaveAttribute('href', '#contact')
+  await expect(page.locator('.chat a[href^="mailto:"]')).toHaveCount(0)
   expect(calls).toBe(0)
 })
 

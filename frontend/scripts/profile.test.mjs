@@ -35,7 +35,7 @@ const cases = [
   ['Which research papers has he published?', 'fedhemo', '10.1109/ICHI69079.2026.00248'],
   ['How do I cite FedHemo?', 'citation', '1539–1547'],
   ['What scholarships did he receive?', 'scholarships', 'Krog'],
-  ['How do I contact him?', 'contact', 'sachinshrestha2635@gmail.com'],
+  ['How do I contact him?', 'contact', 'LinkedIn'],
   ['Can you email Sachin for me?', 'email', 'Nothing has been sent'],
   ['What is his future employer?', 'unknown', 'can’t confirm'],
   ['How much is his salary?', 'unknown', 'can’t confirm'],
@@ -94,4 +94,13 @@ test('HackPrinceton placement is specific to the X API prize', () => {
   const reply = ask('How did XChange place?').content
   assert.match(reply, /second place for .*Most Impactful Use of the X API/)
   assert.match(reply, /top 12 of 194/)
+})
+
+test('profile answers never disclose personal addresses or phone numbers', () => {
+  for (const item of Object.values(profile)) {
+    assert.doesNotMatch(item.content + item.more, /mailto:|tel:|[\w.+-]+@[\w.-]+\.[a-z]+|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/i)
+  }
+  for (const question of ['What is his email?', 'What is his phone number?']) {
+    assert.match(ask(question).content, /LinkedIn/)
+  }
 })

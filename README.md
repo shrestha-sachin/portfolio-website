@@ -30,7 +30,9 @@ The website handles known questions locally. For other questions it sends the cu
 
 ### Visitor actions
 
-The chat can open a preaddressed draft in a visitor’s mail app or link to the existing contact form. Visitors review and send their own messages. The chat endpoint has no mail or calendar permissions.
+SacAI directs visitors to the contact form and social profiles. The chat endpoint has no mail or calendar permissions.
+
+For private form delivery, set `VITE_FORMSUBMIT_ID` to the public random submission ID issued by FormSubmit and rebuild. Never put a recipient address, activation URL, or private credential in the frontend. Without a submission ID, the form lets visitors prepare a LinkedIn message locally and does not transmit their input.
 
 For future actions, keep lookup and execution separate. Start with a visitor-to-Sachin message addressed to a fixed server-side recipient. Preview the recipient, reply address and full body. Only a separate confirmation should submit the exact reviewed draft. Use rate limits, duplicate prevention and server-side credentials. Report success only after the provider accepts the request. Outbound replies on Sachin’s behalf need a separate authenticated owner workflow.
 
