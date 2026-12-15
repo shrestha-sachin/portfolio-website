@@ -79,33 +79,36 @@ export const togress = {
 export const experience = [
   togress,
   {
+    id: 'fti',
     role: 'Data Engineering Intern',
     company: 'Faith Technologies Incorporated',
     location: 'Appleton, WI',
     period: 'Jun – Aug 2026',
     summary: 'I spent the summer on FTI’s Data & Analytics team.',
     details: [
-      'Added checks in BigQuery to catch duplicate keys, missing rows and records with no matching parent.',
+      'Built Bronze-to-Silver transformations and added checks in BigQuery to catch duplicate keys, missing rows and records with no matching parent.',
       'Used K-means to group similar builds so the team could estimate costs and labor from past work.',
-      'Moved SafetyBot out of a Jupyter notebook and into a React and Flask app with charts built on BigQuery data.',
+      'Moved SafetyBot out of a Jupyter notebook and into a React and Flask app with Plotly charts built on BigQuery data.',
     ],
     tags: ['BigQuery', 'SQL', 'Python', 'pandas', 'scikit-learn', 'Google Cloud', 'React', 'Flask', 'Plotly'],
     post: 'https://www.linkedin.com/posts/sachin-stha_dataengineering-internship-fti-activity-7494535819559337984-UOZ-',
   },
   {
+    id: 'ak-internship',
     role: 'IT Intern',
     company: 'Alive & Kickin’ Pizza Crust',
     location: 'Green Bay, WI',
     period: 'Jan – Aug 2025',
     summary: 'I worked with the help desk and the teams that track ingredients at each plant.',
     details: [
-      'Updated the vendor portal so suppliers could check ingredient levels in real time.',
+      'Updated the vendor portal so suppliers could check ingredient levels in real time, improving supply chain visibility by 25%.',
       'Wrote Python scripts that turned support emails into tickets and drafted replies, cutting manual work by 40%.',
       'Fixed software and equipment issues at several plants.',
     ],
     tags: ['Python', 'React', 'Flask', 'Plotly', 'Automation'],
   },
   {
+    id: 'idaho-it',
     role: 'IT Assistant',
     company: 'The College of Idaho',
     location: 'Caldwell, ID',
@@ -180,7 +183,7 @@ export const software = [
     alt: 'Teammates high-fiving over laptops at HackPrinceton',
     summary: 'A stock trading simulator with live sentiment from X.',
     description:
-      'We built XChange in 36 hours at HackPrinceton. I worked on simulated trades and portfolio tracking. The app uses Grok to summarize market sentiment on X. We finished in the top 12 of 194 projects and took second place for Most Impactful Use of the X API.',
+      'We built XChange in 36 hours at HackPrinceton. I worked on simulated trades and portfolio tracking. The app uses Grok to summarize market sentiment on X. We finished in the top 12 of 194 projects and received the Most Impactful Use of the X API award.',
     tags: ['React', 'WebSockets', 'Grok', 'X API'],
     repo: gh + 'Xchange',
     more: [
@@ -386,7 +389,7 @@ export const awards = [
     file: 'gdg-award',
     alt: 'UW–Green Bay’s 2025–26 certificate for our Google Developer Group',
   }],
-  ['2025', 'HackPrinceton · XChange', '2nd place · Most Impactful Use of the X API'],
+  ['2025', 'HackPrinceton · XChange', 'Most Impactful Use of the X API'],
   ['2024', 'Campus Service Award', 'The College of Idaho · IT support'],
   ['2022', 'I-FIT Challenge', 'Iowa State University · $500 grant'],
   ['2021', 'National Young Scientists’ Summit', '1st runner-up · Environmental Science'],

@@ -201,24 +201,20 @@ test('the mobile launcher stays low and assistant replies render rich text safel
   const button = await launcher.boundingBox()
   expect(button.y).toBeGreaterThan(590)
   expect(button.x + button.width).toBeLessThanOrEqual(375)
-  const content = [
-    '### Projects',
-    '- **Togress** for student clubs',
-    '- [GitHub](https://github.com/shrestha-sachin)',
-    '',
-    '![image](https://example.org/photo) [bad](javascript:alert) <script>bad()</script>',
-  ].join('\n')
-  await page.route(chat, route => route.fulfill({ json: { choices: [{ message: { content } }] } }))
+  await page.route(chat, route => route.fulfill({ json: {
+    topics: ['projects'],
+    choices: [{ message: { content: 'Unverified claim <script>bad()</script>' } }],
+  } }))
   await launcher.click()
   const input = page.getByLabel('Question for SacAI')
-  await input.fill('Show **projects**')
+  await input.fill('Show **examples**')
   await input.press('Enter')
   const reply = page.locator('.reply')
-  await expect(page.locator('.chat-log .user')).toHaveText('Show **projects**')
-  await expect(reply.locator('h4')).toHaveText('Projects')
-  await expect(reply.locator('li')).toHaveCount(2)
-  await expect(reply.locator('strong')).toHaveText('Togress')
-  await expect(reply.locator('a')).toHaveAttribute('href', 'https://github.com/shrestha-sachin')
+  await expect(page.locator('.chat-log .user')).toHaveText('Show **examples**')
+  await expect(reply).not.toContainText('Unverified claim')
+  await expect(reply.locator('li').first()).toContainText('Pothole verification')
+  await expect(reply.locator('strong').first()).toHaveText('Togress')
+  await expect(reply.locator('a.inline-link')).toHaveAttribute('href', '#software')
   await expect(reply.locator('img, script')).toHaveCount(0)
   await expect(reply).not.toContainText('**')
 })
@@ -235,12 +231,12 @@ test('chat replies, offline recovery, history and clear', async ({ page }) => {
   await ask.click()
   expect(await paths(page.locator('.chat-header'))).toEqual(mark)
   await page.getByText('What did Sachin build?').click()
-  await expect(page.locator('.chat-log')).toContainText('Test answer')
+  await expect(page.locator('.chat-log')).toContainText('Tiny Autograd')
   await page.keyboard.press('Escape')
   await ask.click()
-  await expect(page.locator('.chat-log')).toContainText('Test answer')
+  await expect(page.locator('.chat-log')).toContainText('Tiny Autograd')
   await page.getByLabel('Clear chat').click()
-  await expect(page.locator('.chat-log')).not.toContainText('Test answer')
+  await expect(page.locator('.chat-log')).not.toContainText('Tiny Autograd')
   await page.route(chat, (r) => r.fulfill({ status: 503, json: {} }))
   const input = page.getByLabel('Question for SacAI')
   await input.fill('Tell me about HackGB')
@@ -249,6 +245,18 @@ test('chat replies, offline recovery, history and clear', async ({ page }) => {
   await page.getByText('Go to HackGB').click()
   await expect(page.locator('dialog')).toHaveCount(0)
   await expect(page.locator('#hackgb h3')).toBeInViewport()
+})
+
+test('SacAI prepares email for visitor review without sending', async ({ page }) => {
+  let calls = 0
+  await page.route(chat, route => { calls++; return route.abort() })
+  await page.getByRole('button', { name: 'Ask SacAI' }).click()
+  const input = page.getByLabel('Question for SacAI')
+  await input.fill('Can you email Sachin for me?')
+  await input.press('Enter')
+  await expect(page.getByText('Nothing has been sent.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Open email draft')).toHaveAttribute('href', /^mailto:sachinshrestha2635@gmail\.com\?subject=/)
+  expect(calls).toBe(0)
 })
 
 test('automated accessibility checks in both themes, viewer and chat', async ({ page }) => {
@@ -474,7 +482,7 @@ test('mobile research links and offline answers work without external services',
     await input.press('Enter')
     const answer = page.locator('.chat-log .reply').last()
     await expect(answer).toContainText(summary)
-    await answer.locator('a').click()
+    await answer.locator('a.inline-link').click()
     await expect(page).toHaveURL(new RegExp('#' + target + '$'))
     await expect(page.locator('#' + target)).toBeInViewport()
   }

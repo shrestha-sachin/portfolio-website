@@ -24,6 +24,14 @@ The React site uses Vite, local fonts and Lucide icons. From `frontend`, run `np
 
 The Express service in `server.js` runs separately on Azure App Service. In the repository root, install dependencies with `npm ci` and start it with `npm start`. Use server-side environment variables for `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, `AZURE_OPENAI_API_VERSION` and `AZURE_OPENAI_API_KEY`. Do not commit credentials.
 
-The health route is `GET /health`. If the hosted assistant is unavailable, the widget offers labeled answers from the portfolio. The contact and newsletter forms use FormSubmit. Neither requires Azure.
+SacAI builds its public answers from [portfolio data](frontend/src/data.js) and [reviewed topic summaries](frontend/src/profile.js). Update those files when a role, date or award changes. Run `node --test frontend/scripts/profile.test.mjs` before building the site. Private notes and unannounced commitments do not belong in either file.
+
+The website handles known questions locally. For other questions it sends the current question and public topic information to the chat service. Only supported topic IDs can select a reply. The widget never displays generated claims directly. Deploy the API with `frontend/package.json`, `frontend/src/data.js`, `frontend/src/answers.js` and `frontend/src/profile.js` alongside the root service files. Use `GET /health` to check the service and `POST /api/chat` to check topic selection.
+
+### Visitor actions
+
+The chat can open a preaddressed draft in a visitor’s mail app or link to the existing contact form. Visitors review and send their own messages. The chat endpoint has no mail or calendar permissions.
+
+For future actions, keep lookup and execution separate. Start with a visitor-to-Sachin message addressed to a fixed server-side recipient. Preview the recipient, reply address and full body. Only a separate confirmation should submit the exact reviewed draft. Use rate limits, duplicate prevention and server-side credentials. Report success only after the provider accepts the request. Outbound replies on Sachin’s behalf need a separate authenticated owner workflow.
 
 [Third-party notices](./frontend/THIRD_PARTY_NOTICES.txt)

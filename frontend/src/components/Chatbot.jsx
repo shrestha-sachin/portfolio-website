@@ -2,99 +2,28 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, RotateCcw, Smile, Square } from 'lucide-react'
 import { BrandMark, Modal } from './Shared'
 import ChatAnswer from './ChatAnswer'
-import { personalInfo, software, experience, fedHemo, togress } from '../data'
+import { personalInfo } from '../data'
+import { answer, lookupRequest, matchTopics, readLookup } from '../answers'
 
 const endpoint =
   import.meta.env.VITE_CHAT_URL ||
   'https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat'
-const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?']
+const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?', 'What has he published?', 'Contact Sachin']
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
 
-const sectionNames = {
-  hackgb: 'HackGB',
-  anvaya: 'Anvaya',
-  togress: 'Togress',
-  ubifacetemp: 'UbiFaceTemp',
-  poster: 'the research poster',
-  forecasting: 'the forecasting report',
-}
+const emailDraft = 'mailto:' + personalInfo.email + '?subject=' +
+  encodeURIComponent('Getting in touch through your portfolio') + '&body=' +
+  encodeURIComponent('Hi Sachin,\n\nI found your portfolio and wanted to reach out about ')
 
-// When the hosted service is unavailable, only quote known portfolio information.
-function localAnswer(question) {
-  if (/anvaya|uunchai/i.test(question))
-    return [
-      'Sachin co-mentored six students building Anvaya, a marketplace for farmers and retailers in Nepal. He helped with offline sync and eSewa payments.',
-      'anvaya',
-    ]
-  if (/togress|co-?founder|wisys|innovation on[- ]ramp/i.test(question))
-    return [
-      'Sachin co-founded Togress to help student clubs track tasks and deadlines. His team took second place at WiSys Innovation On-Ramp.',
-      togress.id,
-    ]
-  if (/ubi[ -]?face[ -]?temp|thermography|temperature/i.test(question))
-    return [
-      'Sachin’s team is studying whether a short video of a face can help estimate temperature. The iOS and Android apps currently show simulated readings.',
-      'ubifacetemp',
-    ]
-  if (/forecast|energy|electricity|smart home/i.test(question))
-    return [
-      'Sachin tested four ways to predict electricity use an hour ahead. Ridge regression had the lowest test RMSE at 80.90 Wh.',
-      'forecasting',
-    ]
-  if (/pothole|road video|research poster/i.test(question))
-    return [
-      'Sachin’s poster shows how to group repeated pothole detections so the same pothole only counts once.',
-      'poster',
-    ]
-  if (/paper|publish|publication|fedhemo|ieee|hemoglobin/i.test(question)) {
-    return [
-      `Sachin coauthored FedHemo at ${fedHemo.conference}. His team used pulse signals recorded on a phone to study how to estimate hemoglobin levels. DOI: ${fedHemo.doi}`,
-      'research',
-    ]
-  }
-  if (/research/i.test(question))
-    return [
-      'Sachin coauthored FedHemo and a poster on pothole detection. His other work includes UbiFaceTemp and smart home electricity forecasting.',
-      'research',
-    ]
-  const project = software.find((p) => question.toLowerCase().includes(p.title.toLowerCase()))
-  if (project) return [project.title + '  ·  ' + project.summary, 'projects']
-  if (/contact|email|linkedin|reach|hire/i.test(question))
-    return ['You can reach Sachin at ' + personalInfo.email + ' or via LinkedIn.', 'contact']
-  if (/hackgb|hackathon|gdg|leadership|community/i.test(question))
-    return [
-      'Sachin founded GDG on Campus at UW–Green Bay and led **HackGB** in October 2026. In 24 hours, **58 hackers** submitted **24 projects**.',
-      'hackgb',
-    ]
-  if (/experience|intern|worked|job|fti|faith|employ/i.test(question))
-    return [
-      experience.map((job) => `- **${job.company}** — ${job.role} (${job.period})`).join('\n'),
-      'experience',
-    ]
-  if (/educat|graduat|school|college|study|university/i.test(question))
-    return [
-      'Sachin studies computer science with an emphasis in AI at UW–Green Bay. He expects to graduate in May 2027.',
-      'education',
-    ]
-  if (/skills|stack|languages|tools/i.test(question))
-    return [
-      'Sachin uses Python and PyTorch for machine learning, React and Flask for web apps, and SQL for data work.',
-      'skills',
-    ]
-  if (/project|build|built|capstone|vision/i.test(question))
-    return [
-      [
-        'Sachin co-founded **Togress** to help student clubs track tasks and hand work over to new officers.',
-        '',
-        '- **XChange** lets people practice trading stocks.',
-        '- **Connect Well Nepal** helps patients book doctor visits.',
-      ].join('\n'),
-      'projects',
-    ]
-  return [
-    'I don’t have that detail. You can ask Sachin directly.',
-    'contact',
-  ]
+const related = {
+  about: ['What did Sachin build?', 'Where has he worked?'],
+  projects: ['Tell me about Togress', 'What is XChange?', 'What is Anvaya?'],
+  experience: ['What did he do at FTI?', 'What was his IT internship?'],
+  research: ['What is FedHemo?', 'Show the research poster', 'What is UbiFaceTemp?'],
+  fedhemo: ['Show the citation', 'Other research'],
+  leadership: ['Tell me about HackGB', 'GDG on campus', 'NSA at UWGB'],
+  hackgb: ['Show press coverage', 'Tell me about GDG'],
+  unknown: ['About Sachin', 'Research', 'Contact Sachin'],
 }
 
 export default function Chatbot() {
@@ -171,35 +100,38 @@ export default function Chatbot() {
     stopVoice()
     setInput('')
     setEmoji(false)
-    setBusy(true)
     field.current?.focus()
+    const previous = messages.at(-1)?.topics || []
+    const topics = matchTopics(question, previous)
+    if (topics.length) {
+      setMessages([...next, answer(topics, question, previous)])
+      return
+    }
+
+    // Only unresolved questions need the service. Never replay visitor history
+    // or display generated prose from an older deployment.
+    setBusy(true)
     const request = new AbortController()
     pending.current = request
-    const timer = setTimeout(() => request.abort(), 12000)
-    let reply
+    const timer = setTimeout(() => request.abort(), 8000)
+    let selected = ['unknown']
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: next.slice(-9).map(({ role, content }) => ({ role, content })),
-        }),
+        body: JSON.stringify(lookupRequest(question, previous)),
         signal: request.signal,
       })
-      const data = await response.json()
-      const content = data.choices?.[0]?.message?.content
-      if (!response.ok || typeof content !== 'string' || !content.trim()) throw new Error('No reply')
-      reply = { role: 'assistant', content }
+      if (response.ok) selected = readLookup(await response.json())
     } catch {
-      const [content, section] = localAnswer(question)
-      reply = { role: 'assistant', content, section }
+      // Unavailable service or unrecognized response. Offer contact instead.
     } finally {
       clearTimeout(timer)
-    }
-    if (pending.current === request) {
-      setMessages([...next, reply])
-      pending.current = null
-      setBusy(false)
+      if (pending.current === request) {
+        setMessages([...next, answer(selected, question, previous)])
+        pending.current = null
+        setBusy(false)
+      }
     }
   }
 
@@ -223,7 +155,7 @@ export default function Chatbot() {
             </button>
           </div>
           <div className="chat-log" ref={log} role="log" aria-label="Conversation">
-            <p>I’m SacAI, Sachin’s AI assistant. What would you like to know?</p>
+            <p>I’m SacAI. Ask me about Sachin’s work, research or campus life.</p>
             {!messages.length && (
               <div className="suggestions">
                 {suggestions.map((q) => (
@@ -237,12 +169,21 @@ export default function Chatbot() {
               <p key={i} className="user">{m.content}</p>
             ) : (
               <div key={i} className="reply">
-                {m.section && <small>Offline · From this portfolio</small>}
                 <ChatAnswer content={m.content} />
-                {m.section && (
-                  <a className="inline-link" href={'#' + m.section} onClick={close}>
-                    Go to {sectionNames[m.section] || m.section}
+                {m.sources.map(({ section, title }) => (
+                  <a key={section} className="inline-link" href={'#' + section} onClick={close}>
+                    Go to {title}
                   </a>
+                ))}
+                {m.topics.some(id => id === 'contact' || id === 'email') && (
+                  <a className="inline-link" href={emailDraft}>Open email draft</a>
+                )}
+                {i === messages.length - 1 && related[m.topics[0]] && (
+                  <div className="suggestions">
+                    {related[m.topics[0]].map(q => (
+                      <button key={q} onClick={() => send(q)}>{q}</button>
+                    ))}
+                  </div>
                 )}
               </div>
             ))}
@@ -310,7 +251,7 @@ export default function Chatbot() {
                 <ArrowUp size={20} />
               </button>
             </div>
-            <p>Sent to an AI service. Avoid sharing private details.</p>
+            <p>Unmatched questions may go to AI. Keep private details out.</p>
           </form>
         </Modal>
       )}
