@@ -203,10 +203,27 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
 .chat-header { gap: 10px; padding: 10px 56px 10px 20px; border-bottom: 1px solid var(--line) }
 .chat-header > svg { color: var(--ink) }
 .chat-header button { margin-left: auto }
-.chat-log { flex: 1; padding: 20px; font-size: .9rem }
-.chat-log p { padding: 12px 16px; background: var(--panel); border-radius: 16px 16px 16px 2px; margin-bottom: 14px; width: fit-content; max-width: 94%; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--ink); line-height: 1.6 }
+.chat-log { position: relative; flex: 1; padding: 20px; font-size: .9rem }
+.chat-log > p, .chat-log .reply { padding: 12px 16px; background: var(--panel); border-radius: 16px 16px 16px 2px; margin-bottom: 14px; width: fit-content; max-width: 94%; overflow-wrap: anywhere; white-space: pre-wrap; color: var(--ink); line-height: 1.6 }
 .chat-log .user { margin-left: auto; background: var(--orange); color: #08101b; border-radius: 16px 16px 2px 16px }
-.chat-log small, .chat-log a { display: block; color: var(--accent); margin-block: 4px }
+.chat-log .reply { white-space: normal }
+.reply p { color: inherit }
+.reply > * + * { margin-top: .7em }
+.reply h4 { margin: .9em 0 .3em; font: 760 1rem/1.35 var(--heading) }
+.reply h4:first-child { margin-top: 0 }
+.reply :is(ul, ol) { margin-bottom: 0; padding-left: 1.35em }
+.reply ul { list-style: disc }
+.reply li + li { margin-top: .35em }
+.reply li::marker { color: var(--accent); font-weight: 650 }
+.reply a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.reply > .inline-link, .reply small { display: block; color: var(--accent) }
+.reply blockquote { margin-inline: 0; padding-left: .8em; border-left: 2px solid var(--accent) }
+.reply code { padding: .1em .3em; background: var(--alt); border-radius: 4px; font-size: .88em }
+.reply pre { background: var(--alt); padding: 10px; border-radius: 8px; white-space: pre-wrap }
+.reply pre code { padding: 0 }
+.answer-table { overflow-x: auto }
+.answer-table table { border-collapse: collapse; font-size: .85rem }
+.answer-table :is(th, td) { border: 1px solid var(--line); padding: 5px 8px; text-align: left }
 .suggestions { display: grid; justify-items: start; gap: 8px }
 .suggestions button { padding: 8px 12px; font-size: .81rem }
 .composer { padding: 12px; border-top: 1px solid var(--line) }
@@ -274,18 +291,25 @@ dialog::backdrop { background: #010815b5; backdrop-filter: blur(6px) }
   footer { font-size: .785rem; padding-bottom: 86px }
 }
 
-/* Give the assistant a permanent spot in the mobile header so it never covers links. */
-@media (min-width: 941px) {
-  header.pinned ~ .assistant { right: 1%; width: 44px; height: 44px; justify-content: center; padding: 0 }
-  header.pinned ~ .assistant span { display: none }
-}
+/* Reserve the right end of the highlights row for the floating launcher. */
 @media (max-width: 940px) {
-  .assistant span { display: none }
-  .assistant { justify-content: center; padding: 0; z-index: 11; right: calc(6% + 243px); top: calc(var(--header) / 2 - 20px); bottom: auto; width: 40px; height: 40px; background: none; border: none; box-shadow: none }
-  .assistant svg { color: var(--ink) }
+  .assistant {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .highlights {
+    width: calc(100% - 4% - max(68px, 56px + env(safe-area-inset-right)));
+    margin-inline: 4% auto;
+  }
+  .highlights a:last-child { padding-right: 0 }
+  .chat { bottom: max(12px, env(safe-area-inset-bottom)) }
 }
-@media (max-width: 700px) {
-  .assistant { right: calc(6% + 200px) }
+@media (max-width: 390px) {
+  .highlights svg { display: none }
+  .chat-log { padding: 14px }
+}
+@media (max-height: 540px) and (orientation: landscape) and (max-width: 940px) {
+  .assistant { bottom: max(5px, env(safe-area-inset-bottom)) }
 }
 .details-copy .image-note { margin-top: 10px; font-size: .82rem; color: var(--dim) }
 

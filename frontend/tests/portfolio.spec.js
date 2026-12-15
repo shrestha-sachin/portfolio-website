@@ -195,6 +195,34 @@ test('form validation, explicit delivery confirmation, errors and copying the em
   expect(submissions).toBe(3)
 })
 
+test('the mobile launcher stays low and assistant replies render rich text safely', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 })
+  const launcher = page.getByRole('button', { name: 'Ask SacAI' })
+  const button = await launcher.boundingBox()
+  expect(button.y).toBeGreaterThan(590)
+  expect(button.x + button.width).toBeLessThanOrEqual(375)
+  const content = [
+    '### Projects',
+    '- **Togress** for student clubs',
+    '- [GitHub](https://github.com/shrestha-sachin)',
+    '',
+    '![image](https://example.org/photo) [bad](javascript:alert) <script>bad()</script>',
+  ].join('\n')
+  await page.route(chat, route => route.fulfill({ json: { choices: [{ message: { content } }] } }))
+  await launcher.click()
+  const input = page.getByLabel('Question for SacAI')
+  await input.fill('Show **projects**')
+  await input.press('Enter')
+  const reply = page.locator('.reply')
+  await expect(page.locator('.chat-log .user')).toHaveText('Show **projects**')
+  await expect(reply.locator('h4')).toHaveText('Projects')
+  await expect(reply.locator('li')).toHaveCount(2)
+  await expect(reply.locator('strong')).toHaveText('Togress')
+  await expect(reply.locator('a')).toHaveAttribute('href', 'https://github.com/shrestha-sachin')
+  await expect(reply.locator('img, script')).toHaveCount(0)
+  await expect(reply).not.toContainText('**')
+})
+
 test('chat replies, offline recovery, history and clear', async ({ page }) => {
   await page.route(chat, (r) =>
     r.fulfill({ json: { choices: [{ message: { content: 'Test answer' } }] } }),

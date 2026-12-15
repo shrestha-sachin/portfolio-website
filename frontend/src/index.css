@@ -136,16 +136,16 @@ nav a:last-child, .icon-button.menu { display: none }
   aspect-ratio: 1151/1536;
   mask: url('./media/marina-focus.svg') center / 100% 100% no-repeat;
 }
-/* Ease the bright sky into the dark page without tracing the hairline.
-   The center of the photograph retains its original color. */
+/* The full photograph stays intact. Subdue the sky and water in dark
+   mode without masking out individual hairs or dimming the face. */
 .scenery::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to bottom, rgb(var(--paper) / .86) 24%, rgb(var(--paper) / .48) 36%, transparent 47%),
-    linear-gradient(to right, rgb(var(--paper) / .84), transparent 39%, transparent 62%, rgb(var(--paper) / .54)),
-    linear-gradient(to top, var(--bg) 4%, transparent 31%);
+    linear-gradient(174deg, var(--bg) 19%, rgb(var(--paper) / .67) 33%, transparent 47%),
+    linear-gradient(98deg, var(--bg) 6%, rgb(var(--paper) / .49) 24%, transparent 41%, transparent 61%, rgb(var(--paper) / .52) 80%, var(--bg)),
+    linear-gradient(to top, var(--bg) 5%, transparent 32%);
 }
 [data-theme=light] .scenery::after { opacity: .28 }
 .hero-text .eyebrow { font-size: .76rem }
@@ -186,7 +186,7 @@ h1 {
   .hero-links { animation-delay: .29s }
   .scenery { animation: portrait-in .85s ease-out }
 }
-.assistant { position: fixed; right: clamp(22px, 3.2vw, 60px); bottom: 32px; z-index: 9; border: 1px solid #ffffff38; background: #111c2bf2; display: flex; align-items: center; gap: 10px; border-radius: 50px; color: white; font-weight: 550; font-size: .86rem; height: 48px; padding: 0 19px; box-shadow: 0 8px 34px #0003 }
+.assistant { position: fixed; right: 1%; bottom: 24px; z-index: 9; border: 1px solid #ffffff38; background: #111c2bf2; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white; width: 44px; height: 44px; padding: 0; box-shadow: 0 8px 34px #0003 }
 .assistant svg { color: #f5f7fb }
 .assistant:hover { border-color: var(--orange); transform: translateY(-3px) }
 
@@ -218,10 +218,6 @@ h1 {
   .location { font-size: .78rem; padding-left: 15px; gap: 6px }
   .socials { gap: 2px }
 
-}
-@media (min-width: 941px) {
-  header:not(.pinned) ~ .assistant { width: 44px; height: 44px; right: 1%; bottom: 24px; justify-content: center; padding: 0 }
-  header:not(.pinned) ~ .assistant span { display: none }
 }
 @media (max-width: 1050px) {
   .highlights a { padding-inline: 2%; gap: 10px; font-size: .78rem }

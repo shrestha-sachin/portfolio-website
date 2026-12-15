@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, RotateCcw, Smile, Square } from 'lucide-react'
 import { BrandMark, Modal } from './Shared'
+import ChatAnswer from './ChatAnswer'
 import { personalInfo, software, experience, fedHemo, togress } from '../data'
 
 const endpoint =
@@ -62,12 +63,12 @@ function localAnswer(question) {
     return ['You can reach Sachin at ' + personalInfo.email + ' or via LinkedIn.', 'contact']
   if (/hackgb|hackathon|gdg|leadership|community/i.test(question))
     return [
-      'Sachin founded GDG on Campus at UW–Green Bay and led HackGB in October 2026. In 24 hours, 58 hackers submitted 24 projects.',
+      'Sachin founded GDG on Campus at UW–Green Bay and led **HackGB** in October 2026. In 24 hours, **58 hackers** submitted **24 projects**.',
       'hackgb',
     ]
   if (/experience|intern|worked|job|fti|faith|employ/i.test(question))
     return [
-      experience.map((j) => j.role + ' at ' + j.company + ' (' + j.period + ')').join('. ') + '.',
+      experience.map((job) => `- **${job.company}** — ${job.role} (${job.period})`).join('\n'),
       'experience',
     ]
   if (/educat|graduat|school|college|study|university/i.test(question))
@@ -82,7 +83,12 @@ function localAnswer(question) {
     ]
   if (/project|build|built|capstone|vision/i.test(question))
     return [
-      'Sachin co-founded Togress for student clubs. He also worked on XChange, a stock trading simulator, and Connect Well Nepal, an app for booking doctor visits.',
+      [
+        'Sachin co-founded **Togress** to help student clubs track tasks and hand work over to new officers.',
+        '',
+        '- **XChange** lets people practice trading stocks.',
+        '- **Connect Well Nepal** helps patients book doctor visits.',
+      ].join('\n'),
       'projects',
     ]
   return [
@@ -105,7 +111,13 @@ export default function Chatbot() {
   const field = useRef(null)
 
   useEffect(() => {
-    if (open && log.current) log.current.scrollTop = log.current.scrollHeight
+    const list = log.current
+    if (!open || !list) return
+    // Keep the beginning of long answers in view.
+    const last = list.lastElementChild
+    list.scrollTop = last?.classList.contains('reply')
+      ? Math.min(list.scrollHeight, last.offsetTop - 12)
+      : list.scrollHeight
   }, [messages, busy, open])
 
   function stopVoice() {
@@ -198,9 +210,8 @@ export default function Chatbot() {
   }
   return (
     <>
-      <button className="assistant" aria-label="Ask SacAI" onClick={() => setOpen(true)}>
+      <button className="assistant" aria-label="Ask SacAI" title="Ask SacAI" onClick={() => setOpen(true)}>
         <BrandMark assistant />
-        <span>Ask SacAI</span>
       </button>
       {open && (
         <Modal label="Ask SacAI" className="chat" close={close}>
@@ -222,16 +233,18 @@ export default function Chatbot() {
                 ))}
               </div>
             )}
-            {messages.map((m, i) => (
-              <p key={i} className={m.role === 'user' ? 'user' : 'reply'}>
+            {messages.map((m, i) => m.role === 'user' ? (
+              <p key={i} className="user">{m.content}</p>
+            ) : (
+              <div key={i} className="reply">
                 {m.section && <small>Offline · From this portfolio</small>}
-                {m.content}
+                <ChatAnswer content={m.content} />
                 {m.section && (
                   <a className="inline-link" href={'#' + m.section} onClick={close}>
                     Go to {sectionNames[m.section] || m.section}
                   </a>
                 )}
-              </p>
+              </div>
             ))}
             {busy && <p role="status">Thinking…</p>}
           </div>

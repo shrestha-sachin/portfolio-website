@@ -1,20 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1151 1536">
-  <!-- One continuous mask for the entire photograph, including the sky
-       and water. Keep the three rounded corners inside the feather radius. -->
+  <!-- Asymmetric feathered boundary around the entire marina scene. -->
   <defs>
     <filter id="feather" filterUnits="userSpaceOnUse" x="0" y="0" width="1151" height="1536">
-      <feGaussianBlur stdDeviation="64"/>
+      <feGaussianBlur stdDeviation="70"/>
       <feComponentTransfer>
         <feFuncA type="linear" slope="1.015" intercept="-0.015"/>
       </feComponentTransfer>
     </filter>
   </defs>
   <path fill="white" filter="url(#feather)" d="
-    M 461 493
-    C 532 370 655 362 723 506
-    L 985 1080
-    C 1048 1224 979 1300 828 1310
-    L 323 1344
-    C 166 1354 94 1252 160 1108
-    Z"/>
+    M 302 575
+    C 426 538 497 417 689 435
+    C 828 448 951 535 923 714
+    C 887 944 1059 990 956 1187
+    C 859 1371 685 1285 477 1338
+    C 237 1399 105 1280 174 1077
+    C 239 885 94 638 302 575 Z"/>
 </svg>
