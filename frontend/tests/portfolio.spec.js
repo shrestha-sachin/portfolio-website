@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
 const chat = '**/api/chat'
-const forms = 'https://formsubmit.co/**'
+const forms = '**/api/contact'
 
 test.beforeEach(async ({ page }) => {
   // No outgoing messages, subscriptions or tracking in the browser suite.
@@ -164,7 +164,7 @@ test('contact is limited to the form and social profiles', async ({ page }) => {
 
 test('local draft never submits personal information', async ({ page, context }) => {
   const form = page.locator('.contact-form')
-  test.skip(!!(await form.getAttribute('action')), 'Form delivery configured')
+  await expect(form.getByText('Copy message')).toBeVisible()
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await form.getByLabel('Message').fill('Private inquiry')
   await form.getByText('Copy message').click()
@@ -173,14 +173,18 @@ test('local draft never submits personal information', async ({ page, context })
 })
 
 test('form validation, explicit delivery confirmation and errors', async ({ page }) => {
-  test.skip(!(await page.locator('.contact-form').getAttribute('action')), 'Local draft mode')
+
   let success = false
   let submissions = 0
   await page.route(forms, (r) => {
+    if (r.request().method() === 'GET') return r.fulfill({ json: { ready: true } })
+    expect(r.request().postDataJSON()).toEqual({ name: 'Portfolio Test', email: 'reader@example.com', message: 'Test message', website: '' })
     submissions++
-    return r.fulfill({ json: { success: String(success) } })
+    return r.fulfill({ json: { success } })
   })
+  await page.reload()
   const form = page.locator('.contact-form')
+  await expect(form.getByText('Send message')).toBeVisible()
   await form.locator('button').click()
   expect(submissions).toBe(0)
   await form.getByLabel('Name').fill('Portfolio Test')
@@ -190,18 +194,13 @@ test('form validation, explicit delivery confirmation and errors', async ({ page
   expect(submissions).toBe(0)
   await form.getByLabel('Message').fill('Test message')
   await form.locator('button').click()
-  await expect(form.getByRole('status')).toContainText('couldn’t confirm')
+  await expect(form.getByRole('status')).toContainText('could not be confirmed')
   await expect(form.getByLabel('Message')).toHaveValue('Test message')
   success = true
   await form.locator('button').click()
   await expect(form.getByRole('status')).toContainText('submitted')
   await expect(form.getByLabel('Message')).toHaveValue('')
-  await page.locator('.subscribe summary').click()
-  const signup = page.locator('.newsletter')
-  await signup.getByLabel('Email').fill('reader@example.com')
-  await signup.getByText('Subscribe').click()
-  await expect(signup.getByRole('status')).toContainText('request sent')
-  expect(submissions).toBe(3)
+  expect(submissions).toBe(2)
 })
 
 test('the mobile launcher stays low and assistant replies render rich text safely', async ({ page }) => {

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Run in Azure Cloud Shell (Bash). Only deploy the portfolio API.
+set +x
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")"
+host=sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net
+app=$(az webapp list --query "[?defaultHostName=='$host'].name | [0]" -o tsv)
+if [[ -z "$app" || "$app" == None ]]; then
+  echo "Portfolio API not found. Select its Azure subscription and retry." >&2
+  exit 1
+fi
+group=$(az webapp list --query "[?defaultHostName=='$host'].resourceGroup | [0]" -o tsv)
+target=(--resource-group "$group" --name "$app")
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+python3 - "$tmp/api.zip" <<'PY'
+from zipfile import ZipFile, ZIP_DEFLATED
+import sys
+with ZipFile(sys.argv[1], "w", ZIP_DEFLATED) as z:
+    for f in ("package.json", "package-lock.json", "server.js", "contact.js",
+              "frontend/package.json", "frontend/src/data.js",
+              "frontend/src/answers.js", "frontend/src/profile.js"):
+        z.write(f)
+PY
+echo "Updating the portfolio API on $host in $group. This will restart the service."
+echo "Use a dedicated Gmail account. The same mailbox will receive contact requests."
+read -rs -p "Gmail address (hidden): " mailbox
+echo
+read -rs -p "16-character Gmail app password (hidden): " password
+echo
+printf '%s\n%s\n' "$mailbox" "$password" | python3 -c '
+import json, re, sys
+user = input().strip()
+password = input().replace(" ", "")
+if not re.fullmatch(r"[a-zA-Z0-9.]+@gmail\.com", user):
+    sys.exit("Expected a Gmail address. No changes made.")
+if not re.fullmatch("[a-zA-Z]{16}", password):
+    sys.exit("Expected a Gmail app password. No changes made.")
+output = sys.stdout
+json.dump({"CONTACT_GMAIL_USER":user, "CONTACT_GMAIL_APP_PASSWORD":password,
+               "SCM_DO_BUILD_DURING_DEPLOYMENT":"true"}, output)
+' > "$tmp/settings.json"
+unset mailbox password
+az webapp config appsettings set "${target[@]}" --settings "@$tmp/settings.json" --output none --only-show-errors
+rm -f "$tmp/settings.json"
+az webapp deploy "${target[@]}" --type zip --src-path "$tmp/api.zip" --output none --only-show-errors
+for attempt in {1..12}; do
+  if curl --max-time 12 -fsS "https://$host/api/contact" | python3 -c 'import json,sys; sys.exit(json.load(sys.stdin).get("ready") is not True)' 2>/dev/null; then
+    echo "Gmail authentication succeeded. Refresh https://sachinshrestha.com/#contact to use the form."
+    exit 0
+  fi
+  sleep 5
+done
+echo "Delivery not verified. Check deployment status and Gmail app password in Azure App Service." >&2
+exit 1

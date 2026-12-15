@@ -3,12 +3,15 @@ const express = require('express');
 const cors = require('cors');
 const axios = require('axios');
 
+const { contactRouter } = require('./contact');
 const app = express();
+if (process.env.WEBSITE_SITE_NAME) app.set('trust proxy', 1);
 app.use(cors({
   origin: ['https://sachinshrestha.com', 'https://www.sachinshrestha.com', 'http://localhost:3000', 'http://localhost:5173', 'http://127.0.0.1:5173'],
   methods: ['GET', 'POST'],
   allowedHeaders: ['Content-Type']
 }));
+app.use('/api/contact', contactRouter());
 app.use(express.json());
 
 // Public portfolio answers come from the same module used by the website.
@@ -89,6 +92,7 @@ app.get('/', (req, res) => {
     status: 'API is running',
     endpoints: {
       chat: '/api/chat',
+      contact: '/api/contact',
       health: '/health'
     }
   });

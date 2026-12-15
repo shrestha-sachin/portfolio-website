@@ -32,8 +32,12 @@ The website handles known questions locally. For other questions it sends the cu
 
 SacAI directs visitors to the contact form and social profiles. The chat endpoint has no mail or calendar permissions.
 
-For private form delivery, set `VITE_FORMSUBMIT_ID` to the public random submission ID issued by FormSubmit and rebuild. Never put a recipient address, activation URL, or private credential in the frontend. Without a submission ID, the form lets visitors prepare a LinkedIn message locally and does not transmit their input.
+### Contact service
 
-For future actions, keep lookup and execution separate. Start with a visitor-to-Sachin message addressed to a fixed server-side recipient. Preview the recipient, reply address and full body. Only a separate confirmation should submit the exact reviewed draft. Use rate limits, duplicate prevention and server-side credentials. Report success only after the provider accepts the request. Outbound replies on Sachin’s behalf need a separate authenticated owner workflow.
+Run `bash deploy-contact.sh` from the repository in Azure Cloud Shell Bash with the portfolio subscription selected. The script targets only the existing portfolio App Service. It deploys the Express API and shared profile files, restarts the service, and checks Gmail authentication without sending mail. It needs a dedicated Gmail address with two-step verification and an app password. Enter both at the hidden prompts. The script stores them in App Service settings as `CONTACT_GMAIL_USER` and `CONTACT_GMAIL_APP_PASSWORD`. Never commit them or use Vite variables for credentials.
+
+For local tests, run `npm ci && npm test` in the root. No credentials are needed. For local delivery, set the two server variables in a private root `.env` file, run `npm start`, and use `VITE_CONTACT_URL=http://localhost:3000/api/contact` in `frontend/.env.local`.
+
+`GET /api/contact` returns only a readiness flag based on SMTP authentication, cached for one minute. If unavailable, visitors can still copy a draft to LinkedIn. `POST /api/contact` accepts JSON containing name, email, message and an empty website spam trap. The mailbox is fixed on the server. The visitor address is used for replies. Success means SMTP accepted the message. Rate limits (five attempts per client and fifty total per ten minutes) and duplicate suppression (two minutes) apply per API process and reset on restart. Only the contact form sends mail. SacAI cannot submit on a visitor’s behalf.
 
 [Third-party notices](./frontend/THIRD_PARTY_NOTICES.txt)
