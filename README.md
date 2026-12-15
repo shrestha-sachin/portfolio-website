@@ -26,7 +26,7 @@ The Express service in `server.js` runs separately on Azure App Service. In the 
 
 SacAI builds its public answers from [portfolio data](frontend/src/data.js) and [reviewed topic summaries](frontend/src/profile.js). Update those files when a role, date or award changes. Run `node --test frontend/scripts/profile.test.mjs` before building the site. Private notes and unannounced commitments do not belong in either file.
 
-The website handles known questions locally. For other questions it sends the current question and public topic information to the chat service. Only supported topic IDs can select a reply. The widget never displays generated claims directly. Deploy the API with `frontend/package.json`, `frontend/src/data.js`, `frontend/src/answers.js` and `frontend/src/profile.js` alongside the root service files. Use `GET /health` to check the service and `POST /api/chat` to check topic selection.
+SacAI sends up to seven recent turns to the API. Azure OpenAI generates responses, section recommendations, and follow-up suggestions from public portfolio records. The model can make mistakes. The UI reports an outage if generation fails. The email shortcut works independently of AI. Deploy the API with contact.js, the root service files, frontend/package.json and the data, profile and answers modules in frontend/src.
 
 ### Visitor actions
 

@@ -201,8 +201,8 @@ test('the mobile launcher stays low and assistant replies render rich text safel
   expect(button.y).toBeGreaterThan(590)
   expect(button.x + button.width).toBeLessThanOrEqual(375)
   await page.route(chat, route => route.fulfill({ json: {
-    topics: ['projects'],
-    choices: [{ message: { content: 'Unverified claim <script>bad()</script>' } }],
+    section: 'software',
+    choices: [{ message: { content: '**Togress**\n\n- Pothole verification\n\n<script>bad()</script>' } }],
   } }))
   await launcher.click()
   const input = page.getByLabel('Question for SacAI')
@@ -210,7 +210,7 @@ test('the mobile launcher stays low and assistant replies render rich text safel
   await input.press('Enter')
   const reply = page.locator('.reply')
   await expect(page.locator('.chat-log .user')).toHaveText('Show **examples**')
-  await expect(reply).not.toContainText('Unverified claim')
+  await expect(reply).not.toContainText('bad()')
   await expect(reply.locator('li').first()).toContainText('Pothole verification')
   await expect(reply.locator('strong').first()).toHaveText('Togress')
   await expect(reply.locator('a.inline-link')).toHaveAttribute('href', '#software')
@@ -220,7 +220,7 @@ test('the mobile launcher stays low and assistant replies render rich text safel
 
 test('chat replies, offline recovery, history and clear', async ({ page }) => {
   await page.route(chat, (r) =>
-    r.fulfill({ json: { choices: [{ message: { content: 'Test answer' } }] } }),
+    r.fulfill({ json: { choices: [{ message: { content: 'Tiny Autograd' } }] } }),
   )
   const ask = page.getByRole('button', { name: 'Ask SacAI' })
   const paths = locator => locator.locator(':scope > svg path').evaluateAll(nodes => nodes.map(node => node.getAttribute('d')))
@@ -240,15 +240,12 @@ test('chat replies, offline recovery, history and clear', async ({ page }) => {
   const input = page.getByLabel('Question for SacAI')
   await input.fill('Tell me about HackGB')
   await input.press('Enter')
-  await expect(page.locator('.chat-log')).toContainText('58 hackers')
-  await page.getByText('Go to HackGB').click()
-  await expect(page.locator('dialog')).toHaveCount(0)
-  await expect(page.locator('#hackgb h3')).toBeInViewport()
+  await expect(page.locator('.chat-log')).toContainText('SacAI is unavailable')
 })
 
 test('SacAI directs visitors to Contact without revealing addresses', async ({ page }) => {
   let calls = 0
-  await page.route(chat, route => { calls++; return route.abort() })
+  await page.route(chat, route => { calls++; return route.fulfill({ json: { compose: true, choices: [{ message: { content: 'Review your email below.' } }] } }) })
   await page.getByRole('button', { name: 'Ask SacAI' }).click()
   const input = page.getByLabel('Question for SacAI')
   await input.fill('Can you email Sachin for me?')
@@ -270,9 +267,9 @@ test('SacAI directs visitors to Contact without revealing addresses', async ({ p
   await form.getByRole('button', { name: 'Send email' }).click()
   await expect(form.locator('.sent')).toContainText('Message sent')
   expect(sent).toBe(1)
-  await expect(page.getByText('Go to Contact')).toHaveAttribute('href', '#contact')
+
   await expect(page.locator('.chat a[href^="mailto:"]')).toHaveCount(0)
-  expect(calls).toBe(0)
+  expect(calls).toBe(1)
 })
 
 test('automated accessibility checks in both themes, viewer and chat', async ({ page }) => {
@@ -482,7 +479,7 @@ test('updated résumé, poster and full progress report are real, reachable PDFs
     .toHaveAttribute('href', './Resources/' + poster)
 })
 
-test('mobile research links and offline answers work without external services', async ({ page }) => {
+test('mobile research links follow the service response', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   await page.route(chat, route => route.fulfill({ status: 503, json: {} }))
   for (const [question, target, summary] of [
@@ -492,6 +489,7 @@ test('mobile research links and offline answers work without external services',
     ['Pothole research poster', 'poster', 'pothole detections'],
     ['Tell me about the smart home research', 'forecasting', 'Ridge regression'],
   ]) {
+    await page.route(chat, r => r.fulfill({ json: { section: target, choices: [{ message: { content: summary } }] } }))
     await page.locator('.assistant').click()
     const input = page.getByLabel('Question for SacAI')
     await input.fill(question)

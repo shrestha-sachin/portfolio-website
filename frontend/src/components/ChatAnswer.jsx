@@ -16,10 +16,8 @@ const components = {
   h6: AnswerHeading,
   img: ({ alt }) => alt || null,
   table: ({ children }) => <div className="answer-table"><table>{children}</table></div>,
-  a({ href, children }) {
-    if (!href || !/^(https?:\/\/)/i.test(href)) return <>{children}</>
-    return <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-  },
+  a: ({ children }) => <>{children}</>,
+
 }
 
 // Render assistant text only. Never load remote images or interpret HTML in a reply.

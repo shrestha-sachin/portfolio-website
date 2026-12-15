@@ -3,24 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUp, Mic, RotateCcw, Smile, Square } from 'lucide-react'
 import { BrandMark, Modal } from './Shared'
 import ChatAnswer from './ChatAnswer'
-import { answer, lookupRequest, matchTopics, readLookup } from '../answers'
 
 const endpoint =
   import.meta.env.VITE_CHAT_URL ||
   'https://sachin-portfolio-api-bwf4bde4bmaxcefc.eastus-01.azurewebsites.net/api/chat'
-const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?', 'What has he published?', 'Email Sachin']
+const suggestions = ['What did Sachin build?', 'Tell me about HackGB', 'Where has he worked?', 'What has he published?']
 const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
-
-const related = {
-  about: ['What did Sachin build?', 'Where has he worked?'],
-  projects: ['Tell me about Togress', 'What is XChange?', 'What is Anvaya?'],
-  experience: ['What did he do at FTI?', 'What was his IT internship?'],
-  research: ['What is FedHemo?', 'Show the research poster', 'What is UbiFaceTemp?'],
-  fedhemo: ['Show the citation', 'Other research'],
-  leadership: ['Tell me about HackGB', 'GDG on campus', 'NSA at UWGB'],
-  hackgb: ['Show press coverage', 'Tell me about GDG'],
-  unknown: ['About Sachin', 'Research', 'Email Sachin'],
-}
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
@@ -97,39 +85,34 @@ export default function Chatbot() {
     setInput('')
     setEmoji(false)
     field.current?.focus()
-    const previous = messages.at(-1)?.topics || []
-    const compose = /\b(?:e-?mail|mail|contact|reach out|message (?:him|sachin)|send (?:a |him a |sachin a )?message)\b/i.test(question)
-    if (compose) {
-      setMessages([...next, { ...answer(['email']), compose: true }])
-      return
-    }
-    const topics = matchTopics(question, previous)
-    if (topics.length) {
-      setMessages([...next, answer(topics, question, previous)])
-      return
-    }
-
-    // Only unresolved questions need the service. Never replay visitor history
-    // or display generated prose from an older deployment.
     setBusy(true)
     const request = new AbortController()
     pending.current = request
-    const timer = setTimeout(() => request.abort(), 8000)
-    let selected = ['unknown']
+    const timer = setTimeout(() => request.abort(), 30000)
+    let reply
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(lookupRequest(question, previous)),
+        body: JSON.stringify({
+          messages: next.filter(m => m.content && !m.failed && !m.compose).slice(-7)
+            .map(({ role, content }) => ({ role, content })),
+        }),
         signal: request.signal,
       })
-      if (response.ok) selected = readLookup(await response.json())
+      if (!response.ok) throw new Error('Unavailable')
+      const data = await response.json()
+      const content = data.choices?.[0]?.message?.content
+      if (typeof content !== 'string' || !content.trim()) throw new Error('Empty answer')
+      const section = /^[a-z]+$/.test(data.section) && document.getElementById(data.section) ? data.section : null
+      reply = { role: 'assistant', content, section, compose: data.compose === true,
+        suggestions: Array.isArray(data.suggestions) ? data.suggestions : [] }
     } catch {
-      // Unavailable service or unrecognized response. Offer contact instead.
+      reply = { role: 'assistant', failed: true, content: 'SacAI is unavailable. Please try again shortly.' }
     } finally {
       clearTimeout(timer)
       if (pending.current === request) {
-        setMessages([...next, answer(selected, question, previous)])
+        setMessages([...next, reply])
         pending.current = null
         setBusy(false)
       }
@@ -164,26 +147,23 @@ export default function Chatbot() {
                     {q}
                   </button>
                 ))}
+                <button onClick={() => setMessages([{ role: 'assistant', compose: true }])}>Email Sachin</button>
               </div>
             )}
             {messages.map((m, i) => m.role === 'user' ? (
               <p key={i} className="user">{m.content}</p>
             ) : (
               <div key={i} className="reply">
-                {m.compose ? (
-                  <>
-                    <p>Email Sachin directly. Only the fields below are sent.</p>
-                    <ContactForm chat />
-                  </>
-                ) : <ChatAnswer content={m.content} />}
-                {m.sources.map(({ section, title }) => (
-                  <a key={section} className="inline-link" href={'#' + section} onClick={close}>
-                    Go to {title}
+                {m.content && <ChatAnswer content={m.content} />}
+                {m.compose && <ContactForm chat />}
+                {m.section && (
+                  <a className="inline-link" href={'#' + m.section} onClick={close}>
+                    View {m.section}
                   </a>
-                ))}
-                {i === messages.length - 1 && related[m.topics[0]] && (
+                )}
+                {i === messages.length - 1 && !m.compose && m.suggestions?.length > 0 && (
                   <div className="suggestions">
-                    {related[m.topics[0]].map(q => (
+                    {m.suggestions.map(q => (
                       <button key={q} onClick={() => send(q)}>{q}</button>
                     ))}
                   </div>
@@ -254,7 +234,7 @@ export default function Chatbot() {
                 <ArrowUp size={20} />
               </button>
             </div>
-            <p>Unmatched questions may go to AI. Keep private details out.</p>
+            <p>Recent messages go to AI. Keep private details out.</p>
           </form>
         </Modal>
       )}
