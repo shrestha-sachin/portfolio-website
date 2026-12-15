@@ -24,6 +24,11 @@ with ZipFile(sys.argv[1], "w", ZIP_DEFLATED) as z:
         z.write(f)
 PY
 echo "Updating the portfolio API on $host in $group. This will restart the service."
+if [[ ${1:-} == --retry ]]; then
+  count=$(az webapp config appsettings list "${target[@]}" --query "length([?name=='CONTACT_GMAIL_USER' || name=='CONTACT_GMAIL_APP_PASSWORD'])" -o tsv)
+  [[ "$count" == 2 ]] || { echo "Missing mail settings. Run setup without --retry."; exit 1; }
+  echo "Reusing existing Azure mail settings."
+else
 echo "Use a dedicated Gmail account. The same mailbox will receive contact requests."
 read -rs -p "Gmail address (hidden): " mailbox
 echo
@@ -44,8 +49,29 @@ json.dump({"CONTACT_GMAIL_USER":user, "CONTACT_GMAIL_APP_PASSWORD":password,
 unset mailbox password
 az webapp config appsettings set "${target[@]}" --settings "@$tmp/settings.json" --output none --only-show-errors
 rm -f "$tmp/settings.json"
+fi
+
+# Kudu's ZIP repository accepts master but may inherit main from Git deployment.
+settings=(az webapp config appsettings)
+branch=$("${settings[@]}" list "${target[@]}" --query "[?name=='DEPLOYMENT_BRANCH'].value | [0]" -o tsv)
+restore() {
+  rm -rf "$tmp"
+  if [[ -z "$branch" || "$branch" == None ]]; then
+    "${settings[@]}" delete "${target[@]}" --setting-names DEPLOYMENT_BRANCH -o none
+  else
+    "${settings[@]}" set "${target[@]}" --settings "DEPLOYMENT_BRANCH=$branch" -o none
+  fi
+}
+if [[ "$branch" != master ]]; then
+  trap restore EXIT
+  "${settings[@]}" set "${target[@]}" --settings DEPLOYMENT_BRANCH=master -o none
+fi
 az webapp deploy "${target[@]}" --type zip --src-path "$tmp/api.zip" --output none --only-show-errors
-for attempt in {1..12}; do
+if [[ "$branch" != master ]]; then
+  restore
+  trap - EXIT
+fi
+for attempt in {1..24}; do
   if curl --max-time 12 -fsS "https://$host/api/contact" | python3 -c 'import json,sys; sys.exit(json.load(sys.stdin).get("ready") is not True)' 2>/dev/null; then
     echo "Gmail authentication succeeded. Refresh https://sachinshrestha.com/#contact to use the form."
     exit 0
