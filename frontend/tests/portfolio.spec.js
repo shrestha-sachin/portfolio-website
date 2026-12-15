@@ -156,6 +156,16 @@ test('mobile navigation, deep links and horizontal overflow', async ({ page }) =
   }
 })
 
+test('contact details are available through actions only', async ({ page }) => {
+  const contact = page.locator('#contact')
+  const email = await contact.getByRole('link', { name: 'Email me', exact: true }).getAttribute('href')
+  const phone = await contact.getByRole('link', { name: 'Call me' }).getAttribute('href')
+  expect(email).toMatch(/^mailto:.+@/)
+  expect(phone).toMatch(/^tel:.+$/)
+  await expect(contact).not.toContainText(email.slice(7))
+  await expect(contact).not.toContainText(phone.slice(4))
+})
+
 test('form validation, explicit delivery confirmation, errors and copying the email', async ({
   page,
   context,

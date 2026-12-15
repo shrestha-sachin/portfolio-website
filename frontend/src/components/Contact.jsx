@@ -113,7 +113,7 @@ export default function Contact() {
       await navigator.clipboard.writeText(personalInfo.email)
       setCopied('Copied')
     } catch {
-      setCopied('Select the address to copy it manually.')
+      setCopied('Unable to copy. Select “Email me” to open your email app.')
     }
     setTimeout(() => setCopied(''), 3500)
   }
@@ -130,7 +130,7 @@ export default function Contact() {
             </p>
             <div className="email">
               <Mail size={20} />
-              <a href={'mailto:' + personalInfo.email}>{personalInfo.email}</a>
+              <a href={'mailto:' + personalInfo.email}>Email me</a>
               <button
                 className="icon-button"
                 aria-label="Copy email address"
@@ -144,7 +144,7 @@ export default function Contact() {
               {copied}
             </div>
             <a className="text-link phone" href={'tel:' + personalInfo.phone}>
-              {personalInfo.phone} <ArrowUpRight size={16} />
+              Call me <ArrowUpRight size={16} />
             </a>
             <Socials all />
             <details className="subscribe">
