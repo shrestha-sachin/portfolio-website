@@ -29,24 +29,27 @@ if [[ ${1:-} == --retry ]]; then
   [[ "$count" == 2 ]] || { echo "Missing mail settings. Run setup without --retry."; exit 1; }
   echo "Reusing existing Azure mail settings."
 else
-echo "Use a dedicated Gmail account. The same mailbox will receive contact requests."
-read -rs -p "Gmail address (hidden): " mailbox
+echo "Use a separate Gmail account to send Portfolio notifications."
+read -rs -p "Sending Gmail address (hidden): " mailbox
 echo
 read -rs -p "16-character Gmail app password (hidden): " password
 echo
-printf '%s\n%s\n' "$mailbox" "$password" | python3 -c '
+read -rs -p "Receiving Gmail address (hidden, Enter for same mailbox): " recipient
+echo
+printf '%s\n%s\n%s\n' "$mailbox" "$password" "$recipient"  | python3 -c '
 import json, re, sys
 user = input().strip()
 password = input().replace(" ", "")
-if not re.fullmatch(r"[a-zA-Z0-9.]+@gmail\.com", user):
+recipient = input().strip() or user
+if not all(re.fullmatch(r"[a-zA-Z0-9.]+@gmail\.com", x) for x in (user, recipient)):
     sys.exit("Expected a Gmail address. No changes made.")
 if not re.fullmatch("[a-zA-Z]{16}", password):
     sys.exit("Expected a Gmail app password. No changes made.")
 output = sys.stdout
-json.dump({"CONTACT_GMAIL_USER":user, "CONTACT_GMAIL_APP_PASSWORD":password,
+json.dump({"CONTACT_RECIPIENT":recipient, "CONTACT_GMAIL_USER":user, "CONTACT_GMAIL_APP_PASSWORD":password,
                "SCM_DO_BUILD_DURING_DEPLOYMENT":"true"}, output)
 ' > "$tmp/settings.json"
-unset mailbox password
+unset mailbox password recipient
 az webapp config appsettings set "${target[@]}" --settings "@$tmp/settings.json" --output none --only-show-errors
 rm -f "$tmp/settings.json"
 fi

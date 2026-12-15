@@ -17,13 +17,13 @@ function gmail(env = process.env) {
   })
 }
 
-function contactRouter({ user = process.env.CONTACT_GMAIL_USER, mail = gmail(), now = Date.now } = {}) {
+function contactRouter({ user = process.env.CONTACT_GMAIL_USER, recipient = process.env.CONTACT_RECIPIENT || user, mail = gmail(), now = Date.now } = {}) {
   const router = express.Router()
   // Verify credentials without sending a message. Share concurrent checks.
   let checkedUntil = 0
   let verification
   function available() {
-    if (!mail || !validEmail(user)) return false
+    if (!mail || !validEmail(user) || !validEmail(recipient)) return false
     if (now() >= checkedUntil) {
       checkedUntil = now() + 60000
       verification = Promise.resolve().then(() => mail.verify()).then(() => true, () => false)
@@ -76,12 +76,12 @@ function contactRouter({ user = process.env.CONTACT_GMAIL_USER, mail = gmail(), 
     recent.set(hash, time + 120000)
     try {
       const result = await mail.sendMail({
-        from: user, to: user, replyTo: email,
+        from: { name: 'Portfolio', address: user }, to: recipient, replyTo: email,
         subject: '[Portfolio] ' + subject,
         text: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
         disableFileAccess: true, disableUrlAccess: true,
       })
-      if (!result.accepted?.includes(user)) throw new Error('Not accepted')
+      if (!result.accepted?.includes(recipient)) throw new Error('Not accepted')
       return res.json({ success: true })
     } catch {
       checkedUntil = 0

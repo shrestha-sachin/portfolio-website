@@ -6,9 +6,9 @@ const { contactRouter, gmail } = require('./contact')
 const user = 'owner@example.org'
 const valid = { name: 'Test Visitor', email: 'test+work@example.net', subject: 'Collaboration', message: 'Question about research', website: '' }
 
-async function start(t, sendMail, now, verify = async () => true) {
+async function start(t, sendMail, now, verify = async () => true, recipient = user) {
   const app = express()
-  app.use('/api/contact', contactRouter({ user, mail: sendMail ? { sendMail, verify } : null, now }))
+  app.use('/api/contact', contactRouter({ user, recipient, mail: sendMail ? { sendMail, verify } : null, now }))
   const server = app.listen(0, '127.0.0.1')
   await once(server, 'listening')
   t.after(() => server.close())
@@ -35,7 +35,7 @@ test('only server controls sender and recipient, accepted mail returns no privat
   assert.deepEqual(await (await request()).json(), { ready: true, subject: true })
   assert.deepEqual(await (await request(valid)).json(), { success: true })
   assert.equal(mail.subject, '[Portfolio] Collaboration')
-  assert.equal(mail.from, user)
+  assert.deepEqual(mail.from, { name: 'Portfolio', address: user })
   assert.equal(mail.to, user)
   assert.equal(mail.replyTo, valid.email)
   assert.ok(mail.text.includes(valid.message))
@@ -91,4 +91,17 @@ test('failed SMTP authentication keeps the fallback active and retries after cac
   assert.equal(checks, 1)
   time = 60001
   assert.deepEqual(await (await request()).json(), { ready: true, subject: true })
+})
+
+test('Portfolio sends to a separate private inbox and replies go to the visitor', async t => {
+  const inbox = 'inbox@example.org'
+  let mail
+  const request = await start(t, payload => {
+    mail = payload
+    return { accepted: [inbox] }
+  }, undefined, undefined, inbox)
+  assert.equal((await request(valid)).status, 200)
+  assert.deepEqual(mail.from, { name: 'Portfolio', address: user })
+  assert.equal(mail.to, inbox)
+  assert.equal(mail.replyTo, valid.email)
 })
