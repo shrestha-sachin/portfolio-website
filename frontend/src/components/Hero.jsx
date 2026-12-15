@@ -35,7 +35,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="portrait-slot">
-          <div className="scenery" style={{ '--portrait': `url("${new URL(portrait, document.baseURI)}")` }}>
+          <div className="scenery">
             <img src={portrait} width="1151" height="1536" fetchPriority="high"
               alt="Sachin Shrestha smiling in sunglasses and a blue polo at the marina" />
           </div>

@@ -100,7 +100,7 @@ nav a[aria-current]::after, nav a:hover::after { transform: translateX(-50%) }
 .talk:hover { color: var(--accent); border-color: currentColor }
 nav a:last-child, .icon-button.menu { display: none }
 
-/* The marina photo is shared by the defocused backdrop and the sharp portrait. */
+/* Homepage */
 #home {
   --paper: 8 15 25;
   overflow: hidden;
@@ -130,35 +130,24 @@ nav a:last-child, .icon-button.menu { display: none }
   position: absolute;
   top: 50%;
   left: 50%;
-  translate: -50% -50%;
+  /* Center the visible portion of the photograph below the open sky. */
+  translate: -50% -64%;
   width: min(116%, 100cqh, 750px);
-  aspect-ratio: 1151/1024;
+  aspect-ratio: 1151/1536;
+  mask: url('./media/marina-focus.svg') center / 100% 100% no-repeat;
 }
-/* Keep the light from the marina on the right. Fade it to the page
-   color independently of the sharp foreground, with no enclosing frame. */
-.scenery::before {
+/* Ease the bright sky into the dark page without tracing the hairline.
+   The center of the photograph retains its original color. */
+.scenery::after {
   content: "";
   position: absolute;
-  inset: -12% -36% -5% -45%;
-  background: var(--portrait) center 62% / cover;
-  filter: blur(56px) saturate(.75);
-  opacity: .17;
-  mask-image:
-    linear-gradient(to left, transparent, #000d 12%, black 24%, #000e 37%, #0008 58%, #0002 80%, transparent),
-    linear-gradient(to bottom, transparent, #0003 13%, #000d 36%, black 54%, #0009 75%, transparent 96%);
-  mask-composite: intersect;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(var(--paper) / .86) 24%, rgb(var(--paper) / .48) 36%, transparent 47%),
+    linear-gradient(to right, rgb(var(--paper) / .84), transparent 39%, transparent 62%, rgb(var(--paper) / .54)),
+    linear-gradient(to top, var(--bg) 4%, transparent 31%);
 }
-[data-theme=light] .scenery::before { opacity: .52 }
-.scenery img {
-  position: absolute;
-  inset: auto 0 0;
-  mask-image:
-    url('./media/marina-focus.svg'),
-    linear-gradient(to left, black 62%, #000e 70%, #0008 79%, transparent 91%);
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  mask-composite: intersect;
-}
+[data-theme=light] .scenery::after { opacity: .28 }
 .hero-text .eyebrow { font-size: .76rem }
 .hero-text .eyebrow::before { width: 28px }
 h1 {
@@ -258,7 +247,6 @@ h1 {
   .role { font-size: clamp(.85rem, 4.18vw, 1.24rem) }
   .hero-text .actions { margin-block: 24px 13px }
   #home .button { padding-inline: 17px; min-height: 45px; font-size: .86rem }
-  .scenery::before { filter: blur(32px) saturate(.75) }
   #home .hero-links { color: var(--ink) }
 }
 @media (max-width: 575px) {

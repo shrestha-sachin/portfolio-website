@@ -270,7 +270,7 @@ test('mobile dialogs, résumé visibility and portrait layouts', async ({ page }
   }
 })
 
-test('the introduction keeps Sachin sharp over a blurred marina in both themes', async ({ page }) => {
+test('the homepage blends the full marina photo at its outer edges in both themes', async ({ page }) => {
   const hero = page.locator('#home')
   for (const theme of ['dark', 'light']) {
     await expect(page.locator('html')).toHaveCSS('color-scheme', theme)
@@ -281,17 +281,15 @@ test('the introduction keeps Sachin sharp over a blurred marina in both themes',
     await expect(photo).toHaveAttribute('src', './Resources/Images/Stories/sachin-marina.webp')
     await photo.evaluate(image => image.decode())
     await expect(photo).toHaveCSS('filter', 'none')
-    await expect(photo).toHaveCSS('mask-image', /url\(/)
-    await expect(hero.locator('.portrait-slot')).toHaveCSS('filter', 'none')
-    const backdrop = await photo.evaluate(image => {
-      const style = getComputedStyle(image.parentElement, '::before')
-      return { sameImage: style.backgroundImage.includes(image.src), blur: style.filter, mask: style.maskImage }
+    await expect(photo).toHaveCSS('mask-image', 'none')
+    const frame = hero.locator('.scenery')
+    await expect(frame).toHaveCSS('mask-image', /url\(/)
+    const shading = await frame.evaluate(element => {
+      const style = getComputedStyle(element, '::after')
+      return { opacity: style.opacity, gradient: style.backgroundImage }
     })
-    expect(backdrop.sameImage).toBe(true)
-    expect(backdrop.blur).toContain('blur(')
-    expect(backdrop.mask).toContain('linear-gradient')
-    expect(backdrop.mask).not.toContain('radial-gradient')
-    await expect(photo).toHaveCSS('mask-image', /linear-gradient/)
+    expect(shading.gradient).toContain('linear-gradient')
+    expect(shading.opacity).toBe(theme === 'dark' ? '1' : '0.28')
     await expect(hero.locator('button')).toHaveCount(0)
     await page.locator('.nav-actions button').click()
   }
