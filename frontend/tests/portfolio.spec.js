@@ -454,7 +454,8 @@ test('updated résumé, poster and full progress report are real, reachable PDFs
   const resume = 'Resume/Resume_Sachin_AI.pdf'
   for (const [selector, path] of [
     ['#home a[download]', resume],
-    ['#poster .button', poster],
+    ['#poster .button.secondary', poster],
+    ['#poster .button.primary', 'Research/Capstone_Final_Report.pdf'],
     ['#forecasting a', report],
   ]) {
     const link = page.locator(selector)

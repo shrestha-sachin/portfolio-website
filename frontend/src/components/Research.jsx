@@ -98,12 +98,19 @@ function ResearchPoster() {
         <h3 id="poster-title">{poster.title}</h3>
         <Byline authors={poster.authors} />
         <p className="paper-summary">
-          This study combines YOLO11 object detection with BoT-SORT tracking to identify
+          The poster describes how we combined YOLO11 object detection with BoT-SORT tracking to identify
           individual potholes across consecutive video frames and prevent duplicate counts.
-          Planned work includes evaluating MobileNetV3-Small to distinguish potholes from
-          shadows and pavement repairs.
+        </p>
+        <p className="paper-summary">
+          For my individual capstone, I extended this work by testing MobileNetV3-Small and
+          a Vision Transformer to distinguish potholes from shadows and pavement repairs.
+          On 113 held-out images, the transformer removed 10.2% of false positives while
+          retaining 96.43% of correct detections.
         </p>
         <div className="paper-actions">
+          <External className="button primary" href={poster.report}>
+            Final report (PDF) <ArrowUpRight size={17} />
+          </External>
           <External className="button secondary" href={poster.pdf}>
             View poster (PDF) <ArrowUpRight size={17} />
           </External>

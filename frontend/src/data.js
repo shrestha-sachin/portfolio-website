@@ -137,6 +137,7 @@ export const poster = {
   authors: ['Sachin Shrestha', 'Iftekhar Anam', 'Nafi Us Sabbir Sabith'],
   pdf: './Resources/Research/Pothole-Detection-Poster.pdf',
   preview: preview('pothole-poster'),
+  report: './Resources/Research/Capstone_Final_Report.pdf',
 }
 
 export const forecastingReport = './Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf'
@@ -155,7 +156,7 @@ export const software = [
       'For my capstone, I built a system that tracks potential potholes in smartphone and dashcam video and checks each detection with a second model. Across 113 held-out road images, a Vision Transformer filtered out 10.2% of YOLO11n’s false positives and retained 96.43% of its correct detections. The system still missed many potholes.',
     tags: ['YOLO', 'BoT-SORT', 'MobileNetV3', 'Python'],
     repo: gh + 'pothole-verification',
-    report: './Resources/Research/Capstone_Final_Report.pdf',
+    report: poster.report,
     more: ['View poster (PDF)', poster.pdf],
   },
   {

@@ -8,7 +8,7 @@ export const profile = {
   about: { name: personalInfo.name, location: personalInfo.address, hometown: 'Damauli, Nepal', interests: ['hiking', 'pencil portraiture'] },
   education, skills, experience, software, leadership, awards, coverage,
   research: { publications },
-  poster: { ...poster, method: 'YOLO11 and BoT-SORT for tracking repeated detections. MobileNetV3-Small verification was planned at poster publication.' },
+  poster: { ...poster, method: 'YOLO11 and BoT-SORT for tracking repeated detections. Same project as Pothole verification. Sachin individually completed the final capstone report evaluating MobileNetV3-Small and a Vision Transformer. The three authors are credited on the poster.' },
   forecasting: { report: forecastingReport, type: 'Course progress report', target: 'Appliance electricity use one hour ahead', bestRMSE: 'Ridge regression, 80.90 Wh', bestMAE: 'Persistence baseline, 46.37 Wh' },
   ubifacetemp: { project: 'UbiFaceTemp', study: 'Paired facial video and thermometer readings on Android and iOS. Simulated estimates.', repo: 'https://github.com/shrestha-sachin/UbiFaceTemp' },
   hackgb: { role: hackGB, dates: 'October 17–18, 2026', durationHours: 24, hackers: 58, projects: 24, totalAttendance: '100+' },
