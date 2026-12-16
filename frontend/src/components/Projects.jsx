@@ -105,6 +105,11 @@ function Viewer({ items, index, setIndex }) {
                 <Github size={17} /> Source code
               </External>
             )}
+            {item.report && (
+              <External href={item.report} className="button secondary">
+                Final report (PDF) <ArrowUpRight size={17} />
+              </External>
+            )}
             {item.more && (
               <External href={item.more[1]} className="button secondary">
                 {item.more[0]} <ArrowUpRight size={17} />

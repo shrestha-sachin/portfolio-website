@@ -152,9 +152,10 @@ export const software = [
     alt: 'Four road frames with pothole detections from my research poster',
     summary: 'Reducing false pothole reports through visual verification of road video.',
     description:
-      'Evaluating pothole detection models on smartphone and dashcam footage from Green Bay and comparing performance across public road datasets. The study examines false positives caused by shadows, pavement repairs, and manhole covers.',
+      'For my capstone, I built a system that tracks potential potholes in smartphone and dashcam video and checks each detection with a second model. Across 113 held-out road images, a Vision Transformer filtered out 10.2% of YOLO11n’s false positives and retained 96.43% of its correct detections. The system still missed many potholes.',
     tags: ['YOLO', 'BoT-SORT', 'MobileNetV3', 'Python'],
     repo: gh + 'pothole-verification',
+    report: './Resources/Research/Capstone_Final_Report.pdf',
     more: ['View poster (PDF)', poster.pdf],
   },
   {
