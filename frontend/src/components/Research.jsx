@@ -95,7 +95,8 @@ function ResearchPoster() {
         </External>
       </div>
       <div className="paper-body">
-        <h3 id="poster-title">{poster.title}</h3>
+        <h3 id="poster-title">{poster.reportTitle}</h3>
+        <p>Research poster · <em>{poster.title}</em></p>
         <Byline authors={poster.authors} />
         <p className="paper-summary">
           The poster describes how we combined YOLO11 object detection with BoT-SORT tracking to identify

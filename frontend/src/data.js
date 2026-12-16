@@ -133,6 +133,7 @@ export const fedHemo = {
 export const publications = [fedHemo]
 
 export const poster = {
+  reportTitle: 'Reducing False Pothole Reports from Smartphone and Dashcam Video via Visual Verification',
   title: 'Enhancing Pothole Detection Accuracy Using Road Video Analysis',
   authors: ['Sachin Shrestha', 'Iftekhar Anam', 'Nafi Us Sabbir Sabith'],
   pdf: './Resources/Research/Pothole-Detection-Poster.pdf',
