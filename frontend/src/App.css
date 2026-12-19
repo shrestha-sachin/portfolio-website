@@ -68,35 +68,38 @@ details[open] summary .plus { transform: rotate(45deg) }
 .project:hover .preview img { transform: scale(1.04) }
 .preview.nepal { background: #f8fafc }
 .preview.nepal img { object-fit: contain; padding: 4% }
-.type-cover, .viewer-content .type-cover {
-  background: radial-gradient(ellipse at 50% 38%, #24445e, #10263b 78%);
-  container-type: inline-size;
+.type-cover {
+  container-type: size;
+  background: #fff9f3;
+  box-shadow: inset 0 0 0 1px #101e2d14;
 }
+.type-cover:is(.mark-campus, .mark-nepal, .mark-anvaya, .mark-hackgb) { background: #fff }
+.type-cover.mark-forge { background: #0d1117 }
+.type-cover.mark-exchange { background: #101e2d }
 .project-mark {
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
+  transition: transform .35s ease;
+}
+.project-mark > :is(svg,img) {
   position: absolute;
-  width: min(32cqw, 164px);
-  aspect-ratio: 1;
-  background: white;
-  color: #112c43;
-  border-radius: 24%;
-  box-shadow: 0 14px 28px #07192845, inset 0 -3px 0 #10263b10;
-  transition: transform .35s;
+  width: 78%;
+  height: 62%;
+  object-fit: contain;
 }
-.project-mark > svg { width: 54%; height: 54%; fill: #ff905238 }
-.project-mark > img { position: absolute; width: 74%; height: 74%; object-fit: contain }
-.mark-nepal img, .mark-forge img { width: 100%; height: 100%; border-radius: inherit }
-.mark-forge .project-mark { background: #0d1117 }
-:is(.mark-campus,.mark-anvaya,.mark-exchange) .project-mark {
-  width: min(72cqw, 370px);
-  aspect-ratio: 2.25;
-  border-radius: 10% / 22.5%;
+.mark-nepal .project-mark img { width: 108%; height: 108% }
+.mark-forge .project-mark img { width: 74%; height: 100% }
+.exchange-wordmark {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font: 700 min(16cqw, 36cqh)/1 var(--heading);
+  letter-spacing: -.055em;
 }
-.mark-campus img { width: 85% }
-.exchange-wordmark { display: flex; align-items: center; color: #101419; font: 700 min(11cqw,56px)/1 var(--heading); letter-spacing: -.055em }
 .exchange-wordmark svg { width: 1.02em; height: 1.02em }
-.project:is(:hover, :focus-visible) .project-mark { transform: translateY(-4px) scale(1.03) }
+.project:is(:hover, :focus-visible) .project-mark { transform: scale(1.045) }
 .card-caption strong svg { flex-shrink: 0 }
 .video-cover { aspect-ratio: 16/9; background: #101822 }
 .video-cover svg {

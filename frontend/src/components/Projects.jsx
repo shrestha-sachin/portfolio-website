@@ -7,13 +7,13 @@ import {
   Github,
   Play,
   Expand,
-  CloudSun, Palette, Map, ScanLine, Activity, Cylinder, SquareTerminal, GitBranch,
 } from 'lucide-react'
 import { software, sketches, videos, graphics } from '../data'
 import { External, Modal, SectionHeading } from './Shared'
 import { Tags } from './Skills'
 import Videos from './Videos'
 import Research from './Research'
+import ProjectIllustration from './ProjectIllustration'
 
 const categories = {
   Featured: software.slice(0, 3),
@@ -22,11 +22,6 @@ const categories = {
   Design: graphics,
   Sketches: sketches,
   Videos: videos,
-}
-
-const icons = {
-  road: ScanLine, weather: CloudSun, paint: Palette, pravah: Map,
-  pulse: Activity, tanks: Cylinder, terminal: SquareTerminal, autograd: GitBranch,
 }
 
 const marks = {
@@ -42,7 +37,6 @@ function projectTitle(item) {
 }
 
 function ProjectCover({ style }) {
-  const Icon = icons[style]
   return (
     <span className={'type-cover mark-' + style} aria-hidden="true">
       <span className="project-mark">
@@ -56,7 +50,7 @@ function ProjectCover({ style }) {
         ) : marks[style] ? (
           <img src={'./Resources/Images/Stories/' + marks[style]} alt="" loading="lazy" />
         ) : (
-          <Icon strokeWidth={1.65} />
+          <ProjectIllustration style={style} />
         )}
       </span>
     </span>
