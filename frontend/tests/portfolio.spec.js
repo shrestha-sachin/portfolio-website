@@ -356,7 +356,7 @@ test('published research, citation, gallery shortcut and software link', async (
   await expect(research).toBeInViewport()
   await expect(research.locator('article')).toHaveCount(1)
   await expect(research.locator('.byline strong')).toHaveText('Sachin Shrestha')
-  await expect(research.getByText('Read on IEEE Xplore')).toHaveAttribute('href', url)
+  await expect(research.getByRole('link', { name: /IEEE Xplore/ })).toHaveAttribute('href', url)
   await expect(research.locator('.doi')).toHaveAttribute('href', 'https://doi.org/' + doi)
   const data = JSON.parse(await research.locator('script').textContent())
   expect(data.author).toHaveLength(8)
@@ -542,8 +542,8 @@ test('original project covers and football sketch credits', async ({ page }) => 
   await page.locator('#software').click()
   await expect(page.locator('.project .type-cover')).toHaveCount(14)
   await page.locator('#hackathons').click()
-  for (const name of ['HackGB 2026 — Official website', 'HackPrinceton — XChange',
-    'HackIllinois — CampusCoin', 'NexHacks — PulseForge', 'CIQ Local AI Hackathon — PRAVAH']) {
+  for (const name of ['Official website — HackGB 2026', 'XChange — HackPrinceton',
+    'CampusCoin — HackIllinois', 'PulseForge — NexHacks', 'PRAVAH — CIQ Local AI Hackathon']) {
     await expect(page.locator('.project strong').filter({ hasText: name })).toHaveCount(1)
   }
   await page.locator('#sketches').click()

@@ -47,7 +47,7 @@ function Publication({ paper }) {
         <p className="paper-summary">{paper.summary}</p>
         <div className="paper-actions">
           <External className="button primary" href={paper.url}>
-            Read on IEEE Xplore <ArrowUpRight size={17} />
+            <span><span className="pdf-label">Read on </span>IEEE Xplore</span> <ArrowUpRight size={17} />
           </External>
           <button type="button" onClick={copyCitation}>
             {status === 'copied' ? <Check size={16} /> : <Copy size={16} />}
@@ -110,10 +110,10 @@ function ResearchPoster() {
         </p>
         <div className="paper-actions">
           <External className="button primary" href={poster.report}>
-            Final report (PDF) <ArrowUpRight size={17} />
+            <span>Final report<span className="pdf-label"> (PDF)</span></span> <ArrowUpRight size={17} />
           </External>
           <External className="button secondary" href={poster.pdf}>
-            View poster (PDF) <ArrowUpRight size={17} />
+            <span>View poster<span className="pdf-label"> (PDF)</span></span> <ArrowUpRight size={17} />
           </External>
         </div>
       </div>

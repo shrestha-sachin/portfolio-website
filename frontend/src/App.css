@@ -69,15 +69,34 @@ details[open] summary .plus { transform: rotate(45deg) }
 .preview.nepal { background: #f8fafc }
 .preview.nepal img { object-fit: contain; padding: 4% }
 .type-cover, .viewer-content .type-cover {
-  color: #edf5ff;
-  background-color: #10263b;
-  background-image: linear-gradient(#91b6df0b 1px, transparent 1px),
-    linear-gradient(90deg, #91b6df0b 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: center;
+  background: radial-gradient(ellipse at 50% 38%, #24445e, #10263b 78%);
+  container-type: inline-size;
 }
-.type-cover > svg { width: 96%; height: 96%; position: absolute; transition: transform .35s }
-.project:is(:hover, :focus-visible) .type-cover > svg { transform: translateY(-4px) }
+.project-mark {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  width: min(32cqw, 164px);
+  aspect-ratio: 1;
+  background: white;
+  color: #112c43;
+  border-radius: 24%;
+  box-shadow: 0 14px 28px #07192845, inset 0 -3px 0 #10263b10;
+  transition: transform .35s;
+}
+.project-mark > svg { width: 54%; height: 54%; fill: #ff905238 }
+.project-mark > img { position: absolute; width: 74%; height: 74%; object-fit: contain }
+.mark-nepal img, .mark-forge img { width: 100%; height: 100%; border-radius: inherit }
+.mark-forge .project-mark { background: #0d1117 }
+:is(.mark-campus,.mark-anvaya,.mark-exchange) .project-mark {
+  width: min(72cqw, 370px);
+  aspect-ratio: 2.25;
+  border-radius: 10% / 22.5%;
+}
+.mark-campus img { width: 85% }
+.exchange-wordmark { display: flex; align-items: center; color: #101419; font: 700 min(11cqw,56px)/1 var(--heading); letter-spacing: -.055em }
+.exchange-wordmark svg { width: 1.02em; height: 1.02em }
+.project:is(:hover, :focus-visible) .project-mark { transform: translateY(-4px) scale(1.03) }
 .card-caption strong svg { flex-shrink: 0 }
 .video-cover { aspect-ratio: 16/9; background: #101822 }
 .video-cover svg {
@@ -418,3 +437,26 @@ nav a { white-space: nowrap }
 .chat-log .contact-form label { gap: 3px }
 .chat-log .contact-form input, .chat-log .contact-form textarea { padding: 8px 10px }
 .chat-log .contact-form textarea { min-height: 80px }
+
+@media (max-width: 600px) {
+  .paper-actions, .details-copy .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .paper-actions .doi, .details-copy .actions > :only-child,
+  .report-actions > :first-child { grid-column: 1 / -1 }
+  .paper-actions :is(.button,button), .details-copy .actions .button {
+    min-width: 0;
+    padding-inline: 3px;
+    min-height: 46px;
+    font-size: clamp(.75rem, 3.45vw, .86rem);
+    gap: 4px;
+    justify-content: center;
+    text-align: center;
+  }
+  .pdf-label { display: none }
+}
+@media (max-width: 380px) {
+  .paper-actions svg, .details-copy .actions svg { display: none }
+}

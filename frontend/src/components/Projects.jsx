@@ -7,14 +7,7 @@ import {
   Github,
   Play,
   Expand,
-  CloudSun,
-  Palette,
-  PanelsTopLeft, Map, Waves, CodeXml, GraduationCap, Coins, ChartCandlestick,
-  MessageCircle, ChartNoAxesCombined, ScanLine, Stethoscope, CalendarDays,
-  Sprout, Store, LockKeyhole, Network, Sun, Brush, Gauge, GitBranch, Sigma,
-  Activity,
-  Cylinder,
-  SquareTerminal,
+  CloudSun, Palette, Map, ScanLine, Activity, Cylinder, SquareTerminal, GitBranch,
 } from 'lucide-react'
 import { software, sketches, videos, graphics } from '../data'
 import { External, Modal, SectionHeading } from './Shared'
@@ -31,48 +24,41 @@ const categories = {
   Videos: videos,
 }
 
-const covers = {
-  exchange: [ChartCandlestick, MessageCircle],
-  campus: [GraduationCap, Coins],
-  forge: [ChartNoAxesCombined, ScanLine],
-  nepal: [Stethoscope, CalendarDays],
-  anvaya: [Store, Sprout],
-  weather: [CloudSun, Sun],
-  paint: [Palette, Brush],
-  hackgb: [PanelsTopLeft, CodeXml],
-  pravah: [Map, Waves],
-  pulse: [Activity, Network],
-  tanks: [Cylinder, Gauge],
-  terminal: [SquareTerminal, LockKeyhole],
-  autograd: [GitBranch, Sigma],
+const icons = {
+  road: ScanLine, weather: CloudSun, paint: Palette, pravah: Map,
+  pulse: Activity, tanks: Cylinder, terminal: SquareTerminal, autograd: GitBranch,
+}
+
+const marks = {
+  campus: 'campuscoin.svg',
+  forge: 'pulseforge.svg',
+  hackgb: 'hackgb-mark.png',
+  nepal: 'connect-well.png',
+  anvaya: 'anvaya.png',
 }
 
 function projectTitle(item) {
-  return item.event ? item.event + ' — ' + item.title : item.title
+  return item.event ? item.title + ' — ' + item.event : item.title
 }
 
 function ProjectCover({ style }) {
-  const [Icon, Badge] = covers[style] || []
+  const Icon = icons[style]
   return (
-    <span className="type-cover" aria-hidden="true">
-      <svg viewBox="0 0 300 180" fill="none" stroke="currentColor" strokeWidth="3"
-        strokeLinecap="round" strokeLinejoin="round">
-        {style === 'road' ? (
-          <>
-            <path d="M64 151L134 29M236 151L166 29M150 30v10m0 10v15m0 15v23m0 20v27" />
-            <g stroke="var(--orange)">
-              <path d="M89 104V94h11m24 0h11v10m0 17v10h-11m-24 0H89v-10" />
-              <path d="M98 116l8-9 11-2 10 7-7 7-15 1z" fill="var(--orange)" fillOpacity=".3" />
-            </g>
-          </>
+    <span className={'type-cover mark-' + style} aria-hidden="true">
+      <span className="project-mark">
+        {style === 'exchange' ? (
+          <span className="exchange-wordmark">
+            <svg viewBox="0 0 24 24">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor" />
+            </svg>
+            Change
+          </span>
+        ) : marks[style] ? (
+          <img src={'./Resources/Images/Stories/' + marks[style]} alt="" loading="lazy" />
         ) : (
-          <>
-            <Icon x="91" y="35" width="105" height="105" strokeWidth="1.15" />
-            <circle cx="190" cy="124" r="30" fill="#10263b" stroke="none" />
-            <Badge x="169" y="103" width="42" height="42" stroke="var(--orange)" strokeWidth="1.8" />
-          </>
+          <Icon strokeWidth={1.65} />
         )}
-      </svg>
+      </span>
     </span>
   )
 }
@@ -135,7 +121,7 @@ function Viewer({ items, index, setIndex }) {
             <p className="image-note">Detection results from the UW–Green Bay research poster.</p>
           )}
           {item.tags && <Tags items={item.tags} />}
-          <div className="actions">
+          <div className={item.report ? "actions report-actions" : "actions"}>
             {item.repo && (
               <External href={item.repo} className="button primary">
                 <Github size={17} /> Source code
@@ -143,12 +129,12 @@ function Viewer({ items, index, setIndex }) {
             )}
             {item.report && (
               <External href={item.report} className="button secondary">
-                Final report (PDF) <ArrowUpRight size={17} />
+                <span>Final report<span className="pdf-label"> (PDF)</span></span> <ArrowUpRight size={17} />
               </External>
             )}
             {item.more && (
               <External href={item.more[1]} className="button secondary">
-                {item.more[0]} <ArrowUpRight size={17} />
+                {item.report ? <span>View poster<span className="pdf-label"> (PDF)</span></span> : item.more[0]} <ArrowUpRight size={17} />
               </External>
             )}
             {item.image && !item.tags && (
