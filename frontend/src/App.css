@@ -68,13 +68,17 @@ details[open] summary .plus { transform: rotate(45deg) }
 .project:hover .preview img { transform: scale(1.04) }
 .preview.nepal { background: #f8fafc }
 .preview.nepal img { object-fit: contain; padding: 4% }
-.type-cover { background: #16344b; font: 650 2.4rem var(--heading); letter-spacing: -.04em; color: white; align-content: center; gap: 14px }
-.type-cover svg { color: #ffc796; transition: transform .35s }
-.project:hover .type-cover svg { transform: translateY(-5px) }
-.type-cover.pulse { background: #632942 }
-.type-cover.tanks { background: #134344 }
-.type-cover.terminal { font-family: monospace; background: #181d2a }
-.type-cover.terminal svg { color: #80f6c2 }
+.type-cover, .viewer-content .type-cover {
+  color: #edf5ff;
+  background-color: #10263b;
+  background-image: linear-gradient(#91b6df0b 1px, transparent 1px),
+    linear-gradient(90deg, #91b6df0b 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+.type-cover > svg { width: 96%; height: 96%; position: absolute; transition: transform .35s }
+.project:is(:hover, :focus-visible) .type-cover > svg { transform: translateY(-4px) }
+.card-caption strong svg { flex-shrink: 0 }
 .video-cover { aspect-ratio: 16/9; background: #101822 }
 .video-cover svg {
   position: absolute; right: 10px; bottom: 10px; padding: 10px 9px 10px 11px;
@@ -414,9 +418,3 @@ nav a { white-space: nowrap }
 .chat-log .contact-form label { gap: 3px }
 .chat-log .contact-form input, .chat-log .contact-form textarea { padding: 8px 10px }
 .chat-log .contact-form textarea { min-height: 80px }
-
-.preview.submission img { object-fit: contain }
-.preview.submission:has(img[src$="pulseforge.webp"]) { background: #08090d }
-.type-cover.weather { background: #195275 }
-.type-cover.paint { background: #553565 }
-.type-cover.portfolio { background: #101e2d }

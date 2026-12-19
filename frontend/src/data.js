@@ -143,7 +143,7 @@ export const poster = {
 
 export const forecastingReport = './Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf'
 
-const devpost = slug => ['Devpost', 'https://devpost.com/software/' + slug]
+const devpost = slug => ['View on Devpost', 'https://devpost.com/software/' + slug]
 
 const visitAnvaya = ['Visit Anvaya', 'https://anvayanepal.com/']
 
@@ -164,9 +164,9 @@ export const software = [
   },
   {
     title: 'XChange',
-    category: 'Full stack · HackPrinceton',
-    image: stories + 'hackprinceton.jpg',
-    alt: 'Teammates high-fiving over laptops at HackPrinceton',
+    event: 'HackPrinceton',
+    category: 'Fintech · Fall 2025 · 2nd in X API track',
+    style: 'exchange',
     summary: 'Paper trading with live sentiment analysis from X.',
     description:
       'At HackPrinceton, Sujal Shah, Binayak Jha and I built XChange in 36 hours. We used Grok to analyze market discussions on X and streamed sentiment updates to a React dashboard over WebSockets. Users could test trades against those signals and track a simulated portfolio. XChange placed second in the Most Impactful Use of the X API category.',
@@ -176,9 +176,10 @@ export const software = [
   },
   {
     title: 'CampusCoin',
-    category: 'Fintech · HackIllinois 2026',
+    event: 'HackIllinois',
+    category: 'Student finance · 2026',
     image: stories + 'campuscoin.webp',
-    style: 'submission',
+    style: 'campus',
     alt: 'CampusCoin student budgeting app sign-up screen',
     summary: 'A 180-day cash flow forecast that accounts for changes in student work hours.',
     description:
@@ -189,9 +190,10 @@ export const software = [
   },
   {
     title: 'PulseForge',
-    category: 'Prediction markets · NexHacks 2026 at CMU',
+    event: 'NexHacks',
+    category: 'Prediction markets · CMU · 2026',
     image: stories + 'pulseforge.webp',
-    style: 'submission',
+    style: 'forge',
     alt: 'PulseForge prediction market research dashboard loading screen',
     summary: 'A tool for finding inconsistent prices across related Polymarket contracts.',
     description:
@@ -286,15 +288,24 @@ export const software = [
     more: devpost('painter-rm7byn'),
   },
   {
-    title: 'Personal Website',
-    category: 'Full stack · Portfolio',
-    style: 'portfolio',
-    summary: 'The portfolio you’re browsing, from its original Devpost entry to the current site.',
-    description:
-      'I built this site to bring my research, software projects and design work together. The current version uses React and Vite on GitHub Pages, with an Azure backend for the contact form and chat assistant.',
-    tags: ['React', 'Vite', 'Node.js', 'Azure'],
-    repo: gh + 'portfolio-website',
-    more: devpost('portfolio-website-80ygkn'),
+    title: 'Official website',
+    event: 'HackGB 2026',
+    category: 'Web developer · Lead organizer',
+    style: 'hackgb',
+    summary: 'The official website for UW–Green Bay’s first collegiate hackathon.',
+    description: 'I built the HackGB 2026 website and led the organizing team for UW–Green Bay’s first 24-hour collegiate hackathon. More than 100 students, mentors, organizers and guests attended.',
+    tags: ['Web development', 'Event organization'],
+    more: ['Visit HackGB', 'https://hackgb.com/'],
+  },
+  {
+    title: 'PRAVAH',
+    event: 'CIQ Local AI Hackathon',
+    category: 'Geospatial AI · 2026',
+    style: 'pravah',
+    summary: 'Satellite mapping of flood exposure in Nepal.',
+    description: 'Our team built a prototype that maps surface water from satellite imagery and highlights nearby infrastructure that could be exposed to flooding. We compared U-Net training on one and two GB10 GPUs and displayed the results on an interactive map.',
+    tags: ['U-Net', 'Fuzzball', 'Satellite imagery'],
+    more: ['View project at CIQ', 'https://ciq.com/events/hackathon/pravah'],
   },
 ]
 

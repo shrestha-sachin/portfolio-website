@@ -65,8 +65,8 @@ test('gallery filters, every modal, image loading and arrow keys', async ({ page
   const modal = page.locator('dialog')
   for (const [name, count] of Object.entries({
     featured: 3,
-    software: 13,
-    devpost: 6,
+    software: 14,
+    hackathons: 5,
     design: 5,
     sketches: 5,
     videos: 3,
@@ -540,11 +540,11 @@ test('each event and award photo opens from its own entry', async ({ page }) => 
 
 test('original project covers and football sketch credits', async ({ page }) => {
   await page.locator('#software').click()
-  const images = page.locator('.project img')
-  await expect(images).toHaveCount(6)
-  for (const [i, name] of ['road-study.jpg', 'hackprinceton.jpg', 'campuscoin.webp', 'pulseforge.webp', 'connect-well.png', 'anvaya.png'].entries()) {
-    await expect(images.nth(i)).toHaveAttribute('src', './Resources/Images/Stories/' + name)
-    await images.nth(i).evaluate(image => image.decode())
+  await expect(page.locator('.project .type-cover')).toHaveCount(14)
+  await page.locator('#hackathons').click()
+  for (const name of ['HackGB 2026 — Official website', 'HackPrinceton — XChange',
+    'HackIllinois — CampusCoin', 'NexHacks — PulseForge', 'CIQ Local AI Hackathon — PRAVAH']) {
+    await expect(page.locator('.project strong').filter({ hasText: name })).toHaveCount(1)
   }
   await page.locator('#sketches').click()
   for (const [player, file] of [['Neymar Jr.', 4], ['Lionel Messi', 5]]) {
