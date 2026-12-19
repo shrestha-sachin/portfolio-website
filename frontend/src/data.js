@@ -143,6 +143,8 @@ export const poster = {
 
 export const forecastingReport = './Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf'
 
+const devpost = slug => ['Devpost', 'https://devpost.com/software/' + slug]
+
 const visitAnvaya = ['Visit Anvaya', 'https://anvayanepal.com/']
 
 export const software = [
@@ -165,15 +167,38 @@ export const software = [
     category: 'Full stack · HackPrinceton',
     image: stories + 'hackprinceton.jpg',
     alt: 'Teammates high-fiving over laptops at HackPrinceton',
-    summary: 'AI-Powered Social Finance Platform',
+    summary: 'Paper trading with live sentiment analysis from X.',
     description:
-      'Engineered an AI-powered platform integrating Grok AI and X APIs to process real-time market discussions and generate sentiment insights, using WebSockets to continuously deliver results to a responsive React frontend. Integrated AI-generated market insights with a paper-trading system featuring portfolio tracking and order execution, enabling users to combine real-time social sentiment with simulated investment decisions. Developed with Sujal Shah and Binayak Jha in 36 hours at HackPrinceton. XChange earned second place for Most Impactful Use of the X API and ranked among the top 12 of 194 projects.',
+      'At HackPrinceton, Sujal Shah, Binayak Jha and I built XChange in 36 hours. We used Grok to analyze market discussions on X and streamed sentiment updates to a React dashboard over WebSockets. Users could test trades against those signals and track a simulated portfolio. XChange placed second in the Most Impactful Use of the X API category.',
     tags: ['React', 'WebSockets', 'Grok', 'X API'],
     repo: gh + 'Xchange',
-    more: [
-      'Devpost',
-      'https://devpost.com/software/xchange-where-market-chatter-becomes-market-insight',
-    ],
+    more: devpost('xchange-34cvdw'),
+  },
+  {
+    title: 'CampusCoin',
+    category: 'Fintech · HackIllinois 2026',
+    image: stories + 'campuscoin.webp',
+    style: 'submission',
+    alt: 'CampusCoin student budgeting app sign-up screen',
+    summary: 'A 180-day cash flow forecast that accounts for changes in student work hours.',
+    description:
+      'Carlos Guzmán Ramírez and I built CampusCoin to help students anticipate shortfalls during exam weeks. The app extracts key dates from a syllabus or Canvas schedule, estimates how reduced work hours could affect income, and recalculates the next 180 days of cash flow.',
+    tags: ['React', 'FastAPI', 'Gemini', 'Modal'],
+    repo: gh + 'campusCoin',
+    more: devpost('campuscoin'),
+  },
+  {
+    title: 'PulseForge',
+    category: 'Prediction markets · NexHacks 2026 at CMU',
+    image: stories + 'pulseforge.webp',
+    style: 'submission',
+    alt: 'PulseForge prediction market research dashboard loading screen',
+    summary: 'A tool for finding inconsistent prices across related Polymarket contracts.',
+    description:
+      'At NexHacks at Carnegie Mellon University, I worked with Himal Subedi, Debit Bhattarai and Sumit Karki on PulseForge. The dashboard compares live Polymarket prices, flags cases where mutually exclusive outcomes fail to add up to 100%, and lets users explore potential payouts.',
+    tags: ['TypeScript', 'React', 'Gemini', 'Polymarket'],
+    repo: 'https://github.com/sumitkarki07/Nexhack2026',
+    more: devpost('biosignal-mdq5xn'),
   },
   {
     title: 'Connect Well Nepal',
@@ -237,6 +262,39 @@ export const software = [
     description:
       'Implemented an automatic differentiation engine in Python that records operations in a computational graph and applies the chain rule in reverse order to compute gradients.',
     tags: ['Python', 'Backpropagation', 'Calculus'],
+  },
+  {
+    title: 'Weather App',
+    category: 'Web · Weather data',
+    style: 'weather',
+    summary: 'Local forecasts and historical weather patterns for outdoor events.',
+    description:
+      'Sumit Karki and I built an interactive map that pairs seven-day forecasts with historical weather probabilities. Users can search by location and export the results as CSV or JSON.',
+    tags: ['React', 'Python', 'Meteomatics'],
+    repo: 'https://github.com/sumitkarki07/weather-alert-system',
+    more: devpost('weather-alert-system'),
+  },
+  {
+    title: 'Painter',
+    category: 'Desktop · Graphics',
+    style: 'paint',
+    summary: 'A JavaFX drawing application with adjustable brushes and a color picker.',
+    description:
+      'I built Painter in JavaFX to draw freehand strokes as the mouse moves. Artists can switch between four preset brush sizes or adjust the width with a slider and choose custom colors.',
+    tags: ['Java', 'JavaFX'],
+    repo: gh + 'Painter',
+    more: devpost('painter-rm7byn'),
+  },
+  {
+    title: 'Personal Website',
+    category: 'Full stack · Portfolio',
+    style: 'portfolio',
+    summary: 'The portfolio you’re browsing, from its original Devpost entry to the current site.',
+    description:
+      'I built this site to bring my research, software projects and design work together. The current version uses React and Vite on GitHub Pages, with an Azure backend for the contact form and chat assistant.',
+    tags: ['React', 'Vite', 'Node.js', 'Azure'],
+    repo: gh + 'portfolio-website',
+    more: devpost('portfolio-website-80ygkn'),
   },
 ]
 

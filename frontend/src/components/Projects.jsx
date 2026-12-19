@@ -7,6 +7,9 @@ import {
   Github,
   Play,
   Expand,
+  CloudSun,
+  Palette,
+  PanelsTopLeft,
   Braces,
   Activity,
   Cylinder,
@@ -21,12 +24,16 @@ import Research from './Research'
 const categories = {
   Featured: software.slice(0, 3),
   Software: software,
+  Devpost: software.filter(item => item.more?.[0] === 'Devpost'),
   Design: graphics,
   Sketches: sketches,
   Videos: videos,
 }
 
 const covers = {
+  weather: [CloudSun, 'Weather'],
+  paint: [Palette, 'Painter'],
+  portfolio: [PanelsTopLeft, 'Portfolio'],
   pulse: [Activity, 'FedHemo'],
   tanks: [Cylinder, 'PLC'],
   terminal: [SquareTerminal, 'SecAPI'],

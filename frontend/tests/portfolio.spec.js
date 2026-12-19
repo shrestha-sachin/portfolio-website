@@ -65,7 +65,8 @@ test('gallery filters, every modal, image loading and arrow keys', async ({ page
   const modal = page.locator('dialog')
   for (const [name, count] of Object.entries({
     featured: 3,
-    software: 8,
+    software: 13,
+    devpost: 6,
     design: 5,
     sketches: 5,
     videos: 3,
@@ -540,8 +541,8 @@ test('each event and award photo opens from its own entry', async ({ page }) => 
 test('original project covers and football sketch credits', async ({ page }) => {
   await page.locator('#software').click()
   const images = page.locator('.project img')
-  await expect(images).toHaveCount(4)
-  for (const [i, name] of ['road-study.jpg', 'hackprinceton.jpg', 'connect-well.png', 'anvaya.png'].entries()) {
+  await expect(images).toHaveCount(6)
+  for (const [i, name] of ['road-study.jpg', 'hackprinceton.jpg', 'campuscoin.webp', 'pulseforge.webp', 'connect-well.png', 'anvaya.png'].entries()) {
     await expect(images.nth(i)).toHaveAttribute('src', './Resources/Images/Stories/' + name)
     await images.nth(i).evaluate(image => image.decode())
   }

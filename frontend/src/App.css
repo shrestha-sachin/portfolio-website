@@ -414,3 +414,9 @@ nav a { white-space: nowrap }
 .chat-log .contact-form label { gap: 3px }
 .chat-log .contact-form input, .chat-log .contact-form textarea { padding: 8px 10px }
 .chat-log .contact-form textarea { min-height: 80px }
+
+.preview.submission img { object-fit: contain }
+.preview.submission:has(img[src$="pulseforge.webp"]) { background: #08090d }
+.type-cover.weather { background: #195275 }
+.type-cover.paint { background: #553565 }
+.type-cover.portfolio { background: #101e2d }
