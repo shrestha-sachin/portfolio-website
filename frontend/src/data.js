@@ -213,7 +213,7 @@ export const software = [
       'Developed reusable Flutter components for authentication, patient profiles, and appointment scheduling across Android and web applications.',
     tags: ['Flutter', 'Dart', 'Firebase', 'Material Design'],
     repo: 'https://github.com/Connect-Well-Nepal/connect-well-nepal',
-    more: ['Visit website', 'https://connectwellnepal.com/'],
+    more: ['Visit website', 'https://www.connectwellnepal.org/'],
   },
   {
     title: 'Anvaya',
