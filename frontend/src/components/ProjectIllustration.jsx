@@ -1,6 +1,6 @@
 const ink = '#101e2d'
 const orange = '#ff9052'
-const paper = '#fff9f3'
+const paper = 'var(--cover-bg)'
 
 const art = {
   road: (
