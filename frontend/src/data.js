@@ -55,7 +55,7 @@ export const togress = {
   location: 'Green Bay, WI',
   period: 'Present',
   summary:
-    'Co-founded Togress with Sumit, who leads the project. The platform helps student organizations assign responsibilities, track deadlines, and transfer ongoing projects to incoming officers.',
+    'Co-founded Togress with Sumit. The platform helps student organizations assign responsibilities, track deadlines, and transfer ongoing projects to incoming officers.',
   recognition: 'Sumit and I earned 2nd place at WiSys Innovation On-Ramp.',
   website: 'https://togress.com/',
 }
