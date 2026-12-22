@@ -141,7 +141,7 @@ export const poster = {
   report: './Resources/Research/Capstone_Final_Report.pdf',
 }
 
-export const forecastingReport = './Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf'
+export const forecastingReport = './Resources/Research/Smart_Home_Electricity_Forecast_Final_Report.pdf'
 
 const devpost = slug => ['View on Devpost', 'https://devpost.com/software/' + slug]
 

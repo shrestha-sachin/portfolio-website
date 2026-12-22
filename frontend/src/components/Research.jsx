@@ -137,16 +137,18 @@ function Studies() {
       </article>
       <article id="forecasting" aria-labelledby="forecasting-title">
         <p className="study-kind">
-          <ChartLine size={18} aria-hidden="true" /> Course progress report
+          <ChartLine size={18} aria-hidden="true" /> Course final report
         </p>
-        <h3 id="forecasting-title">Smart home electricity forecasting</h3>
+        <h3 id="forecasting-title">Smart Home Electricity Consumption Forecasting Using Machine Learning</h3>
         <p>
-          Compared four forecasting methods for hourly appliance electricity consumption.
-          Ridge regression achieved the lowest root mean squared error (80.90 Wh), while
-          the persistence baseline achieved the lowest mean absolute error (46.37 Wh).
+          Compared four methods to predict appliance electricity use one hour ahead.
+          Ridge Regression using only historical readings achieved the lowest test MAE (41.48 Wh),
+          while tuned Ridge Regression achieved the lowest test RMSE (79.71 Wh), both under
+          normal sensor conditions. Built two
+          interactive dashboards and evaluated model performance under simulated sensor failure.
         </p>
         <External className="text-link" href={forecastingReport}>
-          Read progress report (PDF) <ArrowUpRight size={16} />
+          Read final report (PDF) <ArrowUpRight size={16} />
         </External>
       </article>
     </div>

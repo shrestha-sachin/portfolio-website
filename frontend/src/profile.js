@@ -9,7 +9,7 @@ export const profile = {
   education, skills, experience, software, leadership, awards, coverage,
   research: { publications },
   poster: { ...poster, method: 'YOLO11 and BoT-SORT for tracking repeated detections. Same project as Pothole verification. Sachin individually completed the final capstone report evaluating MobileNetV3-Small and a Vision Transformer. The three authors are credited on the poster.' },
-  forecasting: { report: forecastingReport, type: 'Course progress report', target: 'Appliance electricity use one hour ahead', bestRMSE: 'Ridge regression, 80.90 Wh', bestMAE: 'Persistence baseline, 46.37 Wh' },
+  forecasting: { report: forecastingReport, type: 'Course final report', title: 'Smart Home Electricity Consumption Forecasting Using Machine Learning', target: 'A single appliance electricity consumption reading one hour ahead, not total hourly use', bestRMSE: 'Tuned Ridge Regression, 79.71 Wh under normal sensor conditions', bestMAE: 'Ridge Regression using historical electricity readings only, 41.48 Wh under normal sensor conditions', baselineImprovement: '10.5% lower test MAE than persistence baseline', dashboards: 'Gradio and Plotly interactive dashboard and offline HTML dashboard; historical predictions only' },
   ubifacetemp: { project: 'UbiFaceTemp', study: 'Paired facial video and thermometer readings on Android and iOS. Simulated estimates.', repo: 'https://github.com/shrestha-sachin/UbiFaceTemp' },
   hackgb: { role: hackGB, dates: 'October 17–18, 2026', durationHours: 24, hackers: 58, projects: 24, totalAttendance: '100+' },
   design: graphics, sketches, videos,

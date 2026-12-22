@@ -449,9 +449,9 @@ test('the portrait and all three highlights fit the first screen with clear acti
   }
 })
 
-test('updated résumé, poster and full progress report are real, reachable PDFs', async ({ page }) => {
+test('updated résumé, poster and final forecasting report are real, reachable PDFs', async ({ page }) => {
   const poster = 'Research/Pothole-Detection-Poster.pdf'
-  const report = 'Research/Smart_Home_Forecasting_Progress_Report.pdf'
+  const report = 'Research/Smart_Home_Electricity_Forecast_Final_Report.pdf'
   const resume = 'Resume/Resume_Sachin_AI.pdf'
   for (const [selector, path] of [
     ['#home a[download]', resume],
@@ -473,9 +473,11 @@ test('updated résumé, poster and full progress report are real, reachable PDFs
   await expect(page.locator('#poster .byline')).toContainText('Sachin Shrestha, Iftekhar Anam, Nafi Us Sabbir Sabith')
   await expect(page.locator('.poster-preview')).toHaveAttribute('href', './Resources/' + poster)
   await page.locator('.poster-preview img').evaluate(el => el.decode())
-  await expect(page.locator('#ubifacetemp')).toContainText('simulated results')
+  await expect(page.locator('#ubifacetemp')).toContainText('simulated estimates')
   await expect(page.locator('#ubifacetemp a[href*="github.com"]')).toHaveCount(0)
-  await expect(page.locator('#forecasting')).toContainText('80.90 Wh')
+  await expect(page.locator('#forecasting')).toContainText('41.48 Wh')
+  await expect(page.locator('#forecasting')).toContainText('79.71 Wh')
+  await expect(page.locator('#forecasting a')).toContainText('Read final report (PDF)')
   await page.locator('.project').filter({ hasText: 'Pothole verification' }).click()
   await expect(page.locator('dialog a').filter({ hasText: 'View poster' }))
     .toHaveAttribute('href', './Resources/' + poster)

@@ -42,3 +42,11 @@ test('invalid or private responses are rejected', () => {
   for(const raw of ['', '{}', 'bad@example.com','123-555-0123','{"answer":"ok","suggestions":["person@example.net"]}'])
     assert.throws(() => parseReply(raw))
 })
+
+test('final forecasting report supplies the updated research metrics', () => {
+  assert.match(profile.forecasting.report, /Smart_Home_Electricity_Forecast_Final_Report\.pdf$/)
+  assert.equal(profile.forecasting.type, 'Course final report')
+  assert.match(profile.forecasting.bestMAE, /historical electricity readings only, 41\.48 Wh/)
+  assert.match(profile.forecasting.bestRMSE, /Tuned Ridge Regression, 79\.71 Wh/)
+  assert.match(profile.forecasting.target, /one hour ahead, not total hourly use/)
+})

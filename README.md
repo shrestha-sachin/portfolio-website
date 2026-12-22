@@ -12,7 +12,7 @@ Sumit leads [Togress](https://togress.com/), the project we co-founded to help s
 
 I coauthored [FedHemo](https://ieeexplore.ieee.org/document/11635057), a paper on estimating hemoglobin levels from smartphone pulse signals published at IEEE ICHI 2026. See the [publication and citation](https://sachinshrestha.com/#research).
 
-My [pothole detection poster](./Resources/Research/Pothole-Detection-Poster.pdf) and [smart home electricity forecasting report](./Resources/Research/Smart_Home_Forecasting_Progress_Report.pdf) are available as PDFs. The [UbiFaceTemp research prototype](https://sachinshrestha.com/#ubifacetemp) explores facial video and temperature on iOS and Android.
+My [pothole detection poster](./Resources/Research/Pothole-Detection-Poster.pdf) and [smart home electricity forecasting final report](./Resources/Research/Smart_Home_Electricity_Forecast_Final_Report.pdf) are available as PDFs. The [UbiFaceTemp research prototype](https://sachinshrestha.com/#ubifacetemp) explores facial video and temperature on iOS and Android.
 
 ## Frontend
 
